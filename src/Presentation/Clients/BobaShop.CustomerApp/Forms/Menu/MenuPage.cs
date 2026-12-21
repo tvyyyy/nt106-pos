@@ -9,7 +9,7 @@ namespace BobaShop.CustomerApp.Forms.Menu;
 public class MenuPage : Panel
 {
     private readonly IMenuService _service;
-    private readonly FlowLayoutPanel _tabs = new() { WrapContents = true };
+    private readonly FlowLayoutPanel _tabs = new() { WrapContents = false };
     private readonly Label _heading = Caption("Thực đơn", CustomerFonts.Heading, ShopPalette.TextPrimary);
     private readonly Label _count = Caption("Đang tải…");
     private readonly Panel _list = new() { AutoScroll = true };
@@ -18,6 +18,12 @@ public class MenuPage : Panel
     private string _query = "";
     private DrinkTile? _selected;
     private bool _arranging;
+    private readonly Panel _strip = new();
+    private readonly Button _prev = ActionButton("‹"), _next = ActionButton("›");
+    private readonly DarkScrollHost _viewport;
+    private readonly System.Windows.Forms.Timer _motion = new() { Interval = 16 };
+    private readonly System.Diagnostics.Stopwatch _watch = new();
+    private DrinkTile? _previous;
     private readonly MenuChat _chat;
 
     public MenuPage(IMenuService menuService)
@@ -27,9 +33,23 @@ public class MenuPage : Panel
         BackColor = ShopPalette.Background;
         _count.TextAlign = ContentAlignment.MiddleRight;
         _chat = new MenuChat(menuService, () => _tiles.Select(t => t.Product));
-        Controls.AddRange([_chat, _tabs, _heading, _count, _list]);
+        _viewport = new DarkScrollHost(_list);
+        _strip.Controls.Add(_tabs);
+        Controls.AddRange([_chat, _strip, _prev, _next, _heading, _count, _viewport]);
+        _prev.Click += (_, _) => Slide(_strip.Width / 2);
+        _next.Click += (_, _) => Slide(-_strip.Width / 2);
+        _motion.Tick += (_, _) => {
+            if (_watch.ElapsedMilliseconds >= ShopPalette.Duration) _motion.Stop();
+            Arrange();
+        };
+        Disposed += (_, _) => _motion.Dispose();
         SizeChanged += (_, _) => Arrange();
         VisibleChanged += (_, _) => Arrange();
+    }
+
+    private void Slide(int dx)
+    {
+        _tabs.Left = Math.Clamp(_tabs.Left + dx, Math.Min(0, _strip.Width - _tabs.Width), 0);
     }
 
     public async Task LoadAsync()
@@ -49,7 +69,11 @@ public class MenuPage : Panel
                 var tile = new DrinkTile(product, groups.GetValueOrDefault(product.CategoryId, "Đồ uống"));
                 tile.Selected += () =>
                 {
+                    if (_selected == tile) return;
+                    _previous = _selected;
                     _selected = tile;
+                    _watch.Restart();
+                    _motion.Start();
                     Arrange();
                     _list.ScrollControlIntoView(tile);
                 };
@@ -68,11 +92,13 @@ public class MenuPage : Panel
     private void AddTab(string text, int? id)
     {
         var tab = ActionButton(text);
+        tab.Font = Small;
         tab.Tag = id;
-        tab.Size = new Size(Math.Max(Px(88), TextRenderer.MeasureText(text, Small).Width + Px(24)), Px(36));
+        tab.Size = new Size(Math.Max(Px(88), TextRenderer.MeasureText(text, tab.Font).Width + Px(32)), Px(40));
         tab.Margin = new Padding(0, 0, Px(8), Px(8));
         tab.Click += (_, _) => { _category = id; Filter(); };
         _tabs.Controls.Add(tab);
+        PosShape.Round(tab, 32);
     }
 
     public void SetSearchQuery(string? query)
@@ -96,6 +122,7 @@ public class MenuPage : Panel
                 && SearchText.Contains(tile.Product.ProductName, _query);
             tile.Visible = tile.Matches;
         }
+        _motion.Stop();
         _selected = _tiles.FirstOrDefault(t => t.Matches);
         int count = _tiles.Count(t => t.Matches);
         _count.Text = count == 0 ? "Không tìm thấy món" : $"{count} món";
@@ -110,25 +137,25 @@ public class MenuPage : Panel
         _list.SuspendLayout();
         try
         {
-            int pad = Px(16), width = ClientSize.Width - 2 * pad;
-            int columnsForTabs = width >= Px(8 * 152) ? 8 : width >= Px(4 * 152) ? 4 : 3;
-            _tabs.SuspendLayout();
-            foreach (Button tab in _tabs.Controls)
-            {
-                tab.Width = width / columnsForTabs - Px(8);
-                tab.Height = width / columnsForTabs < Px(144) ? Px(48) : Px(36);
-            }
-            _tabs.ResumeLayout(true);
-            int tabsHeight = _tabs.GetPreferredSize(new Size(width, 0)).Height;
-            _tabs.SetBounds(pad, pad, width, tabsHeight);
-            int y = pad + tabsHeight;
+            int pad = Px(ShopPalette.Padding), width = ClientSize.Width - 2 * pad;
+            int total = _tabs.Controls.Cast<Button>().Sum(b => b.Width + b.Margin.Right);
+            bool overflow = total > width;
+            _prev.Visible = _next.Visible = overflow;
+            _prev.SetBounds(pad, pad, Px(32), Px(40));
+            _next.SetBounds(Width-pad-Px(32), pad, Px(32), Px(40));
+            int inset = overflow ? Px(40) : 0;
+            _strip.SetBounds(pad+inset, pad, width-2*inset, Px(40));
+            _tabs.Size = new Size(total, Px(48));
+            Slide(0);
+            int y = Px(72);
             _heading.SetBounds(pad, y, width / 2, Px(40));
-            _count.SetBounds(pad + width / 2, y, width / 2, Px(40));
-            y += Px(48);
-            _list.SetBounds(0, y, Width, Math.Max(0, Height - y));
+            _count.SetBounds(pad + width / 2, y, width / 2 - Px(56), Px(40));
+            y += Px(56);
+            _viewport.SetBounds(0, y, Width, Math.Max(0, Height - y));
             _chat.ArrangeIn(ClientSize);
-            _list.AutoScrollMargin = new Size(0, Px(64));
-            int usable = width - SystemInformation.VerticalScrollBarWidth;
+            int usable = width;
+            double progress = _motion.Enabled ? Math.Min(1, _watch.Elapsed.TotalMilliseconds / ShopPalette.Duration) : 1;
+            int delta = (int)(Px(200) * Math.Pow(1-progress, 2));
             int columns = usable >= Px(592) ? 2 : 1;
             int cell = (usable - (columns - 1) * pad) / columns;
             int[] heights = [0, 0];
@@ -137,15 +164,16 @@ public class MenuPage : Panel
             {
                 int col = i++ % columns;
                 bool expanded = tile == _selected;
-                int height = Px(expanded ? 324 : 124);
+                int height = Px(128) + (expanded ? Px(200) - delta : tile == _previous ? delta : 0);
                 tile.SetBounds(pad + col * (cell + pad), heights[col] + _list.AutoScrollPosition.Y, cell, height);
-                tile.Expand(expanded);
+                tile.Expand(expanded || (tile == _previous && delta > 0));
                 heights[col] += height + pad;
             }
         }
         finally
         {
             _list.ResumeLayout(true);
+            _viewport.Sync();
             _arranging = false;
         }
     }

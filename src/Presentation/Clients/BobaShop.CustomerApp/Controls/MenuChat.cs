@@ -7,7 +7,7 @@ namespace BobaShop.CustomerApp.Controls;
 
 internal sealed class MenuChat : Panel
 {
-    private readonly Button _toggle = ActionButton("\uE8BD", true);
+    private readonly Button _toggle = ActionButton("\uE8BD");
     private readonly Panel _panel = new() { BackColor = ShopPalette.Surface, Visible = false };
     private readonly TextBox _input = new()
     {
@@ -64,19 +64,19 @@ internal sealed class MenuChat : Panel
 
     public void ArrangeIn(Size area)
     {
-        int d = Px(48), gap = Px(16);
-        int right = area.Width - gap - SystemInformation.VerticalScrollBarWidth;
-        int bottom = area.Height - gap;
+        int d = Px(40), gap = Px(16);
+        int right = area.Width - gap;
+        int bottom = area.Height - Px(72);
         int w = _open ? Math.Min(Px(312), right - gap) : d;
         int h = _open ? Math.Min(Px(400), bottom - gap) : d;
-        SetBounds(right - w, bottom - h, w, h);
-        _toggle.SetBounds(w - d, h - d, d, d);
+        SetBounds(right - w, Px(72), w, h);
+        _toggle.SetBounds(w - d, 0, d, d);
         using var circle = new GraphicsPath();
         circle.AddEllipse(_toggle.Bounds);
         var shape = new Region(circle);
         if (_open)
         {
-            _panel.SetBounds(0, 0, w, h - d - Px(8));
+            _panel.SetBounds(0, d + Px(8), w, h - d - Px(8));
             shape.Union(_panel.Bounds);
         }
         Region = shape;

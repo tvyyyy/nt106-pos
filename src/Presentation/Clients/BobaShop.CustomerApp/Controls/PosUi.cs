@@ -15,15 +15,15 @@ internal static class PosUi
 
     internal static Button ActionButton(string text, bool primary = false)
     {
-        var button = new Button
+        var button = new PosButton
         {
             FlatStyle = FlatStyle.Flat, Font = CustomerFonts.Button, Text = text, Cursor = Cursors.Hand,
-            ForeColor = primary ? ShopPalette.OnPrimary : ShopPalette.TextPrimary, BackColor = primary ? ShopPalette.Primary : ShopPalette.Surface,
+            ForeColor = primary ? ShopPalette.TextPrimary : ShopPalette.TextPrimary, BackColor = primary ? ShopPalette.Primary : ShopPalette.Surface,
             UseVisualStyleBackColor = false, UseMnemonic = false, Margin = Padding.Empty
         };
         button.FlatAppearance.BorderColor = ShopPalette.Divider;
-        button.FlatAppearance.BorderSize = primary ? 0 : 1;
-        button.FlatAppearance.MouseOverBackColor = primary ? ShopPalette.PrimaryDark : ShopPalette.Divider;
+        button.FlatAppearance.BorderSize = 0;
+        button.FlatAppearance.MouseOverBackColor = Color.Transparent;
         button.FlatAppearance.MouseDownBackColor = primary ? ShopPalette.PrimaryDark : ShopPalette.Selected;
         return button;
     }
