@@ -15,13 +15,12 @@ namespace BobaShop.CustomerApp.Forms.Home;
 public class HomePage : Panel
 {
     private const int PagePadding = 32;
-    private const int BannerHeight = 240;
-    private const int SectionGap = 28;
-    private const int PromotionGap = 20;
+    private const int BannerHeight = 352;
+    private const int SectionGap = 32;
+    private const int PromotionGap = 24;
     private const int PromotionMinWidth = 300;
 
     private const int FeaturedLimit = 8;
-    private const string BrandCupsResourceName = "brand_cups";
 
     private readonly IMenuService _menuService;
     private readonly IPromotionService _promotionService;
@@ -61,16 +60,12 @@ public class HomePage : Panel
         _banner = new ImageSlideshow
         {
             BackColor = AppColors.BrandDark,
-            ZoomAmount = 0.04F,
+            ZoomAmount = 0.02F,
+            ShowTriptych = true,
             ShowNavigation = true,
             TabStop = false,
         };
-        _banner.SetImages(new[]
-        {
-            Properties.Resources.ResourceManager.GetObject(BrandCupsResourceName) as Image,
-            Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg")),
-            Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng,
-        });
+        _banner.SetImages(BrandAssets.Slides);
 
         _lblPromotions = CreateSectionTitle("Khuyến mãi");
         _lblPromotionStatus = CreateStatusLabel();
@@ -169,68 +164,37 @@ public class HomePage : Panel
         await promotionsTask;
         await featuredTask;
 
-        var (currentUserId, accessToken) = ResolveCurrentUserSession();
-        _apiClient.SetAccessToken(accessToken);
+        var session = SessionManager.Current;
+        _apiClient.SetAccessToken(session.AccessToken);
+        var popular = LoadSectionAsync(_apiClient.GetPopularAsync);
+        var rated = LoadSectionAsync(_apiClient.GetTopRatedAsync);
+        var arrivals = LoadSectionAsync(_apiClient.GetNewArrivalsAsync);
+        var personal = session.IsAuthenticated && session.UserId is int id
+            ? await LoadSectionAsync(() => _apiClient.GetForUserAsync(id))
+            : [];
+        bool personalized = personal.Count > 0;
+        if (!personalized) personal = await LoadSectionAsync(_apiClient.GetSuggestionsAsync);
+        await Task.WhenAll(popular, rated, arrivals);
+        if (IsDisposed) return;
 
-        bool isLoggedIn = currentUserId > 0;
-        _lblForYou.Visible = isLoggedIn;
-        _pnlForYou.Visible = isLoggedIn;
+        _lblForYou.Text = personalized ? "Dành cho bạn" : "Gợi ý hôm nay";
+        _pnlPopular.LoadData(await popular, _apiClient);
+        _pnlTopRated.LoadData(await rated, _apiClient);
+        _pnlNew.LoadData(await arrivals, _apiClient);
+        _pnlForYou.LoadData(personal, _apiClient);
         LayoutContent();
-
-        List<RecommendedProductDto> popularData, topRatedData, newData;
-        var forYouData = new List<RecommendedProductDto>();
-
-        try
-        {
-            popularData = await _apiClient.GetPopularAsync();
-            topRatedData = await _apiClient.GetTopRatedAsync();
-            newData = await _apiClient.GetNewArrivalsAsync();
-            if (isLoggedIn)
-            {
-                forYouData = await _apiClient.GetForUserAsync(currentUserId);
-            }
-        }
-        catch
-        {
-            // Fallback sang dữ liệu mẫu khi WebAPI chưa mở endpoint /api/recommendations
-            popularData = await _apiClient.GetPopularMockAsync();
-            topRatedData = await _apiClient.GetTopRatedMockAsync();
-            newData = await _apiClient.GetNewArrivalsMockAsync();
-            if (isLoggedIn)
-            {
-                forYouData = await _apiClient.GetForYouMockAsync(currentUserId);
-            }
-        }
-
-        if (!IsDisposed)
-        {
-            _pnlPopular.LoadData(popularData, _apiClient);
-            _pnlTopRated.LoadData(topRatedData, _apiClient);
-            _pnlNew.LoadData(newData, _apiClient);
-            if (isLoggedIn)
-            {
-                _pnlForYou.LoadData(forYouData, _apiClient);
-            }
-        }
     }
 
-    private static (int UserId, string? Token) ResolveCurrentUserSession()
+    private static async Task<List<RecommendedProductDto>> LoadSectionAsync(
+        Func<Task<List<RecommendedProductDto>>> load)
     {
-        var current = SessionManager.Current;
-        if (current is null) return (0, null);
-
-        var type = current.GetType();
-        var token = type.GetProperty("Token")?.GetValue(current) as string
-                 ?? type.GetProperty("AccessToken")?.GetValue(current) as string;
-
-        int userId = 0;
-        var userObj = type.GetProperty("User")?.GetValue(current) ?? current;
-        var idVal = userObj.GetType().GetProperty("UserId")?.GetValue(userObj)
-                 ?? userObj.GetType().GetProperty("UserID")?.GetValue(userObj)
-                 ?? userObj.GetType().GetProperty("Id")?.GetValue(userObj);
-        if (idVal is int id) userId = id;
-
-        return (userId, token);
+        try { return await load(); }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException
+            or System.Text.Json.JsonException)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+            return [];
+        }
     }
 
     private static Label CreateSectionTitle(string text)

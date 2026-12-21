@@ -16,6 +16,6 @@ internal static class CustomerFonts
 
     public static Font Create(float size, FontStyle style = FontStyle.Regular)
     {
-        return new Font(AppFonts.FallbackFamily, size, style);
+        return new Font("Segoe UI", size, style);
     }
 }

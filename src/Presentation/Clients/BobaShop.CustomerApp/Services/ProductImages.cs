@@ -22,11 +22,25 @@ internal static class ProductImages
             ["espresso"] = Photo("espresso.jpg", "ca-phe-den-da.jpg"),
             ["chocolate nong"] = Photo("chocolate-nong.jpg", "cookie-cream.jpg"),
             ["ca cao"] = Photo("ca-cao.jpg", "cookie-cream.jpg"),
-            ["tra dao cam sa"] = Photo("tra-dao-cam-sa.webp"),
+            ["tra dao cam sa"] = Photo("tra-dao-cam-sa.png"),
             ["tra vai"] = Photo("tra-vai.jpg"),
             ["tra sua tran chau"] = Photo("tra-sua-tran-chau.jpg"),
             ["tra sua matcha"] = Photo("tra-sua-matcha.jpg"),
         };
+
+    private static readonly Dictionary<string, Lazy<Image?>> CatalogPhotos =
+        new[] { "coffee-1", "fruittea-1", "fruittea-2", "iceblended-1", "milktea-1",
+                "milktea-2", "puretea-1", "special-1", "yogurt-1" }
+        .ToDictionary(name => $"/images/products/{name}.jpg", name => Photo($"{name}.jpg"),
+            StringComparer.OrdinalIgnoreCase);
+
+    public static Image? Find(MenuProduct product) =>
+        Find(product.ProductName, product.ImageUrl);
+
+    public static Image? Find(string name, string? imageUrl) =>
+        Find(name) ??
+        (imageUrl is not null && CatalogPhotos.TryGetValue(imageUrl, out var photo)
+            ? photo.Value : null);
 
     // Ảnh dùng chung giữa thẻ, chi tiết và giỏ hàng trong suốt vòng đời ứng dụng.
     public static Image? Find(string productName) =>
@@ -46,7 +60,16 @@ internal static class ProductImages
             return null;
         }
 
-        using var original = Image.FromFile(path);
-        return new Bitmap(original);
+        try
+        {
+            using var original = Image.FromFile(path);
+            return new Bitmap(original);
+        }
+        catch (Exception ex) when (ex is IOException or ArgumentException or OutOfMemoryException
+            or UnauthorizedAccessException or System.Runtime.InteropServices.ExternalException)
+        {
+            System.Diagnostics.Debug.WriteLine($"Không đọc được ảnh {fileName}: {ex.Message}");
+            return null;
+        }
     });
 }

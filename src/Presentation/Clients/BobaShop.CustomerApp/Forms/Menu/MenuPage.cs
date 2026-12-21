@@ -69,6 +69,7 @@ public class MenuPage : Panel
         Controls.Add(_lblStatus);
         Controls.Add(_grid);
 
+        VisibleChanged += (_, _) => LayoutContent();
         Resize += (_, _) => LayoutContent();
         LayoutContent();
     }
@@ -136,8 +137,8 @@ public class MenuPage : Panel
         {
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            MinimumSize = new Size(0, UiScale.Px(38)),
-            Padding = new Padding(UiScale.Px(12), 0, UiScale.Px(12), 0),
+            MinimumSize = new Size(0, UiScale.Px(40)),
+            Padding = new Padding(UiScale.Px(16), 0, UiScale.Px(16), 0),
             Margin = new Padding(0, 0, UiScale.Px(8), UiScale.Px(8)),
             FlatStyle = FlatStyle.Flat,
             Font = CustomerFonts.BodyBold,
@@ -216,18 +217,18 @@ public class MenuPage : Panel
             var y = padding + origin.Y;
 
             _lblTitle.Location = new Point(x - UiScale.Px(6), y);
-            y += _lblTitle.PreferredHeight + UiScale.Px(12);
+            y += _lblTitle.PreferredHeight + UiScale.Px(16);
 
             var categoriesHeight = Math.Max(
                 UiScale.Px(46),
                 _flpCategories.GetPreferredSize(new Size(width, 0)).Height);
             _flpCategories.SetBounds(x, y, width, categoriesHeight);
-            y += categoriesHeight + UiScale.Px(12);
+            y += categoriesHeight + UiScale.Px(16);
 
             _lblStatus.Location = new Point(x, y);
             if (_lblStatus.Visible)
             {
-                y += _lblStatus.PreferredHeight + UiScale.Px(12);
+                y += _lblStatus.PreferredHeight + UiScale.Px(16);
             }
 
             _grid.Location = new Point(x - _grid.HorizontalInset, y);

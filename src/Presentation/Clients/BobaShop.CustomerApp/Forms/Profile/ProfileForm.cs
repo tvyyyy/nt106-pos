@@ -43,7 +43,7 @@ public class ProfileForm : Form
 
         SuspendLayout();
 
-        Text = "BobaShop - Hồ sơ của tôi";
+        Text = "Drink Management POS - Hồ sơ của tôi";
         AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(UiScale.Px(WindowWidth), UiScale.Px(WindowHeight));
         FormBorderStyle = FormBorderStyle.FixedDialog;

@@ -1,4 +1,4 @@
-﻿namespace BobaShop.CustomerApp
+namespace BobaShop.CustomerApp
 {
     partial class CartItemControl
     {
@@ -60,7 +60,7 @@
             // picProduct
             // 
             picProduct.BorderStyle = BorderStyle.FixedSingle;
-            picProduct.Image = Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng;
+            picProduct.Image = null;
             picProduct.Location = new Point(36, 10);
             picProduct.Name = "picProduct";
             picProduct.Size = new Size(100, 113);

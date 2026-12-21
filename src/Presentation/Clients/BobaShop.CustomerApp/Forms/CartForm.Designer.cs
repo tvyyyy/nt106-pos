@@ -1,4 +1,4 @@
-﻿using BobaShop.CustomerApp.Controls;
+using BobaShop.CustomerApp.Controls;
 
 namespace BobaShop.CustomerApp.Forms
 {
@@ -461,7 +461,7 @@ namespace BobaShop.CustomerApp.Forms
             MaximizeBox = false;
             Name = "CartForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Giỏ hàng - BobaShop";
+            Text = "Giỏ hàng - Drink Management POS";
             pnlBanner.ResumeLayout(false);
             pnlBanner.PerformLayout();
             pnlTableHeader.ResumeLayout(false);

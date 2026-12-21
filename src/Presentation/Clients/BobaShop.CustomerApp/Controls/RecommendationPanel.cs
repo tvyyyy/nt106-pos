@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -26,7 +26,7 @@ namespace BobaShop.CustomerApp.Controls
                 AutoScroll = true,
                 WrapContents = false,
                 FlowDirection = FlowDirection.LeftToRight,
-                Padding = new Padding(10)
+                Padding = Padding.Empty
             };
             Controls.Add(flpCards);
         }
@@ -52,7 +52,7 @@ namespace BobaShop.CustomerApp.Controls
             foreach (var item in data)
             {
                 var card = new ProductMiniCard();
-                var img = ProductImages.Find(item.Name) ?? apiClient.LoadImage(item.ImageURL);
+                var img = ProductImages.Find(item.Name, item.ImageURL) ?? apiClient.LoadImage(item.ImageURL);
                 card.SetData(item.Name, item.Price, item.Reason, img);
 
                 void OnCardClick(object? s, EventArgs e) => ProductClicked?.Invoke(this, item);

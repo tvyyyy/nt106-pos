@@ -43,7 +43,7 @@ public partial class CheckoutForm : Form
         _discountAmount = discountAmount;
         _initialNote = initialNote;
 
-        Text = "Xác nhận thanh toán - BobaShop";
+        Text = "Xác nhận thanh toán - Drink Management POS";
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;

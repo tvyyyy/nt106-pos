@@ -84,6 +84,9 @@ namespace BobaShop.ClientNetworkLogic.Services
             return await GetListAsync("api/recommendations/new");
         }
 
+        public Task<List<RecommendedProductDto>> GetSuggestionsAsync() =>
+            GetListAsync("api/recommendations/suggestions");
+
         public async Task<List<RecommendedProductDto>> GetForUserAsync(int userId)
         {
             if (_useMock || _httpClient is null)

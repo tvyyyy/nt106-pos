@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using BobaShop.ClientNetworkLogic.Helpers;
@@ -25,7 +25,28 @@ namespace BobaShop.CustomerApp.Forms.Auth
         {
             _authService = authService;
 
+            Icon = BrandAssets.AppIcon;
+            logo.Image = BrandAssets.Logo;
+            photo.Image = BrandAssets.Slides[0];
             AcceptButton = btnLogin;
+            try
+            {
+                if (RememberedLogin.Read() is { } saved)
+                {
+                    txtEmail.Text = saved.Email;
+                    txtPassword.Text = saved.Password;
+                    chkRemember.Checked = true;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
+                System.Security.Cryptography.CryptographicException or System.Text.Json.JsonException)
+            {
+                lblError.Text = "Không đọc được mật khẩu đã lưu. Hãy đăng nhập lại.";
+            }
+            chkRemember.CheckedChanged += (_, _) =>
+            {
+                if (!chkRemember.Checked) UpdateSavedLogin(null);
+            };
             chkShowPassword.CheckedChanged += (_, _) => txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
             btnLogin.Click += BtnLogin_Click;
             lnkRegister.LinkClicked += LnkRegister_LinkClicked;
@@ -68,6 +89,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
                     return;
                 }
 
+                if (chkRemember.Checked) UpdateSavedLogin(new RememberedLogin(email, password));
                 Result = result;
                 Close();
             }
@@ -120,6 +142,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
         private void PrefillEmail(string email)
         {
+            chkRemember.Checked = false;
             txtEmail.Text = email;
             txtPassword.Text = string.Empty;
             lblError.Text = string.Empty;
@@ -133,14 +156,25 @@ namespace BobaShop.CustomerApp.Forms.Auth
             txtEmail.Enabled = !busy;
             txtPassword.Enabled = !busy;
             chkShowPassword.Enabled = !busy;
+            chkRemember.Enabled = !busy;
             lnkForgotPassword.Enabled = !busy;
             lnkRegister.Enabled = !busy;
             UseWaitCursor = busy;
         }
 
-        private void LoginForm_Load(object sender, EventArgs e)
+        private void UpdateSavedLogin(RememberedLogin? login)
         {
-
+            try
+            {
+                if (login is null) RememberedLogin.Clear();
+                else login.Save();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
+                System.Security.Cryptography.CryptographicException)
+            {
+                MessageBox.Show(this, login is null ? "Không xóa được mật khẩu đã lưu." :
+                    "Không lưu được mật khẩu trên máy này.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

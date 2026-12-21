@@ -20,10 +20,8 @@ namespace BobaShop.CustomerApp.Forms.Main;
 [DesignerCategory("Code")]
 public class CustomerMainForm : Form
 {
-    private const int HeaderHeight = 72;
-    private const int PagePadding = 32;
-    private const int LogoSize = 40;
-    private const int NavGap = 28;
+    private const int HeaderHeight = 96;
+    private const int LogoSize = 72;
     private const int ActiveIndicatorHeight = 3;
 
     private readonly LoginResult _session;
@@ -59,10 +57,11 @@ public class CustomerMainForm : Form
 
         SuspendLayout();
 
-        Text = "BobaShop";
+        Text = "Drink Management POS";
+        Icon = BrandAssets.AppIcon;
         AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(UiScale.Px(1200), UiScale.Px(720));
-        MinimumSize = new Size(UiScale.Px(1080), UiScale.Px(600));
+        MinimumSize = new Size(UiScale.Px(888), UiScale.Px(568));
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = AppColors.Background;
         ForeColor = AppColors.TextPrimary;
@@ -70,27 +69,29 @@ public class CustomerMainForm : Form
 
         _pnlHeader = new Panel
         {
-            Dock = DockStyle.Top,
-            Height = UiScale.Px(HeaderHeight),
+            Dock = DockStyle.Left,
+            Width = UiScale.Px(240),
+            AutoScroll = true,
             BackColor = AppColors.Surface,
         };
         _pnlHeader.Paint += PnlHeader_Paint;
 
         var picLogo = new PictureBox
         {
-            Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg")),
+            Image = BrandAssets.Logo,
             SizeMode = PictureBoxSizeMode.Zoom,
             Size = new Size(UiScale.Px(LogoSize), UiScale.Px(LogoSize)),
-            Location = new Point(UiScale.Px(PagePadding), UiScale.Px((HeaderHeight - LogoSize) / 2)),
+            Location = new Point(UiScale.Px(84), UiScale.Px((HeaderHeight - LogoSize) / 2)),
             TabStop = false,
         };
 
         _lblBrand = new Label
         {
             AutoSize = true,
-            Font = CustomerFonts.Brand,
+            Font = CustomerFonts.Heading,
             ForeColor = AppColors.Primary,
-            Text = "BobaShop",
+            Text = "Drink Management\nPOS",
+            TextAlign = ContentAlignment.MiddleCenter,
             UseMnemonic = false,
         };
 
@@ -100,7 +101,7 @@ public class CustomerMainForm : Form
 
         _txtSearch = new SearchBox
         {
-            Size = new Size(UiScale.Px(220), UiScale.Px(40)),
+            Size = new Size(UiScale.Px(192), UiScale.Px(40)),
             PlaceholderText = "Tìm đồ uống",
         };
 
@@ -214,7 +215,7 @@ public class CustomerMainForm : Form
     {
         try
         {
-            var products = await _menuService.GetFeaturedProductsAsync();
+            var products = await _menuService.GetProductsAsync();
             var product = products.FirstOrDefault(p => p.ProductId == productId);
 
             if (product is null)
@@ -223,7 +224,7 @@ public class CustomerMainForm : Form
                 return;
             }
 
-            using var detailForm = new picProduct(product, null);
+            using var detailForm = new picProduct(product, ProductImages.Find(product));
             detailForm.ShowDialog(this);
         }
         catch (Exception ex)
@@ -234,45 +235,31 @@ public class CustomerMainForm : Form
 
     private void LayoutHeader()
     {
-        var height = _pnlHeader.ClientSize.Height;
-        var padding = UiScale.Px(PagePadding);
-
-        var x = padding + UiScale.Px(LogoSize) + UiScale.Px(12);
-        _lblBrand.Location = new Point(x, (height - _lblBrand.PreferredHeight) / 2);
-        x += _lblBrand.PreferredWidth + UiScale.Px(32);
+        int x = UiScale.Px(24);
+        _lblBrand.Location = new Point((_pnlHeader.Width - _lblBrand.PreferredSize.Width) / 2, UiScale.Px(96));
+        _txtSearch.Location = new Point(x, UiScale.Px(168));
+        int y = UiScale.Px(240);
         foreach (var link in new[] { _lnkHome, _lnkMenu, _lnkOrders })
         {
-            link.Location = new Point(x, (height - link.PreferredHeight) / 2);
-            x += link.PreferredWidth + UiScale.Px(NavGap);
+            link.Location = new Point(x, y);
+            y += UiScale.Px(48);
         }
 
-        var right = _pnlHeader.ClientSize.Width - padding;
-        right -= _lnkLogout.PreferredWidth;
-        _lnkLogout.Location = new Point(right, (height - _lnkLogout.PreferredHeight) / 2);
-        right -= UiScale.Px(20) + _userChip.Width;
-        _userChip.Location = new Point(right, (height - _userChip.Height) / 2);
-        right -= UiScale.Px(12) + _btnCart.Width;
-        _btnCart.Location = new Point(right, (height - _btnCart.Height) / 2);
-        right -= UiScale.Px(16) + _txtSearch.Width;
-        _txtSearch.Location = new Point(right, (height - _txtSearch.Height) / 2);
-
+        _btnCart.Location = new Point(x, y);
+        int bottom = Math.Max(UiScale.Px(440), _pnlHeader.ClientSize.Height - UiScale.Px(112));
+        _userChip.Location = new Point(x, bottom);
+        _lnkLogout.Location = new Point(x, bottom + UiScale.Px(56));
         _pnlHeader.Invalidate();
     }
 
     private void PnlHeader_Paint(object? sender, PaintEventArgs e)
     {
         using var pen = new Pen(AppColors.Divider);
-        var y = _pnlHeader.ClientSize.Height - 1;
-        e.Graphics.DrawLine(pen, 0, y, _pnlHeader.ClientSize.Width, y);
-
-        var indicatorHeight = UiScale.Px(ActiveIndicatorHeight);
+        int right = _pnlHeader.ClientSize.Width - 1;
+        e.Graphics.DrawLine(pen, right, 0, right, _pnlHeader.Height);
         using var indicator = new SolidBrush(AppColors.Primary);
-        e.Graphics.FillRectangle(
-            indicator,
-            _activeNavLink.Left,
-            _pnlHeader.ClientSize.Height - indicatorHeight,
-            _activeNavLink.Width,
-            indicatorHeight);
+        e.Graphics.FillRectangle(indicator, 0, _activeNavLink.Top,
+            UiScale.Px(ActiveIndicatorHeight), _activeNavLink.Height);
     }
 
     private void UpdateCartCount(object? sender, EventArgs e)

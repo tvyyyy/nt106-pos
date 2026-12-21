@@ -29,7 +29,7 @@ public class PageFooter : Control
     // Độ đậm của đường kẻ trắng phía trên dòng ghi chú, 0 đến 255.
     private const int DividerAlpha = 70;
 
-    private const string Note = "© 2026 BobaShop. Đồ án môn NT106, thông tin trên trang chỉ mang tính minh họa.";
+    private const string Note = "© 2026 Drink Management POS. Đồ án môn NT106, thông tin trên trang chỉ mang tính minh họa.";
 
     private static readonly FooterColumn AddressColumn = new(
         "ĐỊA CHỈ",

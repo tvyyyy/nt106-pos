@@ -406,17 +406,40 @@ public class ImageSlideshow : Control
         });
     }
 
+    [DefaultValue(false)]
+    public bool ShowTriptych { get; set; }
+
     private void DrawCover(Graphics graphics, Image image, float zoom, float alpha)
+    {
+        if (!ShowTriptych || _images.Count != 3)
+        {
+            DrawPhoto(graphics, image, ClientRectangle, zoom, alpha, 0.5F);
+            return;
+        }
+
+        int first = _images.IndexOf(image);
+        for (int i = 0; i < 3; i++)
+        {
+            int left = Width * i / 3;
+            var bounds = new Rectangle(left, 0, Width * (i + 1) / 3 - left, Height);
+            var state = graphics.Save();
+            graphics.SetClip(bounds, CombineMode.Intersect);
+            DrawPhoto(graphics, _images[(first + i) % 3], bounds, zoom, alpha, 0.88F);
+            graphics.Restore(state);
+        }
+    }
+
+    private static void DrawPhoto(Graphics graphics, Image image, Rectangle bounds, float zoom, float alpha, float focus)
     {
         if (image.Width <= 0 || image.Height <= 0)
         {
             return;
         }
 
-        var scale = Math.Max(ClientSize.Width / (float)image.Width, ClientSize.Height / (float)image.Height) * zoom;
+        var scale = Math.Max(bounds.Width / (float)image.Width, bounds.Height / (float)image.Height) * zoom;
         var width = image.Width * scale;
         var height = image.Height * scale;
-        var destination = new RectangleF((ClientSize.Width - width) / 2F, (ClientSize.Height - height) / 2F, width, height);
+        var destination = new RectangleF(bounds.X + (bounds.Width - width) / 2F, bounds.Y + (bounds.Height - height) * focus, width, height);
 
         if (alpha >= 1F)
         {
