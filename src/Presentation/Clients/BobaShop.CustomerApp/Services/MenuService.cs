@@ -53,7 +53,7 @@ public sealed class MenuService : IMenuService
                 product.CategoryId,
                 product.ProductName,
                 product.Price,
-                product.ImageUrl))
+                product.ImageUrl, product.Description))
             .ToList();
     }
 }

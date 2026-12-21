@@ -290,7 +290,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             var lblItemName = new Label
             {
                 AutoSize = true,
-                Font = new Font("Segoe UI", 10.2F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.2F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(28, 32, 36),
                 Text = item.Name,
                 Location = new Point(82, 14)
@@ -299,7 +299,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             var lblSub = new Label
             {
                 AutoSize = true,
-                Font = new Font("Segoe UI", 9F),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F),
                 ForeColor = Color.FromArgb(95, 100, 108),
                 Text = _isToppingMode ? "Topping thêm" : item.CategoryName,
                 Location = new Point(82, 46)
@@ -311,7 +311,7 @@ namespace BobaShop.AdminApp.Forms.Menu
                 Size = new Size(110, 24),
                 BackColor = item.IsAvailable ? Color.FromArgb(220, 242, 212) : Color.FromArgb(254, 226, 226),
                 ForeColor = item.IsAvailable ? Color.FromArgb(34, 104, 34) : Color.FromArgb(185, 28, 28),
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Bold),
                 Text = item.IsAvailable ? "Đang bán" : "Hết hàng",
                 TextAlign = ContentAlignment.MiddleCenter,
                 Location = new Point(card.Width - 122, 12),
@@ -323,7 +323,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             {
                 AutoSize = false,
                 Size = new Size(120, 22),
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(28, 32, 36),
                 Text = Formatter.Currency(item.BasePrice),
                 TextAlign = ContentAlignment.MiddleRight,

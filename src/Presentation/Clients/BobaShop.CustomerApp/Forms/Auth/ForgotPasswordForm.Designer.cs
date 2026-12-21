@@ -48,7 +48,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 15F);
+            label1.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(15F);
             label1.ForeColor = Color.Black;
             label1.Location = new Point(222, 36);
             label1.Name = "label1";
@@ -155,7 +155,7 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
-            label2.Font = new Font("Segoe UI", 12F);
+            label2.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(12F);
             label2.ForeColor = Color.Gainsboro;
             label2.Location = new Point(52, 89);
             label2.Name = "label2";

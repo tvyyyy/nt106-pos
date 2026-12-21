@@ -78,7 +78,10 @@ namespace BobaShop.CustomerApp.Forms
 
         private async Task LoadApiToppingsAsync()
         {
+            foreach (var box in new[] { chkTranChauDen, chkTranChauTrang, chkThachDua, chkPudding, chkKemCheese })
+                box.Enabled = false;
             var res = await _orderApi.GetToppingsAsync();
+            if (IsDisposed) return;
             if (res.Success && res.Data is not null)
             {
                 _apiToppings = res.Data;
@@ -94,20 +97,10 @@ namespace BobaShop.CustomerApp.Forms
         private void BindToppingLabel(CheckBox chk, string name)
         {
             var match = _apiToppings.FirstOrDefault(t =>
-                t.ToppingName.Contains(name, StringComparison.OrdinalIgnoreCase) ||
-                name.Contains(t.ToppingName, StringComparison.OrdinalIgnoreCase));
-            if (match is not null)
-                chk.Text = $"{match.ToppingName} (+{match.Price / 1000m:0}k)";
-        }
-
-        private CartTopping ResolveTopping(string name, int fallbackId, decimal fallbackPrice)
-        {
-            var match = _apiToppings.FirstOrDefault(t =>
-                t.ToppingName.Contains(name, StringComparison.OrdinalIgnoreCase) ||
-                name.Contains(t.ToppingName, StringComparison.OrdinalIgnoreCase));
-            return match is not null
-                ? new CartTopping { ToppingID = match.ToppingID, ToppingName = match.ToppingName, Price = match.Price }
-                : new CartTopping { ToppingID = fallbackId, ToppingName = name, Price = fallbackPrice };
+                string.Equals(t.ToppingName, name, StringComparison.OrdinalIgnoreCase));
+            chk.Enabled = match is not null;
+            chk.Tag = match;
+            chk.Text = match is null ? $"{name} (hết)" : $"{match.ToppingName} (+{Formatter.Currency(match.Price)})";
         }
 
         private void Option_CheckedChanged(object? sender, EventArgs e) => UpdateTotalDisplay();
@@ -129,21 +122,25 @@ namespace BobaShop.CustomerApp.Forms
             UpdateTotalDisplay();
         }
 
-        private decimal GetSizeExtraPrice()
+        internal void SetOptions(string size, string sugar, string ice, int quantity)
         {
-            if (rbSizeL.Checked) return 10000m;
-            if (rbSizeM.Checked) return 5000m;
-            return 0m;
+            (size == "L" ? rbSizeL : size == "M" ? rbSizeM : rbSizeS).Checked = true;
+            (sugar == "100%" ? rbSugar100 : sugar == "70%" ? rbSugar70 : sugar == "50%" ? rbSugar50 : rbSugar0).Checked = true;
+            (ice == "100%" ? rbIce100 : ice == "70%" ? rbIce70 : ice == "50%" ? rbIce50 : rbIce0).Checked = true;
+            _quantity = quantity;
+            lblQuantity.Text = quantity.ToString();
+            UpdateTotalDisplay();
         }
+
+        private decimal GetSizeExtraPrice() =>
+            MenuProduct.SizeExtra(rbSizeL.Checked ? "L" : rbSizeM.Checked ? "M" : "S");
 
         private List<CartTopping> GetSelectedToppings()
         {
             var toppings = new List<CartTopping>();
-            if (chkTranChauDen.Checked) toppings.Add(ResolveTopping("Trân châu đen", 1, 5000m));
-            if (chkTranChauTrang.Checked) toppings.Add(ResolveTopping("Trân châu trắng", 2, 6000m));
-            if (chkThachDua.Checked) toppings.Add(ResolveTopping("Thạch dừa", 3, 5000m));
-            if (chkPudding.Checked) toppings.Add(ResolveTopping("Pudding", 4, 7000m));
-            if (chkKemCheese.Checked) toppings.Add(ResolveTopping("Kem Cheese", 5, 10000m));
+            foreach (var box in new[] { chkTranChauDen, chkTranChauTrang, chkThachDua, chkPudding, chkKemCheese })
+                if (box.Checked && box.Tag is ToppingDto topping)
+                    toppings.Add(new CartTopping { ToppingID = topping.ToppingID, ToppingName = topping.ToppingName, Price = topping.Price });
             return toppings;
         }
 

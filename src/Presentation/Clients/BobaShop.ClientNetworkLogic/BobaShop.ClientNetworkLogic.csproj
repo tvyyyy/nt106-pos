@@ -5,7 +5,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Theme\Fonts\*.ttf" />
+    <EmbeddedResource Include="Theme\Fonts\Inter-*.ttf;Theme\Fonts\Baloo2-*.ttf" />
+    <None Update="Theme\Fonts\Inter-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

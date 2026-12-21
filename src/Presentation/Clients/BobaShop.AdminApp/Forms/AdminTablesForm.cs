@@ -229,7 +229,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             var lblName = new Label
             {
                 AutoSize = true,
-                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(12F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(28, 32, 36),
                 Text = table.TableName,
                 Location = new Point(16, 14)
@@ -241,7 +241,7 @@ namespace BobaShop.AdminApp.Forms.Tables
                 Size = new Size(116, 24),
                 BackColor = stBg,
                 ForeColor = stFg,
-                Font = new Font("Segoe UI", 8.2F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.2F, FontStyle.Bold),
                 Text = stText,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Location = new Point(16, 48)
@@ -251,7 +251,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             var lblMeta = new Label
             {
                 AutoSize = true,
-                Font = new Font("Segoe UI", 8.8F),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.8F),
                 ForeColor = Color.FromArgb(90, 96, 104),
                 Text = $"{table.Capacity} ghế  •  {ShortAreaName(table.Area)}",
                 Location = new Point(16, 84)
@@ -260,7 +260,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             var lblOrderTag = new Label
             {
                 AutoSize = true,
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(46, 125, 50),
                 Text = table.ActiveOrderId is not null ? $"Đơn #{table.ActiveOrderId}" : string.Empty,
                 Location = new Point(16, 106)

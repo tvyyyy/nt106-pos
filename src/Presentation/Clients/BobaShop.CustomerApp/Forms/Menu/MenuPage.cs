@@ -1,242 +1,147 @@
-using System.ComponentModel;
 using BobaShop.ClientNetworkLogic.Helpers;
-using BobaShop.ClientNetworkLogic.Theme;
 using BobaShop.CustomerApp.Controls;
 using BobaShop.CustomerApp.Services;
+using static BobaShop.ClientNetworkLogic.Helpers.UiScale;
+using static BobaShop.CustomerApp.Controls.PosUi;
 
 namespace BobaShop.CustomerApp.Forms.Menu;
 
-/// <summary>
-/// Trang Thực đơn, hiển thị bên trong CustomerMainForm: toàn bộ đồ uống đang bán,
-/// lọc theo danh mục và theo từ khóa gõ ở ô tìm kiếm trên thanh đầu trang.
-/// </summary>
-[DesignerCategory("Code")]
 public class MenuPage : Panel
 {
-    private const int PagePadding = 32;
-
-    private readonly IMenuService _menuService;
-    private readonly List<Button> _categoryChips = new();
-
-    private readonly Label _lblTitle;
-    private readonly FlowLayoutPanel _flpCategories;
-    private readonly Label _lblStatus;
-    private readonly ProductGrid _grid;
-
-    // Null nghĩa là đang chọn "Tất cả".
-    private int? _selectedCategoryId;
-    private string _searchQuery = string.Empty;
-    private bool _isMenuLoaded;
-    private bool _isLayingOut;
+    private readonly IMenuService _service;
+    private readonly FlowLayoutPanel _tabs = new() { WrapContents = true };
+    private readonly Label _heading = Caption("Thực đơn", CustomerFonts.Heading, ShopPalette.TextPrimary);
+    private readonly Label _count = Caption("Đang tải…");
+    private readonly Panel _list = new() { AutoScroll = true };
+    private readonly List<DrinkTile> _tiles = new();
+    private int? _category;
+    private string _query = "";
+    private DrinkTile? _selected;
+    private bool _arranging;
 
     public MenuPage(IMenuService menuService)
     {
-        _menuService = menuService;
-
-        AutoScroll = true;
-        AutoScrollMargin = new Size(0, UiScale.Px(PagePadding));
+        _service = menuService;
+        DoubleBuffered = true;
         BackColor = ShopPalette.Background;
-
-        _lblTitle = new Label
-        {
-            AutoSize = true,
-            Font = CustomerFonts.Title,
-            ForeColor = ShopPalette.TextPrimary,
-            Text = "Thực đơn",
-            UseMnemonic = false,
-        };
-
-        _flpCategories = new FlowLayoutPanel
-        {
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = true,
-            BackColor = ShopPalette.Background,
-        };
-
-        _lblStatus = new Label
-        {
-            AutoSize = true,
-            Font = CustomerFonts.Body,
-            ForeColor = ShopPalette.TextSecondary,
-            UseMnemonic = false,
-            Visible = false,
-        };
-
-        _grid = new ProductGrid();
-
-        Controls.Add(_lblTitle);
-        Controls.Add(_flpCategories);
-        Controls.Add(_lblStatus);
-        Controls.Add(_grid);
-
-        VisibleChanged += (_, _) => LayoutContent();
-        Resize += (_, _) => LayoutContent();
-        LayoutContent();
+        _count.TextAlign = ContentAlignment.MiddleRight;
+        Controls.AddRange([_tabs, _heading, _count, _list]);
+        SizeChanged += (_, _) => Arrange();
+        VisibleChanged += (_, _) => Arrange();
     }
 
-    /// <summary>Tải danh mục và toàn bộ món.</summary>
     public async Task LoadAsync()
     {
-        SetStatus("Đang tải thực đơn...");
         try
         {
-            var categoriesTask = _menuService.GetCategoriesAsync();
-            var productsTask = _menuService.GetProductsAsync();
-            var categories = await categoriesTask;
-            var products = await productsTask;
-            if (IsDisposed)
+            var categories = _service.GetCategoriesAsync();
+            var products = _service.GetProductsAsync();
+            await Task.WhenAll(categories, products);
+            if (IsDisposed) return;
+            AddTab("Tất cả", null);
+            var groups = (await categories).ToDictionary(c => c.CategoryId, c => c.CategoryName);
+            foreach (var group in groups) AddTab(group.Value, group.Key);
+            foreach (var product in await products)
             {
-                return;
+                var tile = new DrinkTile(product, groups.GetValueOrDefault(product.CategoryId, "Đồ uống"));
+                tile.Selected += () =>
+                {
+                    _selected = tile;
+                    Arrange();
+                    _list.ScrollControlIntoView(tile);
+                };
+                _tiles.Add(tile);
+                _list.Controls.Add(tile);
             }
-
-            BuildCategoryChips(categories);
-            _grid.SetProducts(products);
-            _isMenuLoaded = true;
-            ApplyFilter();
+            Filter();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            if (!IsDisposed)
-            {
-                SetStatus("Không tải được thực đơn. Vui lòng mở lại ứng dụng.");
-            }
+            System.Diagnostics.Debug.WriteLine(ex);
+            if (!IsDisposed) _count.Text = "Không tải được thực đơn";
         }
     }
 
-    /// <summary>Đặt từ khóa tìm kiếm (lấy từ ô tìm kiếm trên thanh đầu trang) và lọc lại.</summary>
-    public void SetSearchQuery(string? text)
+    private void AddTab(string text, int? id)
     {
-        _searchQuery = SearchText.Normalize(text);
-        ApplyFilter();
+        var tab = ActionButton(text);
+        tab.Tag = id;
+        tab.Size = new Size(Math.Max(Px(88), TextRenderer.MeasureText(text, Small).Width + Px(24)), Px(36));
+        tab.Margin = new Padding(0, 0, Px(8), Px(8));
+        tab.Click += (_, _) => { _category = id; Filter(); };
+        _tabs.Controls.Add(tab);
     }
 
-    private void BuildCategoryChips(IReadOnlyList<MenuCategory> categories)
+    public void SetSearchQuery(string? query)
     {
-        _flpCategories.SuspendLayout();
-        _flpCategories.Controls.Clear();
-        foreach (var chip in _categoryChips)
+        _query = SearchText.Normalize(query);
+        Filter();
+    }
+
+    private void Filter()
+    {
+        foreach (Button tab in _tabs.Controls)
         {
-            chip.Dispose();
+            bool active = (int?)tab.Tag == _category;
+            tab.BackColor = active ? ShopPalette.Selected : ShopPalette.Surface;
+            tab.FlatAppearance.BorderColor = active ? ShopPalette.Primary : ShopPalette.Divider;
+            if (active) _heading.Text = _category == null ? "Thực đơn" : tab.Text;
         }
-
-        _categoryChips.Clear();
-
-        AddCategoryChip("Tất cả", null);
-        foreach (var category in categories)
+        foreach (var tile in _tiles)
         {
-            AddCategoryChip(category.CategoryName, category.CategoryId);
+            tile.Matches = (_category == null || tile.Product.CategoryId == _category)
+                && SearchText.Contains(tile.Product.ProductName, _query);
+            tile.Visible = tile.Matches;
         }
-
-        _flpCategories.ResumeLayout(true);
-        UpdateChipStyles();
+        _selected = _tiles.FirstOrDefault(t => t.Matches);
+        int count = _tiles.Count(t => t.Matches);
+        _count.Text = count == 0 ? "Không tìm thấy món" : $"{count} món";
+        _list.AutoScrollPosition = Point.Empty;
+        Arrange();
     }
 
-    private void AddCategoryChip(string text, int? categoryId)
+    private void Arrange()
     {
-        var chip = new Button
-        {
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            MinimumSize = new Size(0, UiScale.Px(40)),
-            Padding = new Padding(UiScale.Px(16), 0, UiScale.Px(16), 0),
-            Margin = new Padding(0, 0, UiScale.Px(8), UiScale.Px(8)),
-            FlatStyle = FlatStyle.Flat,
-            Font = CustomerFonts.BodyBold,
-            Text = text,
-            Tag = categoryId,
-            Cursor = Cursors.Hand,
-            UseMnemonic = false,
-            UseVisualStyleBackColor = false,
-        };
-        chip.FlatAppearance.BorderSize = 1;
-        chip.Click += (_, _) =>
-        {
-            _selectedCategoryId = categoryId;
-            UpdateChipStyles();
-            ApplyFilter();
-        };
-
-        _categoryChips.Add(chip);
-        _flpCategories.Controls.Add(chip);
-    }
-
-    private void UpdateChipStyles()
-    {
-        foreach (var chip in _categoryChips)
-        {
-            var selected = Equals(chip.Tag, _selectedCategoryId);
-            chip.BackColor = selected ? ShopPalette.Primary : ShopPalette.Surface;
-            chip.ForeColor = selected ? ShopPalette.OnPrimary : ShopPalette.TextPrimary;
-            chip.FlatAppearance.BorderColor = selected ? ShopPalette.Primary : ShopPalette.InputBorder;
-            chip.FlatAppearance.MouseOverBackColor = selected ? ShopPalette.PrimaryDark : ShopPalette.Divider;
-            chip.FlatAppearance.MouseDownBackColor = selected ? ShopPalette.PrimaryDark : ShopPalette.Divider;
-        }
-    }
-
-    /// <summary>Hiện các món khớp danh mục đang chọn và từ khóa tìm kiếm, ẩn các món còn lại.</summary>
-    private void ApplyFilter()
-    {
-        if (!_isMenuLoaded)
-        {
-            // Gõ tìm kiếm trong lúc đang tải thì chưa có gì để lọc, tải xong sẽ lọc lại.
-            return;
-        }
-
-        var visibleCount = _grid.ApplyFilter(product =>
-            (_selectedCategoryId is null || product.CategoryId == _selectedCategoryId)
-            && SearchText.Contains(product.ProductName, _searchQuery));
-
-        SetStatus(visibleCount == 0 ? "Không tìm thấy món phù hợp." : null);
-    }
-
-    /// <summary>Đặt dòng trạng thái dưới hàng danh mục. Truyền null để ẩn.</summary>
-    private void SetStatus(string? text)
-    {
-        _lblStatus.Text = text ?? string.Empty;
-        _lblStatus.Visible = text is not null;
-        LayoutContent();
-    }
-
-    /// <summary>Xếp tiêu đề, hàng danh mục và lưới món từ trên xuống theo bề rộng hiện tại.</summary>
-    private void LayoutContent()
-    {
-        if (_isLayingOut)
-        {
-            return;
-        }
-
-        _isLayingOut = true;
+        if (_arranging || Width < Px(200)) return;
+        _arranging = true;
+        _list.SuspendLayout();
         try
         {
-            var padding = UiScale.Px(PagePadding);
-            var width = Math.Max(UiScale.Px(400), ClientSize.Width - (padding * 2));
-
-            // Khi đang cuộn, vị trí control con tính theo điểm cuộn hiện tại.
-            var origin = AutoScrollPosition;
-            var x = padding + origin.X;
-            var y = padding + origin.Y;
-
-            _lblTitle.Location = new Point(x - UiScale.Px(6), y);
-            y += _lblTitle.PreferredHeight + UiScale.Px(16);
-
-            var categoriesHeight = Math.Max(
-                UiScale.Px(46),
-                _flpCategories.GetPreferredSize(new Size(width, 0)).Height);
-            _flpCategories.SetBounds(x, y, width, categoriesHeight);
-            y += categoriesHeight + UiScale.Px(16);
-
-            _lblStatus.Location = new Point(x, y);
-            if (_lblStatus.Visible)
+            int pad = Px(16), width = ClientSize.Width - 2 * pad;
+            int columnsForTabs = width >= Px(8 * 152) ? 8 : width >= Px(4 * 152) ? 4 : 3;
+            _tabs.SuspendLayout();
+            foreach (Button tab in _tabs.Controls)
             {
-                y += _lblStatus.PreferredHeight + UiScale.Px(16);
+                tab.Width = width / columnsForTabs - Px(8);
+                tab.Height = width / columnsForTabs < Px(144) ? Px(48) : Px(36);
             }
-
-            _grid.Location = new Point(x - _grid.HorizontalInset, y);
-            _grid.LayoutForWidth(width);
+            _tabs.ResumeLayout(true);
+            int tabsHeight = _tabs.GetPreferredSize(new Size(width, 0)).Height;
+            _tabs.SetBounds(pad, pad, width, tabsHeight);
+            int y = pad + tabsHeight;
+            _heading.SetBounds(pad, y, width / 2, Px(40));
+            _count.SetBounds(pad + width / 2, y, width / 2, Px(40));
+            y += Px(48);
+            _list.SetBounds(0, y, Width, Math.Max(0, Height - y));
+            int usable = width - SystemInformation.VerticalScrollBarWidth;
+            int columns = usable >= Px(592) ? 2 : 1;
+            int cell = (usable - (columns - 1) * pad) / columns;
+            int[] heights = [0, 0];
+            int i = 0;
+            foreach (var tile in _tiles.Where(t => t.Matches))
+            {
+                int col = i++ % columns;
+                bool expanded = tile == _selected;
+                int height = Px(expanded ? 324 : 124);
+                tile.SetBounds(pad + col * (cell + pad), heights[col] + _list.AutoScrollPosition.Y, cell, height);
+                tile.Expand(expanded);
+                heights[col] += height + pad;
+            }
         }
         finally
         {
-            _isLayingOut = false;
+            _list.ResumeLayout(true);
+            _arranging = false;
         }
     }
 }

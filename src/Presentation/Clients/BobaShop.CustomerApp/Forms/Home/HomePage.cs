@@ -38,6 +38,7 @@ public class HomePage : Panel
     private readonly ProductGrid _grid;
     private readonly PageFooter _footer;
 
+    private IReadOnlyDictionary<int, string?> _descriptions = new Dictionary<int, string?>();
     private bool _isLayingOut;
     private bool _scrollRefreshPending;
 
@@ -90,12 +91,12 @@ public class HomePage : Panel
         {
             AutoSize = false,
             Size = new Size(UiScale.Px(160), UiScale.Px(40)),
-            BackColor = ShopPalette.Brown,
+            BackColor = ShopPalette.Selected,
             TextAlign = ContentAlignment.MiddleCenter,
             Font = CustomerFonts.BodyBold,
             Text = "Xem thực đơn  →",
             LinkColor = ShopPalette.TextPrimary,
-            ActiveLinkColor = ShopPalette.PrimaryDark,
+            ActiveLinkColor = ShopPalette.OnPrimary,
             VisitedLinkColor = ShopPalette.TextPrimary,
             LinkBehavior = LinkBehavior.HoverUnderline,
             TabStop = true,
@@ -163,10 +164,10 @@ public class HomePage : Panel
         if (IsDisposed) return;
 
         _lblForYou.Text = personalized ? "Dành cho bạn" : "Gợi ý hôm nay";
-        _pnlPopular.LoadData(await popular, _apiClient);
-        _pnlTopRated.LoadData(await rated, _apiClient);
-        _pnlNew.LoadData(await arrivals, _apiClient);
-        _pnlForYou.LoadData(personal, _apiClient);
+        _pnlPopular.LoadData(await popular, _apiClient, _descriptions);
+        _pnlTopRated.LoadData(await rated, _apiClient, _descriptions);
+        _pnlNew.LoadData(await arrivals, _apiClient, _descriptions);
+        _pnlForYou.LoadData(personal, _apiClient, _descriptions);
         LayoutContent();
     }
 
@@ -213,6 +214,7 @@ public class HomePage : Panel
             var products = await _menuService.GetFeaturedProductsAsync();
             if (IsDisposed) return;
 
+            _descriptions = products.ToDictionary(p => p.ProductId, p => p.Description);
             _grid.SetProducts(products.Take(FeaturedLimit));
             SetStatus(_lblFeaturedStatus, products.Count == 0 ? "Hiện chưa có món nổi bật." : null);
         }

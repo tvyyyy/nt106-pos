@@ -19,13 +19,11 @@ public class UserChip : Control
     private const int MaxNameWidth = 200;
 
     private readonly string _displayName;
-    private readonly string _initials;
     private bool _isHovered;
 
     public UserChip(string? fullName)
     {
         _displayName = string.IsNullOrWhiteSpace(fullName) ? "Tài khoản" : fullName.Trim();
-        _initials = Formatter.Initials(fullName);
 
         SetStyle(
             ControlStyles.AllPaintingInWmPaint
@@ -90,23 +88,9 @@ public class UserChip : Control
         graphics.SmoothingMode = SmoothingMode.AntiAlias;
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
-        var highlighted = _isHovered || Focused;
-        var accent = highlighted ? ShopPalette.PrimaryDark : ShopPalette.Primary;
-
-        // Hình tròn mang chữ cái đầu.
         var avatarSize = UiScale.Px(AvatarSize);
         var avatarBounds = new Rectangle(0, (Height - avatarSize) / 2, avatarSize - 1, avatarSize - 1);
-        using var avatarBrush = new SolidBrush(accent);
-        graphics.FillEllipse(avatarBrush, avatarBounds);
-
-        using var initialsBrush = new SolidBrush(ShopPalette.OnPrimary);
-        using var centered = new StringFormat
-        {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-            FormatFlags = StringFormatFlags.NoWrap,
-        };
-        graphics.DrawString(_initials, CustomerFonts.BodyBold, initialsBrush, avatarBounds, centered);
+        CustomerAvatar.Draw(graphics, avatarBounds);
 
         // Tên khách, căn giữa theo chiều dọc với hình tròn.
         var textLeft = avatarSize + UiScale.Px(AvatarTextGap);
@@ -116,7 +100,7 @@ public class UserChip : Control
             _displayName,
             CustomerFonts.BodyBold,
             textBounds,
-            accent,
+            _isHovered || Focused ? ShopPalette.Highlight : ShopPalette.TextPrimary,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis
             | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
     }

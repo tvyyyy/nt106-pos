@@ -338,6 +338,10 @@ namespace BobaShop.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("NOW()");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<string>("ImageURL")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");

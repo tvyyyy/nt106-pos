@@ -62,7 +62,7 @@
 
             // lblTitle
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(47, 62, 30);
             this.lblTitle.Location = new System.Drawing.Point(18, 11);
             this.lblTitle.Name = "lblTitle";
@@ -73,7 +73,7 @@
             // btnMinWin
             this.btnMinWin.FlatAppearance.BorderSize = 0;
             this.btnMinWin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMinWin.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnMinWin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnMinWin.Location = new System.Drawing.Point(920, 4);
             this.btnMinWin.Name = "btnMinWin";
             this.btnMinWin.Size = new System.Drawing.Size(40, 34);
@@ -83,7 +83,7 @@
             // btnMaxWin
             this.btnMaxWin.FlatAppearance.BorderSize = 0;
             this.btnMaxWin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMaxWin.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnMaxWin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnMaxWin.Location = new System.Drawing.Point(962, 4);
             this.btnMaxWin.Name = "btnMaxWin";
             this.btnMaxWin.Size = new System.Drawing.Size(40, 34);
@@ -94,7 +94,7 @@
             // btnCloseWin
             this.btnCloseWin.FlatAppearance.BorderSize = 0;
             this.btnCloseWin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCloseWin.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnCloseWin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnCloseWin.Location = new System.Drawing.Point(1004, 4);
             this.btnCloseWin.Name = "btnCloseWin";
             this.btnCloseWin.Size = new System.Drawing.Size(40, 34);
@@ -133,7 +133,7 @@
             // Header Style
             headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             headerStyle.BackColor = System.Drawing.Color.FromArgb(85, 107, 47);
-            headerStyle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            headerStyle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, System.Drawing.FontStyle.Bold);
             headerStyle.ForeColor = System.Drawing.Color.White;
             this.dgvOrders.ColumnHeadersDefaultCellStyle = headerStyle;
             this.dgvOrders.ColumnHeadersHeight = 48;
@@ -142,7 +142,7 @@
             // Row Style
             rowStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             rowStyle.BackColor = System.Drawing.Color.FromArgb(243, 236, 224);
-            rowStyle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
+            rowStyle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, System.Drawing.FontStyle.Regular);
             rowStyle.ForeColor = System.Drawing.Color.FromArgb(31, 36, 27);
             rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(232, 223, 204);
             rowStyle.SelectionForeColor = System.Drawing.Color.Black;
@@ -211,7 +211,7 @@
 
             // lblNotify
             this.lblNotify.AutoSize = true;
-            this.lblNotify.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.lblNotify.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, System.Drawing.FontStyle.Regular);
             this.lblNotify.ForeColor = System.Drawing.Color.FromArgb(44, 56, 30);
             this.lblNotify.Location = new System.Drawing.Point(20, 13);
             this.lblNotify.Name = "lblNotify";
@@ -221,7 +221,7 @@
             this.btnLamMoi.BackColor = System.Drawing.Color.FromArgb(206, 222, 138);
             this.btnLamMoi.FlatAppearance.BorderSize = 0;
             this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnLamMoi.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnLamMoi.ForeColor = System.Drawing.Color.FromArgb(42, 59, 20);
             this.btnLamMoi.Location = new System.Drawing.Point(835, 18);
             this.btnLamMoi.Name = "btnLamMoi";
@@ -235,7 +235,7 @@
             this.btnDong.BackColor = System.Drawing.Color.FromArgb(155, 148, 134);
             this.btnDong.FlatAppearance.BorderSize = 0;
             this.btnDong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDong.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnDong.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnDong.ForeColor = System.Drawing.Color.White;
             this.btnDong.Location = new System.Drawing.Point(820, 80);
             this.btnDong.Name = "btnDong";

@@ -10,7 +10,7 @@ namespace BobaShop.Persistence.Repositories;
 public sealed class MenuRepository(ApplicationDbContext db) : IMenuRepository
 {
     private static readonly Expression<Func<Product, ProductDto>> Project = p =>
-        new ProductDto(p.ProductID, p.CategoryID, p.Category.CategoryName, p.ProductName, p.Price, p.ImageURL, p.IsAvailable, p.CreatedAt);
+        new ProductDto(p.ProductID, p.CategoryID, p.Category.CategoryName, p.ProductName, p.Price, p.ImageURL, p.IsAvailable, p.CreatedAt, p.Description);
 
     public async Task<IReadOnlyList<CategoryDto>> GetCategoriesAsync(CancellationToken ct) =>
         await db.Categories.AsNoTracking().OrderBy(c => c.CategoryName).ThenBy(c => c.CategoryID)

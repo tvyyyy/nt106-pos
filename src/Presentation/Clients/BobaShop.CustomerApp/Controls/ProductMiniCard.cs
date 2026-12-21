@@ -11,7 +11,7 @@ namespace BobaShop.CustomerApp.Controls
         private PictureBox picProductImage = null!;
         private Label lblProductName = null!;
         private Label lblPrice = null!;
-        private readonly Label _reason = new();
+        private readonly DrinkDescription _reason = new(null);
 
 
         public ProductMiniCard()
@@ -40,10 +40,10 @@ namespace BobaShop.CustomerApp.Controls
             lblProductName = new Label
             {
                 Text = "Trà Sữa Trân Châu",
-                Font = CustomerFonts.Create(11, FontStyle.Bold),
+                Font = CustomerFonts.ProductName,
                 ForeColor = ShopPalette.TextPrimary,
                 Location = new Point(Px(16), Px(120)),
-                Size = new Size(Px(176), Px(48)),
+                Size = new Size(Px(176), Px(42)),
                 AutoEllipsis = true
             };
             this.Controls.Add(lblProductName);
@@ -51,16 +51,15 @@ namespace BobaShop.CustomerApp.Controls
             lblPrice = new Label
             {
                 Text = "35.000đ",
-                Font = CustomerFonts.Create(12, FontStyle.Bold),
-                ForeColor = ShopPalette.Primary,
-                Location = new Point(Px(16), Px(168)),
+                Font = CustomerFonts.Price,
+                ForeColor = ShopPalette.Highlight,
+                Location = new Point(Px(16), Px(200)),
                 Size = new Size(Px(176), Px(32))
             };
             this.Controls.Add(lblPrice);
-            _reason.SetBounds(Px(16), Px(200), Px(176), Px(32));
+            _reason.SetBounds(Px(16), Px(164), Px(176), Px(34));
             _reason.ForeColor = ShopPalette.TextSecondary;
             _reason.Font = CustomerFonts.Caption;
-            _reason.AutoEllipsis = true;
             Controls.Add(_reason);
         }
 

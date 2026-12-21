@@ -128,7 +128,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F);
+            label1.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(12F);
             label1.ForeColor = Color.Black;
             label1.Location = new Point(145, 24);
             label1.Name = "label1";

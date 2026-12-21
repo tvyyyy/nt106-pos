@@ -15,7 +15,7 @@ public class ProductCard : Control
     public const float ImageRatio = 0.62F;
 
     /// <summary>Chiều cao phần chữ dưới ảnh, tính bằng pixel ở 100%.</summary>
-    public const int TextAreaHeight = 96;
+    public const int TextAreaHeight = 124;
 
     private const int TextPadding = 12;
 
@@ -83,24 +83,26 @@ public class ProductCard : Control
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
         var padding = UiScale.Px(TextPadding);
-        var priceHeight = (float)Math.Ceiling(CustomerFonts.Heading.GetHeight(graphics));
+        var priceHeight = (float)Math.Ceiling(CustomerFonts.Price.GetHeight(graphics));
         var priceTop = Height - padding - priceHeight;
         var nameBounds = new RectangleF(
             padding,
             imageHeight + padding,
             Width - (padding * 2),
-            Math.Max(0F, priceTop - imageHeight - padding));
+            UiScale.Px(40));
 
         using var nameBrush = new SolidBrush(ShopPalette.TextPrimary);
-        using var priceBrush = new SolidBrush(ShopPalette.Primary);
+        using var priceBrush = new SolidBrush(ShopPalette.Highlight);
         using var nameFormat = new StringFormat
         {
             Trimming = StringTrimming.EllipsisWord,
             FormatFlags = StringFormatFlags.LineLimit,
         };
 
-        graphics.DrawString(Product.ProductName, CustomerFonts.BodyBold, nameBrush, nameBounds, nameFormat);
-        graphics.DrawString(Formatter.Currency(Product.Price), CustomerFonts.Heading, priceBrush, padding, priceTop);
+        graphics.DrawString(Product.ProductName, CustomerFonts.ProductName, nameBrush, nameBounds, nameFormat);
+        DrinkDescription.Draw(graphics, Product.Description,
+            new RectangleF(padding, nameBounds.Bottom, Width - padding * 2, UiScale.Px(36)));
+        graphics.DrawString(Formatter.Currency(Product.Price), CustomerFonts.Price, priceBrush, padding, priceTop);
 
         using var border = new Pen(ShopPalette.Divider);
         graphics.DrawRectangle(border, 0, 0, Width - 1, Height - 1);

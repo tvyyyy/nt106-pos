@@ -115,7 +115,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblTitle
             lblTitle.AutoSize = false;
-            lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(28, 32, 36);
             lblTitle.Location = new Point(23, 13);
             lblTitle.Name = "lblTitle";
@@ -126,7 +126,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblSummaryStats
             lblSummaryStats.AutoSize = false;
-            lblSummaryStats.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblSummaryStats.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
             lblSummaryStats.ForeColor = Color.FromArgb(46, 125, 50);
             lblSummaryStats.Location = new Point(475, 13);
             lblSummaryStats.Name = "lblSummaryStats";
@@ -141,7 +141,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnRefresh.Dock = DockStyle.Right;
             btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(215, 218, 224);
             btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnRefresh.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnRefresh.ForeColor = Color.FromArgb(40, 44, 50);
             btnRefresh.Location = new Point(1355, 13);
             btnRefresh.Name = "btnRefresh";
@@ -156,7 +156,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnAddNew.Dock = DockStyle.Right;
             btnAddNew.FlatAppearance.BorderSize = 0;
             btnAddNew.FlatStyle = FlatStyle.Flat;
-            btnAddNew.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            btnAddNew.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnAddNew.ForeColor = Color.White;
             btnAddNew.Location = new Point(1510, 13);
             btnAddNew.Name = "btnAddNew";
@@ -203,7 +203,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             txtSearch.BackColor = Color.FromArgb(249, 250, 251);
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Dock = DockStyle.Top;
-            txtSearch.Font = new Font("Segoe UI", 9.8F);
+            txtSearch.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
             txtSearch.Location = new Point(16, 13);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "🔍  Tìm theo tên bàn hoặc số bàn...";
@@ -214,7 +214,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             cboAreaFilter.BackColor = Color.FromArgb(249, 250, 251);
             cboAreaFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cboAreaFilter.FlatStyle = FlatStyle.Flat;
-            cboAreaFilter.Font = new Font("Segoe UI", 9.5F);
+            cboAreaFilter.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F);
             cboAreaFilter.Items.AddRange(new object[] { "Tất cả khu vực", "Tầng 1 - Sảnh chính", "Tầng 2 - Máy lạnh", "Ban công / Sân vườn" });
             cboAreaFilter.Location = new Point(16, 86);
             cboAreaFilter.Name = "cboAreaFilter";
@@ -225,7 +225,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             cboStatusFilter.BackColor = Color.FromArgb(249, 250, 251);
             cboStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cboStatusFilter.FlatStyle = FlatStyle.Flat;
-            cboStatusFilter.Font = new Font("Segoe UI", 9.5F);
+            cboStatusFilter.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F);
             cboStatusFilter.Items.AddRange(new object[] { "Tất cả trạng thái", "Trống", "Đang phục vụ", "Đã đặt trước" });
             cboStatusFilter.Location = new Point(387, 86);
             cboStatusFilter.Name = "cboStatusFilter";
@@ -278,7 +278,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // lblFormHeader
             lblFormHeader.BackColor = Color.White;
             lblFormHeader.Dock = DockStyle.Top;
-            lblFormHeader.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
+            lblFormHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11.5F, FontStyle.Bold);
             lblFormHeader.ForeColor = Color.FromArgb(28, 32, 36);
             lblFormHeader.Location = new Point(0, 0);
             lblFormHeader.Name = "lblFormHeader";
@@ -290,7 +290,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblTableName
             lblTableName.AutoSize = true;
-            lblTableName.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblTableName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblTableName.ForeColor = Color.FromArgb(55, 62, 70);
             lblTableName.Location = new Point(28, 88);
             lblTableName.Name = "lblTableName";
@@ -301,7 +301,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // txtTableName
             txtTableName.BackColor = Color.FromArgb(249, 250, 251);
             txtTableName.BorderStyle = BorderStyle.FixedSingle;
-            txtTableName.Font = new Font("Segoe UI", 10.5F);
+            txtTableName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F);
             txtTableName.Location = new Point(28, 118);
             txtTableName.Name = "txtTableName";
             txtTableName.Size = new Size(400, 35);
@@ -309,7 +309,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblArea
             lblArea.AutoSize = true;
-            lblArea.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblArea.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblArea.ForeColor = Color.FromArgb(55, 62, 70);
             lblArea.Location = new Point(460, 88);
             lblArea.Name = "lblArea";
@@ -321,7 +321,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             cboArea.BackColor = Color.FromArgb(249, 250, 251);
             cboArea.DropDownStyle = ComboBoxStyle.DropDownList;
             cboArea.FlatStyle = FlatStyle.Flat;
-            cboArea.Font = new Font("Segoe UI", 10.2F);
+            cboArea.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.2F);
             cboArea.Items.AddRange(new object[] { "Tầng 1 - Sảnh chính", "Tầng 2 - Máy lạnh", "Ban công / Sân vườn" });
             cboArea.Location = new Point(460, 118);
             cboArea.Name = "cboArea";
@@ -330,7 +330,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblCapacity
             lblCapacity.AutoSize = true;
-            lblCapacity.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblCapacity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblCapacity.ForeColor = Color.FromArgb(55, 62, 70);
             lblCapacity.Location = new Point(28, 176);
             lblCapacity.Name = "lblCapacity";
@@ -341,7 +341,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // numCapacity
             numCapacity.BackColor = Color.FromArgb(249, 250, 251);
             numCapacity.BorderStyle = BorderStyle.FixedSingle;
-            numCapacity.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            numCapacity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold);
             numCapacity.Location = new Point(28, 206);
             numCapacity.Maximum = new decimal(new int[] { 30, 0, 0, 0 });
             numCapacity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -352,7 +352,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblStatus
             lblStatus.AutoSize = true;
-            lblStatus.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblStatus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblStatus.ForeColor = Color.FromArgb(55, 62, 70);
             lblStatus.Location = new Point(460, 176);
             lblStatus.Name = "lblStatus";
@@ -364,7 +364,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             cboStatus.BackColor = Color.FromArgb(249, 250, 251);
             cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cboStatus.FlatStyle = FlatStyle.Flat;
-            cboStatus.Font = new Font("Segoe UI", 10.2F);
+            cboStatus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.2F);
             cboStatus.Items.AddRange(new object[] { "Trống", "Đang phục vụ", "Đã đặt trước" });
             cboStatus.Location = new Point(460, 206);
             cboStatus.Name = "cboStatus";
@@ -373,7 +373,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblNote
             lblNote.AutoSize = true;
-            lblNote.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblNote.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblNote.ForeColor = Color.FromArgb(55, 62, 70);
             lblNote.Location = new Point(28, 266);
             lblNote.Name = "lblNote";
@@ -384,7 +384,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // txtNote
             txtNote.BackColor = Color.FromArgb(249, 250, 251);
             txtNote.BorderStyle = BorderStyle.FixedSingle;
-            txtNote.Font = new Font("Segoe UI", 10F);
+            txtNote.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F);
             txtNote.Location = new Point(28, 296);
             txtNote.Multiline = true;
             txtNote.Name = "txtNote";
@@ -403,7 +403,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblCurrentOrderTitle
             lblCurrentOrderTitle.AutoSize = true;
-            lblCurrentOrderTitle.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblCurrentOrderTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblCurrentOrderTitle.ForeColor = Color.FromArgb(46, 125, 50);
             lblCurrentOrderTitle.Location = new Point(18, 14);
             lblCurrentOrderTitle.Name = "lblCurrentOrderTitle";
@@ -413,7 +413,7 @@ namespace BobaShop.AdminApp.Forms.Tables
 
             // lblCurrentOrderInfo
             lblCurrentOrderInfo.AutoSize = true;
-            lblCurrentOrderInfo.Font = new Font("Segoe UI", 9.5F);
+            lblCurrentOrderInfo.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F);
             lblCurrentOrderInfo.ForeColor = Color.FromArgb(75, 82, 90);
             lblCurrentOrderInfo.Location = new Point(18, 48);
             lblCurrentOrderInfo.Name = "lblCurrentOrderInfo";
@@ -437,7 +437,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnSave.Cursor = Cursors.Hand;
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnSave.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnSave.ForeColor = Color.White;
             btnSave.Location = new Point(0, 17);
             btnSave.Name = "btnSave";
@@ -451,7 +451,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnQuickToggle.Cursor = Cursors.Hand;
             btnQuickToggle.FlatAppearance.BorderSize = 0;
             btnQuickToggle.FlatStyle = FlatStyle.Flat;
-            btnQuickToggle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnQuickToggle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnQuickToggle.ForeColor = Color.White;
             btnQuickToggle.Location = new Point(276, 17);
             btnQuickToggle.Name = "btnQuickToggle";
@@ -466,7 +466,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnDelete.Cursor = Cursors.Hand;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnDelete.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnDelete.ForeColor = Color.White;
             btnDelete.Location = new Point(713, 17);
             btnDelete.Name = "btnDelete";

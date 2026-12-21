@@ -8,6 +8,7 @@ public class Product
     public Category Category { get; set; } = null!;
 
     public string ProductName { get; set; } = string.Empty;
+    public string? Description { get; set; }
     public decimal Price { get; set; }
     public string? ImageURL { get; set; }           // có thể chưa có ảnh
     public bool IsAvailable { get; set; } = true;  // false = ẩn món khi hết hàng

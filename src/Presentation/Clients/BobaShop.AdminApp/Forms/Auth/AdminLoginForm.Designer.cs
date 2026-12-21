@@ -32,7 +32,7 @@
             this.btnClose.FlatAppearance.BorderSize = 0;
             this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(60, 255, 255, 255);
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+            this.btnClose.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Location = new System.Drawing.Point(768, 12);
             this.btnClose.Name = "btnClose";
@@ -46,7 +46,7 @@
             // 
             this.txtEmail.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtEmail.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
             this.txtEmail.Location = new System.Drawing.Point(278, 294);
             this.txtEmail.Name = "txtEmail";
@@ -60,7 +60,7 @@
             // 
             this.txtPassword.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.txtPassword.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
             this.txtPassword.Location = new System.Drawing.Point(278, 376);
             this.txtPassword.Name = "txtPassword";
@@ -76,7 +76,7 @@
             this.chkRemember.BackColor = System.Drawing.Color.Transparent;
             this.chkRemember.Checked = true;
             this.chkRemember.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkRemember.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.chkRemember.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.chkRemember.ForeColor = System.Drawing.Color.FromArgb(225, 230, 222);
             this.chkRemember.Location = new System.Drawing.Point(205, 452);
             this.chkRemember.Name = "chkRemember";
@@ -89,7 +89,7 @@
             // 
             this.lblForgot.AutoSize = true;
             this.lblForgot.BackColor = System.Drawing.Color.Transparent;
-            this.lblForgot.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
+            this.lblForgot.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(15F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
             this.lblForgot.ForeColor = System.Drawing.Color.FromArgb(225, 230, 222);
             this.lblForgot.Location = new System.Drawing.Point(480, 453);
             this.lblForgot.Name = "lblForgot";
@@ -105,7 +105,7 @@
             this.btnLogin.FlatAppearance.BorderSize = 0;
             this.btnLogin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(42, 60, 28);
             this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+            this.btnLogin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             this.btnLogin.ForeColor = System.Drawing.Color.White;
             this.btnLogin.Location = new System.Drawing.Point(205, 505);
             this.btnLogin.Name = "btnLogin";

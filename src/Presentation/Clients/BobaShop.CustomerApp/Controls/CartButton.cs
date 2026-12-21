@@ -19,9 +19,7 @@ public class CartButton : Control
     private const int MaxDisplayCount = 99;
 
     // Bộ font biểu tượng đi kèm Windows 10 và 11; E7BF là biểu tượng xe đẩy hàng.
-    private const string IconFontFamily = "Segoe MDL2 Assets";
     private const string CartGlyph = "";
-    private const float IconPointSize = 16F;
     private const float BadgePointSize = 7.5F;
 
     private readonly Font _iconFont;
@@ -44,8 +42,8 @@ public class CartButton : Control
         AccessibleName = "Giỏ hàng";
         AccessibleRole = AccessibleRole.PushButton;
 
-        _iconFont = new Font(IconFontFamily, IconPointSize, FontStyle.Regular);
-        _badgeFont = new Font(CustomerFonts.BodyBold.FontFamily, BadgePointSize, FontStyle.Bold);
+        _iconFont = CustomerFonts.NavigationIcon;
+        _badgeFont = CustomerFonts.SemiBold(BadgePointSize);
         Size = new Size(UiScale.Px(ButtonSize), UiScale.Px(ButtonSize));
     }
 
@@ -127,7 +125,7 @@ public class CartButton : Control
             graphics.FillEllipse(hoverBrush, bounds);
         }
 
-        using var iconBrush = new SolidBrush(highlighted ? ShopPalette.PrimaryDark : ShopPalette.Primary);
+        using var iconBrush = new SolidBrush(highlighted ? ShopPalette.TextPrimary : ShopPalette.Highlight);
         graphics.DrawString(CartGlyph, _iconFont, iconBrush, bounds, centered);
 
         if (_count <= 0)
@@ -150,7 +148,6 @@ public class CartButton : Control
     {
         if (disposing)
         {
-            _iconFont.Dispose();
             _badgeFont.Dispose();
         }
 

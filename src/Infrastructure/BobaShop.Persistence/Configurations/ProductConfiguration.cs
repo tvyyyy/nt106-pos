@@ -15,6 +15,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasKey(p => p.ProductID);
 
         builder.Property(p => p.ProductName).IsRequired().HasMaxLength(DbConstraints.NameMaxLength);
+        builder.Property(p => p.Description).HasMaxLength(200);
         builder.Property(p => p.Price).HasPrecision(DbConstraints.PriceTotalDigits, DbConstraints.PriceScale);
         builder.Property(p => p.ImageURL).HasMaxLength(DbConstraints.UrlMaxLength);
         builder.Property(p => p.IsAvailable).HasDefaultValue(true);

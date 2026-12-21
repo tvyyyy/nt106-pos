@@ -54,7 +54,7 @@ namespace BobaShop.AdminApp.Forms.Main
             // 
             lnkLogout.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lnkLogout.AutoSize = true;
-            lnkLogout.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lnkLogout.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
             lnkLogout.LinkBehavior = LinkBehavior.HoverUnderline;
             lnkLogout.LinkColor = Color.FromArgb(46, 125, 50);
             lnkLogout.Location = new Point(1579, 42);
@@ -69,7 +69,7 @@ namespace BobaShop.AdminApp.Forms.Main
             // 
             lblAccount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblAccount.AutoSize = true;
-            lblAccount.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblAccount.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
             lblAccount.ForeColor = Color.FromArgb(30, 34, 38);
             lblAccount.Location = new Point(1407, 42);
             lblAccount.Margin = new Padding(4, 0, 4, 0);
@@ -82,7 +82,7 @@ namespace BobaShop.AdminApp.Forms.Main
             // lnkOrders
             // 
             lnkOrders.AutoSize = true;
-            lnkOrders.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lnkOrders.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold);
             lnkOrders.LinkBehavior = LinkBehavior.HoverUnderline;
             lnkOrders.LinkColor = Color.FromArgb(46, 125, 50);
             lnkOrders.Location = new Point(91, 42);
@@ -107,7 +107,7 @@ namespace BobaShop.AdminApp.Forms.Main
             // lblWelcome
             // 
             lblWelcome.Dock = DockStyle.Fill;
-            lblWelcome.Font = new Font("Segoe UI", 10.5F);
+            lblWelcome.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F);
             lblWelcome.ForeColor = Color.FromArgb(100, 105, 112);
             lblWelcome.Location = new Point(0, 0);
             lblWelcome.Margin = new Padding(4, 0, 4, 0);

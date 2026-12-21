@@ -168,12 +168,12 @@ namespace BobaShop.AdminApp.Forms.Orders
             card.Paint += (_, e) => { e.Graphics.SmoothingMode = SmoothingMode.AntiAlias; using var path = CreateRoundRect(new Rectangle(0, 0, card.Width - 1, card.Height - 1), 8); using var pen = new Pen(isSelected ? Color.FromArgb(168, 208, 148) : Color.FromArgb(230, 233, 238), 1.2f); e.Graphics.DrawPath(pen, path); };
 
             var localTime = order.CreatedAt.Kind == DateTimeKind.Utc ? order.CreatedAt.ToLocalTime() : order.CreatedAt;
-            var lblId = new Label { AutoSize = true, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = $"#{order.OrderID} • Khách #{order.UserID}", Location = new Point(14, 14) };
-            var lblDate = new Label { AutoSize = true, Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 46) };
+            var lblId = new Label { AutoSize = true, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = $"#{order.OrderID} • Khách #{order.UserID}", Location = new Point(14, 14) };
+            var lblDate = new Label { AutoSize = true, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 46) };
             var (stText, stBg, stFg) = GetStatusStyle(order.Status);
-            var lblBadge = new Label { AutoSize = false, Size = new Size(134, 24), BackColor = stBg, ForeColor = stFg, Font = new Font("Segoe UI", 8.5F, FontStyle.Bold), Text = stText, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(card.Width - 146, 12), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblBadge = new Label { AutoSize = false, Size = new Size(134, 24), BackColor = stBg, ForeColor = stFg, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Bold), Text = stText, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(card.Width - 146, 12), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             ApplyRoundRegion(lblBadge, 12);
-            var lblPrice = new Label { AutoSize = false, Size = new Size(134, 22), Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(order.FinalAmount), TextAlign = ContentAlignment.MiddleRight, Location = new Point(card.Width - 146, 45), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPrice = new Label { AutoSize = false, Size = new Size(134, 22), Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(order.FinalAmount), TextAlign = ContentAlignment.MiddleRight, Location = new Point(card.Width - 146, 45), Anchor = AnchorStyles.Top | AnchorStyles.Right };
 
             void Pick(object? _, EventArgs __) => _ = SelectOrderAsync(order.OrderID);
             card.Click += Pick;
@@ -234,11 +234,11 @@ namespace BobaShop.AdminApp.Forms.Orders
             row.Paint += (_, e) => { using var pen = new Pen(Color.FromArgb(235, 237, 240)); e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
             string toppings = item.Toppings.Count > 0 ? string.Join(", ", item.Toppings.Select(t => t.ToppingName)) : "Không có";
             string note = string.IsNullOrWhiteSpace(item.Note) ? "Không có" : item.Note;
-            var lblName = new Label { AutoSize = true, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = item.ProductName, Location = new Point(20, 12) };
-            var lblDetail = new Label { AutoSize = true, Font = new Font("Segoe UI", 9.2F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}  •  Topping: {toppings}\nGhi chú: {note}", Location = new Point(20, 38) };
+            var lblName = new Label { AutoSize = true, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = item.ProductName, Location = new Point(20, 12) };
+            var lblDetail = new Label { AutoSize = true, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.2F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}  •  Topping: {toppings}\nGhi chú: {note}", Location = new Point(20, 38) };
             decimal lineTotal = (item.UnitPrice + item.Toppings.Sum(t => t.Price)) * item.Quantity;
-            var lblPrice = new Label { AutoSize = false, Size = new Size(110, 24), Font = new Font("Segoe UI", 10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(lineTotal), TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 130, 14), Anchor = AnchorStyles.Top | AnchorStyles.Right };
-            var lblQty = new Label { AutoSize = false, Size = new Size(45, 24), Font = new Font("Segoe UI", 10F), ForeColor = Color.FromArgb(60, 65, 72), Text = $"x{item.Quantity}", TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 180, 14), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPrice = new Label { AutoSize = false, Size = new Size(110, 24), Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(lineTotal), TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 130, 14), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblQty = new Label { AutoSize = false, Size = new Size(45, 24), Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F), ForeColor = Color.FromArgb(60, 65, 72), Text = $"x{item.Quantity}", TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 180, 14), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             row.Controls.AddRange(new Control[] { lblName, lblDetail, lblQty, lblPrice });
             return row;
         }
@@ -302,7 +302,7 @@ namespace BobaShop.AdminApp.Forms.Orders
                 Text = "Nhập lý do hủy đơn (bắt buộc):",
                 Location = new Point(18, 16),
                 AutoSize = true,
-                Font = new Font("Segoe UI", 9.8F)
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F)
             };
 
             var txt = new TextBox
@@ -310,7 +310,7 @@ namespace BobaShop.AdminApp.Forms.Orders
                 Location = new Point(18, 44),
                 Size = new Size(364, 56),
                 Multiline = true,
-                Font = new Font("Segoe UI", 9.8F),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F),
                 Text = "Hết nguyên liệu / Khách yêu cầu hủy"
             };
 
@@ -323,7 +323,7 @@ namespace BobaShop.AdminApp.Forms.Orders
                 BackColor = Color.FromArgb(235, 87, 78),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F, FontStyle.Bold)
             };
             btnOk.FlatAppearance.BorderSize = 0;
 

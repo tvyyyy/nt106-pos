@@ -20,6 +20,8 @@ public interface IOrderRepository
     Task<bool> ActiveTableAsync(int id, CancellationToken ct);
     Task<IReadOnlyList<OrderSummaryDto>> ListAsync(int? userId, OrderStatus? status, string? search, DateTime? from, DateTime? to, CancellationToken ct);
     Task<OrderDto?> FindAsync(int id, int? userId, CancellationToken ct);
+    Task<Voucher?> FindVoucherAsync(string code, CancellationToken ct);
+    Task SaveWithVoucherAsync(Order order, Voucher voucher, CancellationToken ct);
     void Add(Order order);
     Task<bool> TryUpdateStatusAsync(int orderId, OrderStatus from, OrderStatus to, CancellationToken ct);
 }

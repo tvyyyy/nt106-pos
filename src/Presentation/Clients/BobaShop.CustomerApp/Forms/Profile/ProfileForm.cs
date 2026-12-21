@@ -35,7 +35,6 @@ public class ProfileForm : Form
     private readonly Label _lblRegisteredAt;
     private readonly PrimaryButton _btnClose;
 
-    private string _initials = string.Empty;
 
     public ProfileForm(IProfileService profileService, string? displayName)
     {
@@ -193,7 +192,6 @@ public class ProfileForm : Form
     private void SetName(string? fullName)
     {
         _lblName.Text = string.IsNullOrWhiteSpace(fullName) ? "Khách hàng" : fullName.Trim();
-        _initials = Formatter.Initials(fullName);
         _pnlAvatar.Invalidate();
     }
 
@@ -247,16 +245,7 @@ public class ProfileForm : Form
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
         var bounds = new Rectangle(0, 0, _pnlAvatar.Width - 1, _pnlAvatar.Height - 1);
-        using var background = new SolidBrush(AppColors.Primary);
-        graphics.FillEllipse(background, bounds);
-
-        using var textBrush = new SolidBrush(AppColors.OnPrimary);
-        using var centered = new StringFormat
-        {
-            Alignment = StringAlignment.Center,
-            LineAlignment = StringAlignment.Center,
-        };
-        graphics.DrawString(_initials, CustomerFonts.Title, textBrush, bounds, centered);
+        BobaShop.CustomerApp.Controls.CustomerAvatar.Draw(graphics, bounds);
     }
 
     private void PnlRows_Paint(object? sender, PaintEventArgs e)

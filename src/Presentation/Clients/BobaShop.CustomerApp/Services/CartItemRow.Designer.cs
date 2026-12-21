@@ -1,4 +1,4 @@
-﻿using BobaShop.CustomerApp.Controls;
+using BobaShop.CustomerApp.Controls;
 
 namespace BobaShop.CustomerApp.Services
 {
@@ -57,7 +57,7 @@ namespace BobaShop.CustomerApp.Services
             // lblProductName
             // 
             lblProductName.AutoSize = true;
-            lblProductName.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblProductName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.ProductName;
             lblProductName.ForeColor = Color.FromArgb(46, 79, 43);
             lblProductName.Location = new Point(168, 12);
             lblProductName.Name = "lblProductName";
@@ -67,7 +67,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblOptions
             // 
-            lblOptions.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblOptions.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Description;
             lblOptions.ForeColor = Color.FromArgb(95, 108, 92);
             lblOptions.Location = new Point(168, 40);
             lblOptions.Name = "lblOptions";
@@ -82,7 +82,7 @@ namespace BobaShop.CustomerApp.Services
             btnMinus.Cursor = Cursors.Hand;
             btnMinus.FlatAppearance.BorderSize = 0;
             btnMinus.FlatStyle = FlatStyle.Flat;
-            btnMinus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMinus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnMinus.ForeColor = Color.White;
             btnMinus.Location = new Point(478, 38);
             btnMinus.Name = "btnMinus";
@@ -95,7 +95,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             lblQuantity.BackColor = Color.FromArgb(245, 248, 242);
             lblQuantity.BorderStyle = BorderStyle.FixedSingle;
-            lblQuantity.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblQuantity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblQuantity.ForeColor = Color.FromArgb(46, 79, 43);
             lblQuantity.Location = new Point(518, 38);
             lblQuantity.Name = "lblQuantity";
@@ -111,7 +111,7 @@ namespace BobaShop.CustomerApp.Services
             btnPlus.Cursor = Cursors.Hand;
             btnPlus.FlatAppearance.BorderSize = 0;
             btnPlus.FlatStyle = FlatStyle.Flat;
-            btnPlus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPlus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnPlus.ForeColor = Color.White;
             btnPlus.Location = new Point(566, 38);
             btnPlus.Name = "btnPlus";
@@ -122,7 +122,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblUnitPrice
             // 
-            lblUnitPrice.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUnitPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
             lblUnitPrice.ForeColor = Color.FromArgb(65, 83, 62);
             lblUnitPrice.Location = new Point(625, 38);
             lblUnitPrice.Name = "lblUnitPrice";
@@ -133,7 +133,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblTotalPrice
             // 
-            lblTotalPrice.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblTotalPrice.ForeColor = Color.FromArgb(46, 107, 46);
             lblTotalPrice.Location = new Point(765, 38);
             lblTotalPrice.Name = "lblTotalPrice";
@@ -149,7 +149,7 @@ namespace BobaShop.CustomerApp.Services
             btnDelete.Cursor = Cursors.Hand;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnDelete.ForeColor = Color.FromArgb(180, 60, 50);
             btnDelete.Location = new Point(942, 36);
             btnDelete.Name = "btnDelete";

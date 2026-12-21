@@ -36,7 +36,7 @@ public class RecommendationPanel : Panel
             BackColor = ShopPalette.Surface, Cursor = Cursors.Hand, Visible = false
         };
         button.FlatAppearance.BorderSize = 0;
-        button.FlatAppearance.MouseOverBackColor = ShopPalette.Brown;
+        button.FlatAppearance.MouseOverBackColor = ShopPalette.Selected;
         return button;
     }
 
@@ -71,7 +71,7 @@ public class RecommendationPanel : Panel
         ResumeLayout(false);
     }
 
-    public void LoadData(List<RecommendedProductDto> data, RecommendationApiClient apiClient)
+    public void LoadData(List<RecommendedProductDto> data, RecommendationApiClient apiClient, IReadOnlyDictionary<int, string?>? descriptions = null)
     {
         foreach (var old in _cards) old.Dispose();
         _cards.Clear();
@@ -80,7 +80,7 @@ public class RecommendationPanel : Panel
         {
             var card = new ProductMiniCard();
             var img = ProductImages.Find(item.Name, item.ImageURL) ?? apiClient.LoadImage(item.ImageURL);
-            card.SetData(item.Name, item.Price, item.Reason, img);
+            card.SetData(item.Name, item.Price, descriptions?.GetValueOrDefault(item.ProductID) ?? item.Reason, img);
             void SelectDrink(object? sender, EventArgs args) => ProductClicked?.Invoke(this, item);
             card.Click += SelectDrink;
             foreach (Control child in card.Controls) child.Click += SelectDrink;
