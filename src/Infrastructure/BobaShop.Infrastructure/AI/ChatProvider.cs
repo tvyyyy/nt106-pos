@@ -9,6 +9,11 @@ public static class ChatProvider
 {
     public static void AddChatProvider(this IServiceCollection services, IConfiguration config)
     {
+        services.AddMemoryCache();
+        services.AddSingleton<MenuIndex>();
+        services.AddSingleton<ChatSessions>();
+        services.AddScoped<MenuTools>();
+        services.AddScoped<BobaShop.Application.Chat.IMenuChat, MenuChatService>();
         services.AddSingleton(_ =>
         {
             var options = new OpenAIClientOptions();
