@@ -3,11 +3,9 @@ using BobaShop.ClientNetworkLogic;
 using BobaShop.ClientNetworkLogic.Controls;
 using BobaShop.ClientNetworkLogic.Helpers;
 using BobaShop.ClientNetworkLogic.Services;
-using BobaShop.ClientNetworkLogic.Theme;
 using BobaShop.CustomerApp.Controls;
 using BobaShop.CustomerApp.Services;
 using System.ComponentModel;
-using System.IO;
 
 namespace BobaShop.CustomerApp.Forms.Home;
 
@@ -15,17 +13,12 @@ namespace BobaShop.CustomerApp.Forms.Home;
 public class HomePage : Panel
 {
     private const int PagePadding = 32;
-    private const int BannerHeight = 240;
-    private const int SectionGap = 28;
-    private const int PromotionGap = 20;
-    private const int PromotionMinWidth = 300;
+    private const int BannerHeight = 304;
+    private const int SectionGap = 32;
 
     private const int FeaturedLimit = 8;
-    private const string BrandCupsResourceName = "brand_cups";
 
     private readonly IMenuService _menuService;
-    private readonly IPromotionService _promotionService;
-    private readonly List<PromotionCard> _promotionCards = new();
 
     private readonly RecommendationApiClient _apiClient;
     private readonly RecommendationPanel _pnlPopular;
@@ -39,55 +32,55 @@ public class HomePage : Panel
     private readonly Label _lblForYou;
 
     private readonly ImageSlideshow _banner;
-    private readonly Label _lblPromotions;
-    private readonly Label _lblPromotionStatus;
     private readonly Label _lblFeatured;
     private readonly LinkLabel _lnkViewAll;
     private readonly Label _lblFeaturedStatus;
     private readonly ProductGrid _grid;
     private readonly PageFooter _footer;
 
+    private IReadOnlyDictionary<int, string?> _descriptions = new Dictionary<int, string?>();
     private bool _isLayingOut;
+    private bool _scrollRefreshPending;
+
+    private readonly Label _headline = new()
+    {
+        Text = "Hôm nay uống gì?", Font = CustomerFonts.Display, AutoSize = true,
+        ForeColor = ShopPalette.TextPrimary, UseMnemonic = false
+    };
 
     public HomePage(IMenuService menuService, IPromotionService promotionService)
     {
         _menuService = menuService;
-        _promotionService = promotionService;
+        DoubleBuffered = true;
         _apiClient = new RecommendationApiClient("http://localhost:5227");
 
         AutoScroll = true;
-        BackColor = AppColors.Background;
+        BackColor = ShopPalette.Background;
 
         _banner = new ImageSlideshow
         {
-            BackColor = AppColors.BrandDark,
-            ZoomAmount = 0.04F,
+            BackColor = ShopPalette.BrandDark,
+            ZoomAmount = 0F,
+            ShowTriptych = true,
             ShowNavigation = true,
             TabStop = false,
         };
-        _banner.SetImages(new[]
-        {
-            Properties.Resources.ResourceManager.GetObject(BrandCupsResourceName) as Image,
-            Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg")),
-            Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng,
-        });
+        _banner.SetImages(BrandAssets.Slides);
 
-        _lblPromotions = CreateSectionTitle("Khuyến mãi");
-        _lblPromotionStatus = CreateStatusLabel();
         _lblFeatured = CreateSectionTitle("Món nổi bật");
         _lblFeaturedStatus = CreateStatusLabel();
 
-        _lblPopular = CreateSectionTitle("🔥 Bán chạy tuần này");
-        _pnlPopular = new RecommendationPanel { BackColor = AppColors.Background };
+        _lblPopular = CreateSectionTitle("Bán chạy tuần này");
+        _pnlPopular = new RecommendationPanel { BackColor = ShopPalette.Background };
 
-        _lblTopRated = CreateSectionTitle("⭐ Đánh giá cao");
-        _pnlTopRated = new RecommendationPanel { BackColor = AppColors.Background };
+        _lblTopRated = CreateSectionTitle("Đánh giá cao");
+        _pnlTopRated = new RecommendationPanel { BackColor = ShopPalette.Background };
 
-        _lblNew = CreateSectionTitle("✨ Món mới ra mắt");
-        _pnlNew = new RecommendationPanel { BackColor = AppColors.Background };
+        _lblNew = CreateSectionTitle("Món mới ra mắt");
+        _pnlNew = new RecommendationPanel { BackColor = ShopPalette.Background };
 
-        _lblForYou = CreateSectionTitle("💖 Dành cho bạn");
-        _pnlForYou = new RecommendationPanel { BackColor = AppColors.Background };
+        _lblForYou = CreateSectionTitle("Dành cho bạn");
+        _pnlForYou = new RecommendationPanel { BackColor = ShopPalette.Background };
 
         _pnlPopular.ProductClicked += (_, item) => ProductSelected?.Invoke(this, item.ProductID);
         _pnlTopRated.ProductClicked += (_, item) => ProductSelected?.Invoke(this, item.ProductID);
@@ -96,12 +89,15 @@ public class HomePage : Panel
 
         _lnkViewAll = new LinkLabel
         {
-            AutoSize = true,
+            AutoSize = false,
+            Size = new Size(UiScale.Px(160), UiScale.Px(40)),
+            BackColor = ShopPalette.Selected,
+            TextAlign = ContentAlignment.MiddleCenter,
             Font = CustomerFonts.BodyBold,
-            Text = "Xem tất cả thực đơn",
-            LinkColor = AppColors.Primary,
-            ActiveLinkColor = AppColors.PrimaryDark,
-            VisitedLinkColor = AppColors.Primary,
+            Text = "Xem thực đơn  →",
+            LinkColor = ShopPalette.TextPrimary,
+            ActiveLinkColor = ShopPalette.OnPrimary,
+            VisitedLinkColor = ShopPalette.TextPrimary,
             LinkBehavior = LinkBehavior.HoverUnderline,
             TabStop = true,
             UseMnemonic = false,
@@ -112,8 +108,7 @@ public class HomePage : Panel
         _footer = new PageFooter();
 
         Controls.Add(_banner);
-        Controls.Add(_lblPromotions);
-        Controls.Add(_lblPromotionStatus);
+        Controls.Add(_headline);
         Controls.Add(_lblFeatured);
         Controls.Add(_lnkViewAll);
         Controls.Add(_lblFeaturedStatus);
@@ -130,7 +125,22 @@ public class HomePage : Panel
 
         Controls.Add(_footer);
 
-        Resize += (_, _) => LayoutContent();
+        VisibleChanged += (_, _) => LayoutContent();
+        SizeChanged += (_, _) =>
+        {
+            LayoutContent();
+            // The parent may still be arranging docked controls. Recalculate the scroll
+            // range after that layout completes, using the new card and footer widths.
+            if (IsHandleCreated && !_scrollRefreshPending)
+            {
+                _scrollRefreshPending = true;
+                BeginInvoke(() =>
+                {
+                    _scrollRefreshPending = false;
+                    if (!IsDisposed) PerformLayout();
+                });
+            }
+        };
         LayoutContent();
     }
 
@@ -139,76 +149,38 @@ public class HomePage : Panel
 
     public async Task LoadAsync()
     {
-        SetStatus(_lblPromotionStatus, "Đang tải khuyến mãi...");
-        SetStatus(_lblFeaturedStatus, "Đang tải món nổi bật...");
-
-        var promotionsTask = LoadPromotionsAsync();
         var featuredTask = LoadFeaturedAsync();
-        await promotionsTask;
-        await featuredTask;
+        var session = SessionManager.Current;
+        _apiClient.SetAccessToken(session.AccessToken);
+        var popular = LoadSectionAsync(_apiClient.GetPopularAsync);
+        var rated = LoadSectionAsync(_apiClient.GetTopRatedAsync);
+        var arrivals = LoadSectionAsync(_apiClient.GetNewArrivalsAsync);
+        var personal = session.IsAuthenticated && session.UserId is int id
+            ? await LoadSectionAsync(() => _apiClient.GetForUserAsync(id))
+            : [];
+        bool personalized = personal.Count > 0;
+        if (!personalized) personal = await LoadSectionAsync(_apiClient.GetSuggestionsAsync);
+        await Task.WhenAll(popular, rated, arrivals, featuredTask);
+        if (IsDisposed) return;
 
-        var (currentUserId, accessToken) = ResolveCurrentUserSession();
-        _apiClient.SetAccessToken(accessToken);
-
-        bool isLoggedIn = currentUserId > 0;
-        _lblForYou.Visible = isLoggedIn;
-        _pnlForYou.Visible = isLoggedIn;
+        _lblForYou.Text = personalized ? "Dành cho bạn" : "Gợi ý hôm nay";
+        _pnlPopular.LoadData(await popular, _apiClient, _descriptions);
+        _pnlTopRated.LoadData(await rated, _apiClient, _descriptions);
+        _pnlNew.LoadData(await arrivals, _apiClient, _descriptions);
+        _pnlForYou.LoadData(personal, _apiClient, _descriptions);
         LayoutContent();
-
-        List<RecommendedProductDto> popularData, topRatedData, newData;
-        var forYouData = new List<RecommendedProductDto>();
-
-        try
-        {
-            popularData = await _apiClient.GetPopularAsync();
-            topRatedData = await _apiClient.GetTopRatedAsync();
-            newData = await _apiClient.GetNewArrivalsAsync();
-            if (isLoggedIn)
-            {
-                forYouData = await _apiClient.GetForUserAsync(currentUserId);
-            }
-        }
-        catch
-        {
-            // Fallback sang dữ liệu mẫu khi WebAPI chưa mở endpoint /api/recommendations
-            popularData = await _apiClient.GetPopularMockAsync();
-            topRatedData = await _apiClient.GetTopRatedMockAsync();
-            newData = await _apiClient.GetNewArrivalsMockAsync();
-            if (isLoggedIn)
-            {
-                forYouData = await _apiClient.GetForYouMockAsync(currentUserId);
-            }
-        }
-
-        if (!IsDisposed)
-        {
-            _pnlPopular.LoadData(popularData, _apiClient);
-            _pnlTopRated.LoadData(topRatedData, _apiClient);
-            _pnlNew.LoadData(newData, _apiClient);
-            if (isLoggedIn)
-            {
-                _pnlForYou.LoadData(forYouData, _apiClient);
-            }
-        }
     }
 
-    private static (int UserId, string? Token) ResolveCurrentUserSession()
+    private static async Task<List<RecommendedProductDto>> LoadSectionAsync(
+        Func<Task<List<RecommendedProductDto>>> load)
     {
-        var current = SessionManager.Current;
-        if (current is null) return (0, null);
-
-        var type = current.GetType();
-        var token = type.GetProperty("Token")?.GetValue(current) as string
-                 ?? type.GetProperty("AccessToken")?.GetValue(current) as string;
-
-        int userId = 0;
-        var userObj = type.GetProperty("User")?.GetValue(current) ?? current;
-        var idVal = userObj.GetType().GetProperty("UserId")?.GetValue(userObj)
-                 ?? userObj.GetType().GetProperty("UserID")?.GetValue(userObj)
-                 ?? userObj.GetType().GetProperty("Id")?.GetValue(userObj);
-        if (idVal is int id) userId = id;
-
-        return (userId, token);
+        try { return await load(); }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException
+            or System.Text.Json.JsonException)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+            return [];
+        }
     }
 
     private static Label CreateSectionTitle(string text)
@@ -217,7 +189,7 @@ public class HomePage : Panel
         {
             AutoSize = true,
             Font = CustomerFonts.Title,
-            ForeColor = AppColors.TextPrimary,
+            ForeColor = ShopPalette.TextPrimary,
             Text = text,
             UseMnemonic = false,
         };
@@ -229,42 +201,10 @@ public class HomePage : Panel
         {
             AutoSize = true,
             Font = CustomerFonts.Body,
-            ForeColor = AppColors.TextSecondary,
+            ForeColor = ShopPalette.TextSecondary,
             UseMnemonic = false,
             Visible = false,
         };
-    }
-
-    private async Task LoadPromotionsAsync()
-    {
-        try
-        {
-            var promotions = await _promotionService.GetActivePromotionsAsync();
-            if (IsDisposed) return;
-
-            foreach (var card in _promotionCards)
-            {
-                Controls.Remove(card);
-                card.Dispose();
-            }
-
-            _promotionCards.Clear();
-            foreach (var promotion in promotions)
-            {
-                var card = new PromotionCard(promotion);
-                _promotionCards.Add(card);
-                Controls.Add(card);
-            }
-
-            SetStatus(_lblPromotionStatus, promotions.Count == 0 ? "Hiện chưa có khuyến mãi nào." : null);
-        }
-        catch (Exception)
-        {
-            if (!IsDisposed)
-            {
-                SetStatus(_lblPromotionStatus, "Không tải được khuyến mãi.");
-            }
-        }
     }
 
     private async Task LoadFeaturedAsync()
@@ -274,6 +214,7 @@ public class HomePage : Panel
             var products = await _menuService.GetFeaturedProductsAsync();
             if (IsDisposed) return;
 
+            _descriptions = products.ToDictionary(p => p.ProductId, p => p.Description);
             _grid.SetProducts(products.Take(FeaturedLimit));
             SetStatus(_lblFeaturedStatus, products.Count == 0 ? "Hiện chưa có món nổi bật." : null);
         }
@@ -298,6 +239,7 @@ public class HomePage : Panel
         if (_isLayingOut) return;
 
         _isLayingOut = true;
+        SuspendLayout();
         try
         {
             var padding = UiScale.Px(PagePadding);
@@ -308,49 +250,30 @@ public class HomePage : Panel
             var y = padding + origin.Y;
             var titleInset = UiScale.Px(6);
 
-            _banner.SetBounds(x, y, width, UiScale.Px(BannerHeight));
-            y += UiScale.Px(BannerHeight) + UiScale.Px(SectionGap);
+            _headline.Location = new Point(x - titleInset, y);
+            _lnkViewAll.Location = new Point(x + width - _lnkViewAll.Width,
+                y + Math.Max(0, (_headline.PreferredHeight - _lnkViewAll.Height) / 2));
+            y += Math.Max(_headline.PreferredHeight, _lnkViewAll.Height) + UiScale.Px(24);
+            int bannerHeight = Math.Clamp(width / 3, UiScale.Px(200), UiScale.Px(BannerHeight));
+            _banner.SetBounds(x, y, width, bannerHeight);
+            y += bannerHeight + UiScale.Px(SectionGap);
 
-            // Khuyến mãi.
-            _lblPromotions.Location = new Point(x - titleInset, y);
-            y += _lblPromotions.PreferredHeight + UiScale.Px(8);
-
-            _lblPromotionStatus.Location = new Point(x, y);
-            if (_lblPromotionStatus.Visible)
+            void PlaceRow(Label title, RecommendationPanel row)
             {
-                y += _lblPromotionStatus.PreferredHeight + UiScale.Px(12);
+                title.Visible = row.Visible = row.HasItems;
+                if (!row.HasItems) return;
+                title.Location = new Point(x - titleInset, y);
+                y += title.PreferredHeight + UiScale.Px(16);
+                row.SetBounds(x, y, width, UiScale.Px(240));
+                y += row.Height + UiScale.Px(SectionGap);
             }
 
-            if (_promotionCards.Count > 0)
-            {
-                var gap = UiScale.Px(PromotionGap);
-                var fitting = Math.Max(1, (width + gap) / (UiScale.Px(PromotionMinWidth) + gap));
-                var columns = Math.Min(_promotionCards.Count, fitting);
-                var cardWidth = ((width + gap) / columns) - gap;
-                var cardHeight = UiScale.Px(PromotionCard.CardHeight);
-                for (var i = 0; i < _promotionCards.Count; i++)
-                {
-                    var column = i % columns;
-                    var row = i / columns;
-                    _promotionCards[i].SetBounds(
-                        x + (column * (cardWidth + gap)),
-                        y + (row * (cardHeight + gap)),
-                        cardWidth,
-                        cardHeight);
-                }
-
-                var rows = (_promotionCards.Count + columns - 1) / columns;
-                y += (rows * (cardHeight + gap)) - gap;
-            }
-
-            y += UiScale.Px(SectionGap);
-
-            // Món nổi bật.
+            PlaceRow(_lblForYou, _pnlForYou);
+            PlaceRow(_lblPopular, _pnlPopular);
+            PlaceRow(_lblNew, _pnlNew);
+            PlaceRow(_lblTopRated, _pnlTopRated);
             _lblFeatured.Location = new Point(x - titleInset, y);
-            _lnkViewAll.Location = new Point(
-                x + width - _lnkViewAll.PreferredWidth,
-                y + _lblFeatured.PreferredHeight - _lnkViewAll.PreferredHeight - UiScale.Px(8));
-            y += _lblFeatured.PreferredHeight + UiScale.Px(8);
+            y += _lblFeatured.PreferredHeight + UiScale.Px(16);
 
             _lblFeaturedStatus.Location = new Point(x, y);
             if (_lblFeaturedStatus.Visible)
@@ -361,41 +284,12 @@ public class HomePage : Panel
             _grid.Location = new Point(x - _grid.HorizontalInset, y);
             y += _grid.LayoutForWidth(width) + UiScale.Px(SectionGap);
 
-            // --- 4 KHỐI GỢI Ý ---
-            int panelHeight = UiScale.Px(280);
-
-            // Bán chạy
-            _lblPopular.Location = new Point(x - titleInset, y);
-            y += _lblPopular.PreferredHeight + UiScale.Px(8);
-            _pnlPopular.SetBounds(x, y, width, panelHeight);
-            y += panelHeight + UiScale.Px(SectionGap);
-
-            // Đánh giá cao
-            _lblTopRated.Location = new Point(x - titleInset, y);
-            y += _lblTopRated.PreferredHeight + UiScale.Px(8);
-            _pnlTopRated.SetBounds(x, y, width, panelHeight);
-            y += panelHeight + UiScale.Px(SectionGap);
-
-            // Món mới
-            _lblNew.Location = new Point(x - titleInset, y);
-            y += _lblNew.PreferredHeight + UiScale.Px(8);
-            _pnlNew.SetBounds(x, y, width, panelHeight);
-            y += panelHeight + UiScale.Px(SectionGap);
-
-            // Dành cho bạn (chỉ tính chiều cao khi đã đăng nhập)
-            if (_pnlForYou.Visible)
-            {
-                _lblForYou.Location = new Point(x - titleInset, y);
-                y += _lblForYou.PreferredHeight + UiScale.Px(8);
-                _pnlForYou.SetBounds(x, y, width, panelHeight);
-                y += panelHeight + UiScale.Px(SectionGap);
-            }
-
             // Chân trang
-            _footer.SetBounds(origin.X, y, ClientSize.Width, UiScale.Px(PageFooter.FooterHeight));
+            _footer.SetBounds(x, y, width, UiScale.Px(PageFooter.FooterHeight));
         }
         finally
         {
+            ResumeLayout(true);
             _isLayingOut = false;
         }
     }

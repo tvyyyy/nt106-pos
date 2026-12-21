@@ -13,6 +13,7 @@ public sealed class RecommendationOptions
     public int MinCoPurchaseSupport { get; set; } = 2;
     public int MinReviews { get; set; } = 5;
     public int MinOrdersForPersonal { get; set; } = 3;
+    public string? AlsRecommendationsPath { get; set; }
 
     public void Validate()
     {

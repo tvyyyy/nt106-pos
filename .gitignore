@@ -486,3 +486,16 @@ serviceAccountKey.json
 /tools/data/raw/
 /tools/data/out/
 *.zip
+
+# Machine Learning workspace
+ml/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+ml/data/raw/
+ml/data/processed/
+ml/artifacts/
+*.joblib
+*.pkl
+.env.*
+!.env.example

@@ -20,17 +20,24 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="..\..\BobaShop.WebAPI\wwwroot\images\products\*.jpg" Exclude="..\..\BobaShop.WebAPI\wwwroot\images\products\logo.jpg" Link="Resources\Products\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Resources\*;Resources\Products\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="AntdUI" Version="2.5.0" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
   </ItemGroup>
 
   <PropertyGroup>
+    <ApplicationIcon>Resources\pos.ico</ApplicationIcon>
+    <Product>Drink Management POS</Product>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>

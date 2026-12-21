@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -84,7 +84,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.White;
+            pnlHeader.BackColor = ShopPalette.Surface;
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Controls.Add(btnBack);
             pnlHeader.Dock = DockStyle.Top;
@@ -96,28 +96,28 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblTitle
             // 
-            lblTitle.BackColor = Color.FromArgb(224, 240, 212);
+            lblTitle.BackColor = ShopPalette.Divider;
             lblTitle.Dock = DockStyle.Fill;
-            lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(28, 28, 28);
+            lblTitle.Font = CustomerFonts.Title;
+            lblTitle.ForeColor = ShopPalette.TextPrimary;
             lblTitle.Location = new Point(69, 0);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Padding = new Padding(0, 0, 69, 0);
             lblTitle.Size = new Size(1645, 73);
             lblTitle.TabIndex = 1;
-            lblTitle.Text = "🛍️ ĐƠN HÀNG CỦA TÔI";
+            lblTitle.Text = "Đơn hàng của tôi";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnBack
             // 
-            btnBack.BackColor = Color.White;
+            btnBack.BackColor = ShopPalette.Surface;
             btnBack.Cursor = Cursors.Hand;
             btnBack.Dock = DockStyle.Left;
             btnBack.FlatAppearance.BorderSize = 0;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI", 14F);
-            btnBack.ForeColor = Color.FromArgb(40, 40, 40);
+            btnBack.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
+            btnBack.ForeColor = ShopPalette.TextPrimary;
             btnBack.Location = new Point(0, 0);
             btnBack.Margin = new Padding(4, 5, 4, 5);
             btnBack.Name = "btnBack";
@@ -128,7 +128,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlBody
             // 
-            pnlBody.BackColor = Color.FromArgb(245, 246, 248);
+            pnlBody.BackColor = ShopPalette.Background;
             pnlBody.Controls.Add(pnlRightColumn);
             pnlBody.Controls.Add(pnlLeftCard);
             pnlBody.Dock = DockStyle.Fill;
@@ -141,7 +141,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlRightColumn
             // 
-            pnlRightColumn.BackColor = Color.FromArgb(245, 246, 248);
+            pnlRightColumn.BackColor = ShopPalette.Background;
             pnlRightColumn.Controls.Add(pnlItemsCard);
             pnlRightColumn.Controls.Add(pnlSummaryCard);
             pnlRightColumn.Controls.Add(pnlBottomActions);
@@ -155,7 +155,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlItemsCard
             // 
-            pnlItemsCard.BackColor = Color.FromArgb(236, 238, 241);
+            pnlItemsCard.BackColor = ShopPalette.Background;
             pnlItemsCard.Controls.Add(flpOrderItems);
             pnlItemsCard.Controls.Add(lblItemsHeader);
             pnlItemsCard.Dock = DockStyle.Fill;
@@ -169,7 +169,7 @@ namespace BobaShop.CustomerApp.Forms
             // flpOrderItems
             // 
             flpOrderItems.AutoScroll = true;
-            flpOrderItems.BackColor = Color.FromArgb(236, 238, 241);
+            flpOrderItems.BackColor = ShopPalette.Background;
             flpOrderItems.Dock = DockStyle.Fill;
             flpOrderItems.FlowDirection = FlowDirection.TopDown;
             flpOrderItems.Location = new Point(1, 65);
@@ -181,10 +181,10 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblItemsHeader
             // 
-            lblItemsHeader.BackColor = Color.White;
+            lblItemsHeader.BackColor = ShopPalette.Surface;
             lblItemsHeader.Dock = DockStyle.Top;
-            lblItemsHeader.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblItemsHeader.ForeColor = Color.FromArgb(28, 32, 36);
+            lblItemsHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold);
+            lblItemsHeader.ForeColor = ShopPalette.TextPrimary;
             lblItemsHeader.Location = new Point(1, 2);
             lblItemsHeader.Margin = new Padding(4, 0, 4, 0);
             lblItemsHeader.Name = "lblItemsHeader";
@@ -196,7 +196,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlSummaryCard
             // 
-            pnlSummaryCard.BackColor = Color.White;
+            pnlSummaryCard.BackColor = ShopPalette.Surface;
             pnlSummaryCard.Controls.Add(lblStatusBadge);
             pnlSummaryCard.Controls.Add(lblStatusCaption);
             pnlSummaryCard.Controls.Add(lblTotalValue);
@@ -214,9 +214,9 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblStatusBadge
             // 
-            lblStatusBadge.BackColor = Color.FromArgb(224, 240, 212);
-            lblStatusBadge.Font = new Font("Segoe UI", 9.2F, FontStyle.Bold);
-            lblStatusBadge.ForeColor = Color.FromArgb(46, 102, 34);
+            lblStatusBadge.BackColor = ShopPalette.Divider;
+            lblStatusBadge.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.2F, FontStyle.Bold);
+            lblStatusBadge.ForeColor = ShopPalette.TextPrimary;
             lblStatusBadge.Location = new Point(689, 85);
             lblStatusBadge.Margin = new Padding(4, 0, 4, 0);
             lblStatusBadge.Name = "lblStatusBadge";
@@ -228,8 +228,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblStatusCaption
             // 
             lblStatusCaption.AutoSize = true;
-            lblStatusCaption.Font = new Font("Segoe UI", 9.8F);
-            lblStatusCaption.ForeColor = Color.FromArgb(100, 105, 112);
+            lblStatusCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
+            lblStatusCaption.ForeColor = Color.FromArgb(202, 191, 180);
             lblStatusCaption.Location = new Point(557, 93);
             lblStatusCaption.Margin = new Padding(4, 0, 4, 0);
             lblStatusCaption.Name = "lblStatusCaption";
@@ -240,8 +240,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblTotalValue
             // 
             lblTotalValue.AutoSize = true;
-            lblTotalValue.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
-            lblTotalValue.ForeColor = Color.FromArgb(30, 110, 42);
+            lblTotalValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
+            lblTotalValue.ForeColor = ShopPalette.Highlight;
             lblTotalValue.Location = new Point(194, 87);
             lblTotalValue.Margin = new Padding(4, 0, 4, 0);
             lblTotalValue.Name = "lblTotalValue";
@@ -252,8 +252,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblTotalCaption
             // 
             lblTotalCaption.AutoSize = true;
-            lblTotalCaption.Font = new Font("Segoe UI", 9.8F);
-            lblTotalCaption.ForeColor = Color.FromArgb(100, 105, 112);
+            lblTotalCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
+            lblTotalCaption.ForeColor = Color.FromArgb(202, 191, 180);
             lblTotalCaption.Location = new Point(31, 93);
             lblTotalCaption.Margin = new Padding(4, 0, 4, 0);
             lblTotalCaption.Name = "lblTotalCaption";
@@ -264,8 +264,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblOrderDateValue
             // 
             lblOrderDateValue.AutoSize = true;
-            lblOrderDateValue.Font = new Font("Segoe UI", 10F);
-            lblOrderDateValue.ForeColor = Color.FromArgb(28, 32, 36);
+            lblOrderDateValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F);
+            lblOrderDateValue.ForeColor = ShopPalette.TextPrimary;
             lblOrderDateValue.Location = new Point(689, 25);
             lblOrderDateValue.Margin = new Padding(4, 0, 4, 0);
             lblOrderDateValue.Name = "lblOrderDateValue";
@@ -276,8 +276,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblOrderDateCaption
             // 
             lblOrderDateCaption.AutoSize = true;
-            lblOrderDateCaption.Font = new Font("Segoe UI", 9.8F);
-            lblOrderDateCaption.ForeColor = Color.FromArgb(100, 105, 112);
+            lblOrderDateCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
+            lblOrderDateCaption.ForeColor = Color.FromArgb(202, 191, 180);
             lblOrderDateCaption.Location = new Point(557, 27);
             lblOrderDateCaption.Margin = new Padding(4, 0, 4, 0);
             lblOrderDateCaption.Name = "lblOrderDateCaption";
@@ -288,8 +288,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblOrderIdValue
             // 
             lblOrderIdValue.AutoSize = true;
-            lblOrderIdValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            lblOrderIdValue.ForeColor = Color.FromArgb(28, 32, 36);
+            lblOrderIdValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold);
+            lblOrderIdValue.ForeColor = ShopPalette.TextPrimary;
             lblOrderIdValue.Location = new Point(194, 25);
             lblOrderIdValue.Margin = new Padding(4, 0, 4, 0);
             lblOrderIdValue.Name = "lblOrderIdValue";
@@ -300,8 +300,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblOrderIdCaption
             // 
             lblOrderIdCaption.AutoSize = true;
-            lblOrderIdCaption.Font = new Font("Segoe UI", 9.8F);
-            lblOrderIdCaption.ForeColor = Color.FromArgb(100, 105, 112);
+            lblOrderIdCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
+            lblOrderIdCaption.ForeColor = Color.FromArgb(202, 191, 180);
             lblOrderIdCaption.Location = new Point(31, 27);
             lblOrderIdCaption.Margin = new Padding(4, 0, 4, 0);
             lblOrderIdCaption.Name = "lblOrderIdCaption";
@@ -311,7 +311,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlBottomActions
             // 
-            pnlBottomActions.BackColor = Color.FromArgb(245, 246, 248);
+            pnlBottomActions.BackColor = ShopPalette.Background;
             pnlBottomActions.Controls.Add(btnCancelOrder);
             pnlBottomActions.Controls.Add(btnRefresh);
             pnlBottomActions.Dock = DockStyle.Bottom;
@@ -324,11 +324,11 @@ namespace BobaShop.CustomerApp.Forms
             // btnCancelOrder
             // 
             btnCancelOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCancelOrder.BackColor = Color.FromArgb(235, 87, 78);
+            btnCancelOrder.BackColor = ShopPalette.Primary;
             btnCancelOrder.Cursor = Cursors.Hand;
             btnCancelOrder.FlatAppearance.BorderSize = 0;
             btnCancelOrder.FlatStyle = FlatStyle.Flat;
-            btnCancelOrder.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            btnCancelOrder.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnCancelOrder.ForeColor = Color.White;
             btnCancelOrder.Location = new Point(954, 17);
             btnCancelOrder.Margin = new Padding(4, 5, 4, 5);
@@ -340,12 +340,12 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // btnRefresh
             // 
-            btnRefresh.BackColor = Color.White;
+            btnRefresh.BackColor = ShopPalette.Surface;
             btnRefresh.Cursor = Cursors.Hand;
-            btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(215, 218, 224);
+            btnRefresh.FlatAppearance.BorderColor = ShopPalette.Divider;
             btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
-            btnRefresh.ForeColor = Color.FromArgb(40, 44, 50);
+            btnRefresh.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
+            btnRefresh.ForeColor = ShopPalette.TextPrimary;
             btnRefresh.Location = new Point(0, 17);
             btnRefresh.Margin = new Padding(4, 5, 4, 5);
             btnRefresh.Name = "btnRefresh";
@@ -356,7 +356,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlLeftCard
             // 
-            pnlLeftCard.BackColor = Color.White;
+            pnlLeftCard.BackColor = ShopPalette.Surface;
             pnlLeftCard.Controls.Add(flpOrders);
             pnlLeftCard.Controls.Add(pnlSearchWrap);
             pnlLeftCard.Dock = DockStyle.Left;
@@ -370,7 +370,7 @@ namespace BobaShop.CustomerApp.Forms
             // flpOrders
             // 
             flpOrders.AutoScroll = true;
-            flpOrders.BackColor = Color.White;
+            flpOrders.BackColor = ShopPalette.Surface;
             flpOrders.Dock = DockStyle.Fill;
             flpOrders.FlowDirection = FlowDirection.TopDown;
             flpOrders.Location = new Point(1, 82);
@@ -382,7 +382,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlSearchWrap
             // 
-            pnlSearchWrap.BackColor = Color.White;
+            pnlSearchWrap.BackColor = ShopPalette.Surface;
             pnlSearchWrap.Controls.Add(txtSearchOrder);
             pnlSearchWrap.Dock = DockStyle.Top;
             pnlSearchWrap.Location = new Point(1, 2);
@@ -394,14 +394,15 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // txtSearchOrder
             // 
-            txtSearchOrder.BackColor = Color.FromArgb(249, 250, 251);
+            txtSearchOrder.BackColor = ShopPalette.Background;
+            txtSearchOrder.ForeColor = ShopPalette.TextPrimary;
             txtSearchOrder.BorderStyle = BorderStyle.FixedSingle;
             txtSearchOrder.Dock = DockStyle.Fill;
-            txtSearchOrder.Font = new Font("Segoe UI", 9.8F);
+            txtSearchOrder.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
             txtSearchOrder.Location = new Point(17, 13);
             txtSearchOrder.Margin = new Padding(4, 5, 4, 5);
             txtSearchOrder.Name = "txtSearchOrder";
-            txtSearchOrder.PlaceholderText = "🔍  Nhập mã đơn để tìm...";
+            txtSearchOrder.PlaceholderText = "Tìm theo mã đơn…";
             txtSearchOrder.Size = new Size(464, 34);
             txtSearchOrder.TabIndex = 0;
             // 
@@ -409,7 +410,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(245, 246, 248);
+            BackColor = ShopPalette.Background;
             ClientSize = new Size(1714, 833);
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);

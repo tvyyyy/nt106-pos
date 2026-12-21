@@ -9,6 +9,24 @@ namespace BobaShop.Persistence.Repositories;
 
 public sealed class OrderRepository(ApplicationDbContext db) : IOrderRepository
 {
+    public Task<Voucher?> FindVoucherAsync(string code, CancellationToken ct) =>
+        db.Vouchers.AsNoTracking().FirstOrDefaultAsync(v => v.Code.ToUpper() == code, ct);
+
+    public async Task SaveWithVoucherAsync(Order order, Voucher voucher, CancellationToken ct)
+    {
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        var reserved = await db.Vouchers.Where(v => v.VoucherID == voucher.VoucherID && v.IsActive &&
+                v.Quantity > 0 && v.ExpiryDate >= DateTime.UtcNow && v.DiscountValue == voucher.DiscountValue &&
+                v.DiscountType == voucher.DiscountType && v.MaxDiscountAmount == voucher.MaxDiscountAmount &&
+                v.MinOrderValue <= order.TotalAmount && v.Code == voucher.Code)
+            .ExecuteUpdateAsync(update => update.SetProperty(v => v.Quantity, v => v.Quantity - 1), ct);
+        if (reserved != 1)
+            throw new BobaShop.Application.Common.Exceptions.ConflictException("Mã giảm giá đã thay đổi hoặc hết lượt.");
+        db.Orders.Add(order);
+        await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
+    }
+
     public void Add(Order order) => db.Orders.Add(order);
     public Task<Dictionary<int, decimal>> ProductPricesAsync(int[] ids, CancellationToken ct) =>
         db.Products.AsNoTracking().Where(x => ids.Contains(x.ProductID) && x.IsAvailable).ToDictionaryAsync(x => x.ProductID, x => x.Price, ct);

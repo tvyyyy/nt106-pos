@@ -1,0 +1,9 @@
+source_dataset,source_product_name,canonical_product_code,bobashop_product_name,mapping_type,mapping_status
+coffee_sales_index_1,Americano with Milk,CF07,Americano sữa,new_product,mapped
+coffee_sales_index_1,Latte,CF08,Latte,new_product,mapped
+coffee_sales_index_1,Americano,CF09,Americano,new_product,mapped
+coffee_sales_index_1,Cappuccino,CF05,Cappuccino,existing_product,mapped
+coffee_sales_index_1,Cortado,CF10,Cortado,new_product,mapped
+coffee_sales_index_1,Hot Chocolate,CC01,Chocolate nóng,new_product,mapped
+coffee_sales_index_1,Cocoa,CC02,Ca cao,new_product,mapped
+coffee_sales_index_1,Espresso,CF11,Espresso,new_product,mapped

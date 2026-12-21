@@ -65,13 +65,13 @@ namespace BobaShop.AdminApp
             }
 
             StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            using (Font titleFont = new Font("Segoe Script", 22, FontStyle.Bold))
+            using (Font titleFont = new Font(BobaShop.ClientNetworkLogic.Theme.AppFonts.Brand.FontFamily, 22, FontStyle.Bold))
             using (SolidBrush textBrush = new SolidBrush(Color.FromArgb(54, 83, 20)))
             {
                 g.DrawString("Đơn hàng\ncủa tôi", titleFont, textBrush, new Rectangle(paperRect.X, paperRect.Y + 5, paperRect.Width, 105), sf);
             }
 
-            using (Font subFont = new Font("Segoe UI", 10, FontStyle.Italic | FontStyle.Bold))
+            using (Font subFont = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10, FontStyle.Italic | FontStyle.Bold))
             using (SolidBrush subBrush = new SolidBrush(Color.FromArgb(41, 56, 24)))
             {
                 g.DrawString("Theo dõi đơn hàng - Nhận ngay niềm vui!", subFont, subBrush, new Rectangle(paperRect.X, paperRect.Y + 112, paperRect.Width, 30), sf);
@@ -120,7 +120,7 @@ namespace BobaShop.AdminApp
                 using (GraphicsPath path = GetRoundedRect(pillRect, 16))
                 using (SolidBrush brush = new SolidBrush(bgColor))
                 using (SolidBrush txtBrush = new SolidBrush(textColor))
-                using (Font font = new Font("Segoe UI", 9.5f, FontStyle.Bold))
+                using (Font font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5f, FontStyle.Bold))
                 {
                     e.Graphics.FillPath(brush, path);
                     StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -138,7 +138,7 @@ namespace BobaShop.AdminApp
                 using (GraphicsPath path = GetRoundedRect(btnRect, 16))
                 using (SolidBrush brush = new SolidBrush(Color.FromArgb(201, 48, 44)))
                 using (SolidBrush txtBrush = new SolidBrush(Color.White))
-                using (Font font = new Font("Segoe UI", 9.5f, FontStyle.Bold))
+                using (Font font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5f, FontStyle.Bold))
                 {
                     e.Graphics.FillPath(brush, path);
                     StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };

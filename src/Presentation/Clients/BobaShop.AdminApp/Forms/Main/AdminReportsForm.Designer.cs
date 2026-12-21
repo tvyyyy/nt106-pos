@@ -143,7 +143,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             btnExportCsv.Dock = DockStyle.Right;
             btnExportCsv.FlatAppearance.BorderColor = Color.FromArgb(215, 218, 224);
             btnExportCsv.FlatStyle = FlatStyle.Flat;
-            btnExportCsv.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            btnExportCsv.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnExportCsv.ForeColor = Color.FromArgb(40, 44, 50);
             btnExportCsv.Location = new Point(1506, 13);
             btnExportCsv.Name = "btnExportCsv";
@@ -158,7 +158,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             btnApply.Cursor = Cursors.Hand;
             btnApply.FlatAppearance.BorderSize = 0;
             btnApply.FlatStyle = FlatStyle.Flat;
-            btnApply.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            btnApply.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnApply.ForeColor = Color.White;
             btnApply.Location = new Point(1206, 17);
             btnApply.Name = "btnApply";
@@ -170,7 +170,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // dtpTo
             // 
             dtpTo.CustomFormat = "dd/MM/yyyy";
-            dtpTo.Font = new Font("Segoe UI", 9.8F);
+            dtpTo.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
             dtpTo.Format = DateTimePickerFormat.Custom;
             dtpTo.Location = new Point(1024, 24);
             dtpTo.Name = "dtpTo";
@@ -180,7 +180,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblTo
             // 
             lblTo.AutoSize = true;
-            lblTo.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            lblTo.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             lblTo.ForeColor = Color.FromArgb(100, 108, 118);
             lblTo.Location = new Point(995, 29);
             lblTo.Name = "lblTo";
@@ -191,7 +191,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // dtpFrom
             // 
             dtpFrom.CustomFormat = "dd/MM/yyyy";
-            dtpFrom.Font = new Font("Segoe UI", 9.8F);
+            dtpFrom.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
             dtpFrom.Format = DateTimePickerFormat.Custom;
             dtpFrom.Location = new Point(822, 24);
             dtpFrom.Name = "dtpFrom";
@@ -203,7 +203,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             cboQuickRange.BackColor = Color.FromArgb(249, 250, 251);
             cboQuickRange.DropDownStyle = ComboBoxStyle.DropDownList;
             cboQuickRange.FlatStyle = FlatStyle.Flat;
-            cboQuickRange.Font = new Font("Segoe UI", 9.8F, FontStyle.Bold);
+            cboQuickRange.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
             cboQuickRange.Items.AddRange(new object[] { "7 ngày qua", "Hôm nay", "30 ngày qua", "Tháng này", "Tùy chỉnh" });
             cboQuickRange.Location = new Point(620, 24);
             cboQuickRange.Name = "cboQuickRange";
@@ -213,7 +213,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblTitle
             // 
             lblTitle.BackColor = Color.FromArgb(224, 240, 212);
-            lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(28, 32, 36);
             lblTitle.Location = new Point(23, 13);
             lblTitle.Name = "lblTitle";
@@ -276,7 +276,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             lblDailyTableHeader.BackColor = Color.White;
             lblDailyTableHeader.Dock = DockStyle.Top;
-            lblDailyTableHeader.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblDailyTableHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold);
             lblDailyTableHeader.ForeColor = Color.FromArgb(28, 32, 36);
             lblDailyTableHeader.Location = new Point(2, 2);
             lblDailyTableHeader.Name = "lblDailyTableHeader";
@@ -324,7 +324,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             lblChartHeader.BackColor = Color.White;
             lblChartHeader.Dock = DockStyle.Top;
-            lblChartHeader.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblChartHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold);
             lblChartHeader.ForeColor = Color.FromArgb(28, 32, 36);
             lblChartHeader.Location = new Point(2, 2);
             lblChartHeader.Name = "lblChartHeader";
@@ -375,7 +375,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             lblTopProductsHeader.BackColor = Color.White;
             lblTopProductsHeader.Dock = DockStyle.Top;
-            lblTopProductsHeader.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTopProductsHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold);
             lblTopProductsHeader.ForeColor = Color.FromArgb(28, 32, 36);
             lblTopProductsHeader.Location = new Point(2, 2);
             lblTopProductsHeader.Name = "lblTopProductsHeader";
@@ -422,7 +422,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblRevSub
             // 
             lblRevSub.AutoSize = true;
-            lblRevSub.Font = new Font("Segoe UI", 9F);
+            lblRevSub.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F);
             lblRevSub.ForeColor = Color.FromArgb(95, 102, 110);
             lblRevSub.Location = new Point(22, 104);
             lblRevSub.Name = "lblRevSub";
@@ -433,7 +433,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblRevValue
             // 
             lblRevValue.AutoSize = true;
-            lblRevValue.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblRevValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold);
             lblRevValue.ForeColor = Color.FromArgb(46, 125, 50);
             lblRevValue.Location = new Point(20, 48);
             lblRevValue.Name = "lblRevValue";
@@ -444,7 +444,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblRevCaption
             // 
             lblRevCaption.AutoSize = true;
-            lblRevCaption.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            lblRevCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F, FontStyle.Bold);
             lblRevCaption.ForeColor = Color.FromArgb(100, 108, 118);
             lblRevCaption.Location = new Point(22, 16);
             lblRevCaption.Name = "lblRevCaption";
@@ -469,7 +469,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblOrdSub
             // 
             lblOrdSub.AutoSize = true;
-            lblOrdSub.Font = new Font("Segoe UI", 9F);
+            lblOrdSub.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F);
             lblOrdSub.ForeColor = Color.FromArgb(95, 102, 110);
             lblOrdSub.Location = new Point(22, 104);
             lblOrdSub.Name = "lblOrdSub";
@@ -480,7 +480,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblOrdValue
             // 
             lblOrdValue.AutoSize = true;
-            lblOrdValue.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblOrdValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold);
             lblOrdValue.ForeColor = Color.FromArgb(28, 32, 36);
             lblOrdValue.Location = new Point(20, 48);
             lblOrdValue.Name = "lblOrdValue";
@@ -491,7 +491,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblOrdCaption
             // 
             lblOrdCaption.AutoSize = true;
-            lblOrdCaption.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            lblOrdCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F, FontStyle.Bold);
             lblOrdCaption.ForeColor = Color.FromArgb(100, 108, 118);
             lblOrdCaption.Location = new Point(22, 16);
             lblOrdCaption.Name = "lblOrdCaption";
@@ -516,7 +516,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblAovSub
             // 
             lblAovSub.AutoSize = true;
-            lblAovSub.Font = new Font("Segoe UI", 9F);
+            lblAovSub.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F);
             lblAovSub.ForeColor = Color.FromArgb(95, 102, 110);
             lblAovSub.Location = new Point(22, 104);
             lblAovSub.Name = "lblAovSub";
@@ -527,7 +527,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblAovValue
             // 
             lblAovValue.AutoSize = true;
-            lblAovValue.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblAovValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold);
             lblAovValue.ForeColor = Color.FromArgb(25, 118, 210);
             lblAovValue.Location = new Point(20, 48);
             lblAovValue.Name = "lblAovValue";
@@ -538,7 +538,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblAovCaption
             // 
             lblAovCaption.AutoSize = true;
-            lblAovCaption.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            lblAovCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F, FontStyle.Bold);
             lblAovCaption.ForeColor = Color.FromArgb(100, 108, 118);
             lblAovCaption.Location = new Point(22, 16);
             lblAovCaption.Name = "lblAovCaption";
@@ -563,7 +563,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblCanSub
             // 
             lblCanSub.AutoSize = true;
-            lblCanSub.Font = new Font("Segoe UI", 9F);
+            lblCanSub.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F);
             lblCanSub.ForeColor = Color.FromArgb(95, 102, 110);
             lblCanSub.Location = new Point(22, 104);
             lblCanSub.Name = "lblCanSub";
@@ -574,7 +574,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblCanValue
             // 
             lblCanValue.AutoSize = true;
-            lblCanValue.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblCanValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold);
             lblCanValue.ForeColor = Color.FromArgb(235, 87, 78);
             lblCanValue.Location = new Point(20, 48);
             lblCanValue.Name = "lblCanValue";
@@ -585,7 +585,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // lblCanCaption
             // 
             lblCanCaption.AutoSize = true;
-            lblCanCaption.Font = new Font("Segoe UI", 9.6F, FontStyle.Bold);
+            lblCanCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F, FontStyle.Bold);
             lblCanCaption.ForeColor = Color.FromArgb(100, 108, 118);
             lblCanCaption.Location = new Point(22, 16);
             lblCanCaption.Name = "lblCanCaption";

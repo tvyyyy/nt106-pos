@@ -12,16 +12,17 @@ namespace BobaShop.CustomerApp.Controls;
 [DesignerCategory("Code")]
 public class ProductGrid : FlowLayoutPanel
 {
-    private const int CardGap = 20;
+    private const int CardGap = 16;
     private const int CardMinWidth = 240;
 
+    private int _matchCount;
     private readonly List<ProductCard> _cards = new();
 
     public ProductGrid()
     {
         FlowDirection = FlowDirection.LeftToRight;
         WrapContents = true;
-        BackColor = AppColors.Background;
+        BackColor = ShopPalette.Background;
         Margin = Padding.Empty;
     }
 
@@ -44,11 +45,12 @@ public class ProductGrid : FlowLayoutPanel
 
         foreach (var product in products)
         {
-            var card = new ProductCard(product, ProductImages.Find(product.ProductName));
+            var card = new ProductCard(product, ProductImages.Find(product));
             _cards.Add(card);
             Controls.Add(card);
         }
 
+        _matchCount = _cards.Count;
         ResumeLayout(false);
     }
 
@@ -69,6 +71,7 @@ public class ProductGrid : FlowLayoutPanel
         }
 
         ResumeLayout(false);
+        _matchCount = visibleCount;
         return visibleCount;
     }
 
@@ -83,20 +86,15 @@ public class ProductGrid : FlowLayoutPanel
         var cardWidth = ((contentWidth + gap) / columns) - gap;
         var cardHeight = (int)(cardWidth * ProductCard.ImageRatio) + UiScale.Px(ProductCard.TextAreaHeight);
         var leftMargin = gap / 2;
-        var visibleCount = 0;
-
         SuspendLayout();
         foreach (var card in _cards)
         {
             card.Size = new Size(cardWidth, cardHeight);
             card.Margin = new Padding(leftMargin, 0, gap - leftMargin, gap);
-            if (card.Visible)
-            {
-                visibleCount++;
-            }
         }
 
-        var rows = (visibleCount + columns - 1) / columns;
+        // Visible is false for every card while its parent page is hidden.
+        var rows = (_matchCount + columns - 1) / columns;
         var height = rows * (cardHeight + gap);
         Size = new Size(contentWidth + gap, height);
         ResumeLayout(true);

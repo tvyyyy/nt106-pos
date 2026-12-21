@@ -1,4 +1,4 @@
-﻿namespace BobaShop.CustomerApp
+namespace BobaShop.CustomerApp
 {
     partial class CartItemControl
     {
@@ -60,7 +60,7 @@
             // picProduct
             // 
             picProduct.BorderStyle = BorderStyle.FixedSingle;
-            picProduct.Image = Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng;
+            picProduct.Image = null;
             picProduct.Location = new Point(36, 10);
             picProduct.Name = "picProduct";
             picProduct.Size = new Size(100, 113);
@@ -71,7 +71,7 @@
             // 
             // lblProductName
             // 
-            lblProductName.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblProductName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.ProductName;
             lblProductName.ForeColor = Color.FromArgb(30, 30, 30);
             lblProductName.Location = new Point(145, 10);
             lblProductName.Name = "lblProductName";
@@ -81,7 +81,7 @@
             // 
             // lblDetails
             // 
-            lblDetails.Font = new Font("Segoe UI", 8.5F);
+            lblDetails.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F);
             lblDetails.ForeColor = Color.DimGray;
             lblDetails.Location = new Point(145, 34);
             lblDetails.Name = "lblDetails";
@@ -91,7 +91,7 @@
             // 
             // lblToppings
             // 
-            lblToppings.Font = new Font("Segoe UI", 8.5F);
+            lblToppings.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F);
             lblToppings.ForeColor = Color.DimGray;
             lblToppings.Location = new Point(145, 52);
             lblToppings.Name = "lblToppings";
@@ -112,7 +112,7 @@
             // btnDelete
             // 
             btnDelete.Cursor = Cursors.Hand;
-            btnDelete.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnDelete.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnDelete.ForeColor = Color.FromArgb(184, 42, 42);
             btnDelete.Location = new Point(515, 8);
             btnDelete.Name = "btnDelete";
@@ -123,7 +123,7 @@
             // 
             // lblUnitPrice
             // 
-            lblUnitPrice.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblUnitPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
             lblUnitPrice.Location = new Point(415, 30);
             lblUnitPrice.Name = "lblUnitPrice";
             lblUnitPrice.Size = new Size(100, 20);
@@ -133,7 +133,7 @@
             // 
             // lblTotalPrice
             // 
-            lblTotalPrice.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTotalPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblTotalPrice.ForeColor = Color.FromArgb(184, 42, 42);
             lblTotalPrice.Location = new Point(415, 90);
             lblTotalPrice.Name = "lblTotalPrice";
@@ -167,7 +167,7 @@
             // 
             // lblQuantity
             // 
-            lblQuantity.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblQuantity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F, FontStyle.Bold);
             lblQuantity.Location = new Point(28, 0);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(37, 26);

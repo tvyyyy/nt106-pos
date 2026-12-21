@@ -118,6 +118,20 @@ public static class DataSeeder
     }
 
     /// <summary>
+    /// Đồng bộ catalog (danh mục, món, topping) theo hướng idempotent: chỉ thêm phần còn thiếu,
+    /// không xóa dữ liệu cũ, không sửa ProductID hiện có và không bị chặn bởi user @seed.local.
+    /// </summary>
+    public static async Task SyncCatalogAsync(
+        ApplicationDbContext db,
+        CancellationToken ct = default)
+    {
+        var now = DateTime.UtcNow;
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await EnsureCatalogAsync(db, now, ct);
+        await transaction.CommitAsync(ct);
+    }
+
+    /// <summary>
     /// Xóa dữ liệu seed theo đúng thứ tự khóa ngoại: Feedbacks, OrderDetailToppings, OrderDetails, Orders,
     /// rồi các bảng con khác của user, cuối cùng là Users @seed.local. Không xóa catalog món/topping.
     /// </summary>
@@ -229,8 +243,103 @@ public static class DataSeeder
         return new CatalogMap(products, toppings);
     }
 
-    private static string GetDefaultImageUrl(CatalogProduct item)
+    /// <summary>
+    /// Đồng bộ an toàn danh mục và sản phẩm còn thiếu từ SeedCatalog vào DB (idempotent).
+    /// Không xóa dữ liệu, không ghi đè sản phẩm hiện có, báo lỗi nếu phát hiện trùng tên chuẩn hóa.
+    /// </summary>
+    public static async Task<string> SyncCatalogAsync(
+        ApplicationDbContext db,
+        bool dryRun = false,
+        CancellationToken ct = default)
     {
+        static string NormalizeName(string value)
+        {
+            var collapsed = string.Join(' ', value.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+            return collapsed.Normalize(System.Text.NormalizationForm.FormC).ToLowerInvariant();
+        }
+
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        try
+        {
+            if (!dryRun)
+                await db.Database.ExecuteSqlRawAsync("LOCK TABLE \"Categories\", \"Products\" IN SHARE ROW EXCLUSIVE MODE", ct);
+            var existingCategories = await db.Categories.ToListAsync(ct);
+            var categoryByKey = new Dictionary<string, Category>();
+            foreach (var c in existingCategories)
+            {
+                var key = NormalizeName(c.CategoryName);
+                if (!categoryByKey.TryAdd(key, c))
+                    throw new InvalidOperationException($"Phát hiện danh mục trùng tên chuẩn hóa trong DB: '{c.CategoryName}'.");
+            }
+
+            var addedCategories = new List<string>();
+            foreach (var name in SeedCatalog.Categories)
+            {
+                var key = NormalizeName(name);
+                if (!categoryByKey.ContainsKey(key))
+                {
+                    var cat = new Category { CategoryName = name };
+                    if (!dryRun) db.Categories.Add(cat);
+                    categoryByKey[key] = cat;
+                    addedCategories.Add(name);
+                }
+            }
+
+            var existingProducts = await db.Products.Include(p => p.Category).ToListAsync(ct);
+            var productGroups = existingProducts
+                .GroupBy(p => (NormalizeName(p.Category.CategoryName), NormalizeName(p.ProductName)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            foreach (var pair in productGroups.Where(kv => kv.Value.Count > 1))
+                throw new InvalidOperationException(
+                    $"Phát hiện nhiều sản phẩm trùng khớp ({pair.Value.Count}) trong DB: '{pair.Value[0].ProductName}'.");
+
+            var addedProducts = new List<string>();
+            var now = DateTime.UtcNow;
+            foreach (var item in SeedCatalog.Products)
+            {
+                var catKey = NormalizeName(item.Category);
+                var prodKey = NormalizeName(item.Name);
+                if (productGroups.ContainsKey((catKey, prodKey)))
+                    continue;
+
+                if (!dryRun)
+                {
+                    db.Products.Add(new Product
+                    {
+                        Category = categoryByKey[catKey],
+                        ProductName = item.Name,
+                        Price = item.Price,
+                        IsAvailable = item.IsAvailable,
+                        ImageURL = GetDefaultImageUrl(item),
+                        CreatedAt = item.AddedDaysAgo > 0 ? now.AddDays(-item.AddedDaysAgo) : now,
+                    });
+                }
+                addedProducts.Add($"{item.Code}:{item.Name}");
+            }
+
+            if (dryRun)
+            {
+                await tx.RollbackAsync(ct);
+                return $"[DRY-RUN] Sẽ thêm {addedCategories.Count} danh mục ({string.Join(", ", addedCategories)}) "
+                     + $"và {addedProducts.Count} sản phẩm ({string.Join(", ", addedProducts)}).";
+            }
+
+            await db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
+            return $"Đã đồng bộ: +{addedCategories.Count} danh mục, +{addedProducts.Count} sản phẩm ({string.Join(", ", addedProducts)}).";
+        }
+        catch
+        {
+            await tx.RollbackAsync(ct);
+            throw;
+        }
+    }
+
+    private static string? GetDefaultImageUrl(CatalogProduct item)
+    {
+        if (item.Code is "CF07" or "CF08" or "CF09" or "CF10" or "CF11" or "CC01" or "CC02")
+            return null;
         return item.Category switch
         {
             SeedCatalog.MilkTea => item.Code.EndsWith('1') || item.Code.EndsWith('3') || item.Code.EndsWith('5') || item.Code.EndsWith('7')

@@ -19,9 +19,7 @@ public class CartButton : Control
     private const int MaxDisplayCount = 99;
 
     // Bộ font biểu tượng đi kèm Windows 10 và 11; E7BF là biểu tượng xe đẩy hàng.
-    private const string IconFontFamily = "Segoe MDL2 Assets";
     private const string CartGlyph = "";
-    private const float IconPointSize = 16F;
     private const float BadgePointSize = 7.5F;
 
     private readonly Font _iconFont;
@@ -38,14 +36,14 @@ public class CartButton : Control
             | ControlStyles.ResizeRedraw
             | ControlStyles.Selectable,
             true);
-        BackColor = AppColors.Surface;
+        BackColor = ShopPalette.Surface;
         Cursor = Cursors.Hand;
         TabStop = true;
         AccessibleName = "Giỏ hàng";
         AccessibleRole = AccessibleRole.PushButton;
 
-        _iconFont = new Font(IconFontFamily, IconPointSize, FontStyle.Regular);
-        _badgeFont = new Font(CustomerFonts.BodyBold.FontFamily, BadgePointSize, FontStyle.Bold);
+        _iconFont = CustomerFonts.NavigationIcon;
+        _badgeFont = CustomerFonts.SemiBold(BadgePointSize);
         Size = new Size(UiScale.Px(ButtonSize), UiScale.Px(ButtonSize));
     }
 
@@ -123,11 +121,11 @@ public class CartButton : Control
         var highlighted = _isHovered || Focused;
         if (highlighted)
         {
-            using var hoverBrush = new SolidBrush(AppColors.Background);
+            using var hoverBrush = new SolidBrush(ShopPalette.Background);
             graphics.FillEllipse(hoverBrush, bounds);
         }
 
-        using var iconBrush = new SolidBrush(highlighted ? AppColors.PrimaryDark : AppColors.Primary);
+        using var iconBrush = new SolidBrush(highlighted ? ShopPalette.TextPrimary : ShopPalette.Highlight);
         graphics.DrawString(CartGlyph, _iconFont, iconBrush, bounds, centered);
 
         if (_count <= 0)
@@ -138,11 +136,11 @@ public class CartButton : Control
         // Huy hiệu số món: tròn đỏ, chữ trắng, nằm ở góc trên phải của nút.
         var badgeSize = UiScale.Px(BadgeSize);
         var badge = new Rectangle(Width - badgeSize - 1, 0, badgeSize, badgeSize);
-        using var badgeBrush = new SolidBrush(AppColors.Error);
+        using var badgeBrush = new SolidBrush(ShopPalette.Error);
         graphics.FillEllipse(badgeBrush, badge);
 
         var countText = _count > MaxDisplayCount ? $"{MaxDisplayCount}+" : _count.ToString();
-        using var countBrush = new SolidBrush(AppColors.OnPrimary);
+        using var countBrush = new SolidBrush(ShopPalette.OnPrimary);
         graphics.DrawString(countText, _badgeFont, countBrush, badge, centered);
     }
 
@@ -150,7 +148,6 @@ public class CartButton : Control
     {
         if (disposing)
         {
-            _iconFont.Dispose();
             _badgeFont.Dispose();
         }
 

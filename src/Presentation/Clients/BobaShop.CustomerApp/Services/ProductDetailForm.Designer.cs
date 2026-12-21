@@ -77,7 +77,7 @@
             // lblProductName
             // 
             lblProductName.AutoSize = true;
-            lblProductName.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblProductName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.ProductName;
             lblProductName.ForeColor = Color.FromArgb(101, 69, 43);
             lblProductName.Location = new Point(41, 358);
             lblProductName.Name = "lblProductName";
@@ -88,7 +88,7 @@
             // lblBasePrice
             // 
             lblBasePrice.AutoSize = true;
-            lblBasePrice.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBasePrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
             lblBasePrice.ForeColor = Color.FromArgb(114, 134, 73);
             lblBasePrice.Location = new Point(41, 399);
             lblBasePrice.Name = "lblBasePrice";
@@ -99,7 +99,7 @@
             // rbSizeS
             // 
             rbSizeS.AutoSize = true;
-            rbSizeS.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSizeS.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSizeS.ForeColor = Color.FromArgb(82, 62, 46);
             rbSizeS.Location = new Point(93, 18);
             rbSizeS.Name = "rbSizeS";
@@ -112,7 +112,7 @@
             // 
             rbSizeM.AutoSize = true;
             rbSizeM.Checked = true;
-            rbSizeM.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSizeM.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSizeM.ForeColor = Color.FromArgb(82, 62, 46);
             rbSizeM.Location = new Point(307, 18);
             rbSizeM.Name = "rbSizeM";
@@ -125,7 +125,7 @@
             // rbSizeL
             // 
             rbSizeL.AutoSize = true;
-            rbSizeL.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSizeL.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSizeL.ForeColor = Color.FromArgb(82, 62, 46);
             rbSizeL.Location = new Point(498, 19);
             rbSizeL.Name = "rbSizeL";
@@ -137,7 +137,7 @@
             // rbSugar100
             // 
             rbSugar100.AutoSize = true;
-            rbSugar100.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSugar100.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSugar100.Location = new Point(62, 46);
             rbSugar100.Name = "rbSugar100";
             rbSugar100.Size = new Size(92, 34);
@@ -149,7 +149,7 @@
             // 
             rbSugar70.AutoSize = true;
             rbSugar70.Checked = true;
-            rbSugar70.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSugar70.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSugar70.Location = new Point(207, 46);
             rbSugar70.Name = "rbSugar70";
             rbSugar70.Size = new Size(81, 34);
@@ -161,7 +161,7 @@
             // rbSugar50
             // 
             rbSugar50.AutoSize = true;
-            rbSugar50.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSugar50.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSugar50.Location = new Point(362, 46);
             rbSugar50.Name = "rbSugar50";
             rbSugar50.Size = new Size(81, 34);
@@ -172,7 +172,7 @@
             // rbSugar0
             // 
             rbSugar0.AutoSize = true;
-            rbSugar0.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbSugar0.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbSugar0.Location = new Point(531, 46);
             rbSugar0.Name = "rbSugar0";
             rbSugar0.Size = new Size(70, 34);
@@ -186,7 +186,7 @@
             groupBox1.Controls.Add(rbSugar0);
             groupBox1.Controls.Add(rbSugar70);
             groupBox1.Controls.Add(rbSugar50);
-            groupBox1.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            groupBox1.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold);
             groupBox1.ForeColor = Color.FromArgb(101, 69, 43);
             groupBox1.Location = new Point(502, 100);
             groupBox1.Name = "groupBox1";
@@ -200,7 +200,7 @@
             groupBox2.Controls.Add(rbSizeS);
             groupBox2.Controls.Add(rbSizeM);
             groupBox2.Controls.Add(rbSizeL);
-            groupBox2.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox2.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox2.ForeColor = Color.FromArgb(101, 69, 43);
             groupBox2.Location = new Point(502, 24);
             groupBox2.Name = "groupBox2";
@@ -215,7 +215,7 @@
             groupBox3.Controls.Add(rbIce50);
             groupBox3.Controls.Add(rbIce70);
             groupBox3.Controls.Add(rbIce100);
-            groupBox3.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox3.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox3.ForeColor = Color.FromArgb(101, 69, 43);
             groupBox3.Location = new Point(502, 224);
             groupBox3.Name = "groupBox3";
@@ -227,7 +227,7 @@
             // rbIce0
             // 
             rbIce0.AutoSize = true;
-            rbIce0.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbIce0.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbIce0.Location = new Point(531, 36);
             rbIce0.Name = "rbIce0";
             rbIce0.Size = new Size(70, 34);
@@ -239,7 +239,7 @@
             // 
             rbIce50.AutoSize = true;
             rbIce50.Checked = true;
-            rbIce50.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbIce50.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbIce50.Location = new Point(362, 36);
             rbIce50.Name = "rbIce50";
             rbIce50.Size = new Size(81, 34);
@@ -251,7 +251,7 @@
             // rbIce70
             // 
             rbIce70.AutoSize = true;
-            rbIce70.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbIce70.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbIce70.Location = new Point(207, 36);
             rbIce70.Name = "rbIce70";
             rbIce70.Size = new Size(81, 34);
@@ -262,7 +262,7 @@
             // rbIce100
             // 
             rbIce100.AutoSize = true;
-            rbIce100.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            rbIce100.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             rbIce100.Location = new Point(62, 36);
             rbIce100.Name = "rbIce100";
             rbIce100.Size = new Size(92, 34);
@@ -273,7 +273,7 @@
             // chkTranChauDen
             // 
             chkTranChauDen.AutoSize = true;
-            chkTranChauDen.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkTranChauDen.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             chkTranChauDen.Location = new Point(16, 36);
             chkTranChauDen.Name = "chkTranChauDen";
             chkTranChauDen.Size = new Size(180, 34);
@@ -284,7 +284,7 @@
             // chkTranChauTrang
             // 
             chkTranChauTrang.AutoSize = true;
-            chkTranChauTrang.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkTranChauTrang.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             chkTranChauTrang.Location = new Point(16, 74);
             chkTranChauTrang.Name = "chkTranChauTrang";
             chkTranChauTrang.Size = new Size(197, 34);
@@ -295,7 +295,7 @@
             // chkThachDua
             // 
             chkThachDua.AutoSize = true;
-            chkThachDua.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkThachDua.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             chkThachDua.Location = new Point(272, 74);
             chkThachDua.Name = "chkThachDua";
             chkThachDua.Size = new Size(142, 34);
@@ -306,7 +306,7 @@
             // chkPudding
             // 
             chkPudding.AutoSize = true;
-            chkPudding.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkPudding.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             chkPudding.Location = new Point(272, 36);
             chkPudding.Name = "chkPudding";
             chkPudding.Size = new Size(120, 34);
@@ -317,7 +317,7 @@
             // chkKemCheese
             // 
             chkKemCheese.AutoSize = true;
-            chkKemCheese.Font = new Font("Segoe UI", 11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkKemCheese.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             chkKemCheese.Location = new Point(462, 36);
             chkKemCheese.Name = "chkKemCheese";
             chkKemCheese.Size = new Size(158, 34);
@@ -332,7 +332,7 @@
             groupBox4.Controls.Add(chkTranChauTrang);
             groupBox4.Controls.Add(chkPudding);
             groupBox4.Controls.Add(chkThachDua);
-            groupBox4.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox4.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox4.ForeColor = Color.FromArgb(101, 69, 43);
             groupBox4.Location = new Point(502, 333);
             groupBox4.Name = "groupBox4";
@@ -346,7 +346,7 @@
             btnAddToCart.BackColor = Color.White;
             btnAddToCart.FlatAppearance.BorderSize = 0;
             btnAddToCart.FlatStyle = FlatStyle.Flat;
-            btnAddToCart.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddToCart.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnAddToCart.ForeColor = Color.FromArgb(25, 35, 40);
             btnAddToCart.Location = new Point(41, 549);
             btnAddToCart.Name = "btnAddToCart";
@@ -373,7 +373,7 @@
             btnMinus.BackColor = Color.FromArgb(114, 134, 73);
             btnMinus.FlatAppearance.BorderSize = 0;
             btnMinus.FlatStyle = FlatStyle.Flat;
-            btnMinus.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            btnMinus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnMinus.ForeColor = Color.White;
             btnMinus.Location = new Point(41, 477);
             btnMinus.Name = "btnMinus";
@@ -387,7 +387,7 @@
             btnPlus.BackColor = Color.FromArgb(114, 134, 73);
             btnPlus.FlatAppearance.BorderSize = 0;
             btnPlus.FlatStyle = FlatStyle.Flat;
-            btnPlus.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPlus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnPlus.ForeColor = Color.White;
             btnPlus.Location = new Point(162, 477);
             btnPlus.Name = "btnPlus";
@@ -400,7 +400,7 @@
             // 
             lblQuantity.AutoSize = true;
             lblQuantity.BackColor = Color.FromArgb(114, 134, 73);
-            lblQuantity.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblQuantity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblQuantity.ForeColor = Color.White;
             lblQuantity.Location = new Point(119, 487);
             lblQuantity.Name = "lblQuantity";
@@ -411,7 +411,7 @@
             // groupBox5
             // 
             groupBox5.Controls.Add(textBox1);
-            groupBox5.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox5.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             groupBox5.ForeColor = Color.FromArgb(101, 69, 43);
             groupBox5.Location = new Point(502, 487);
             groupBox5.Name = "groupBox5";
@@ -422,7 +422,7 @@
             // 
             // textBox1
             // 
-            textBox1.Font = new Font("Segoe UI", 11F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            textBox1.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Italic, GraphicsUnit.Point, 0);
             textBox1.Location = new Point(6, 36);
             textBox1.Name = "textBox1";
             textBox1.PlaceholderText = "Ghi chú cho nhân viên";

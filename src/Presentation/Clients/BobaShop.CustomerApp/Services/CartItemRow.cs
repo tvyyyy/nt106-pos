@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -46,7 +46,7 @@ namespace BobaShop.CustomerApp.Services
                 $"Topping: {toppingText}\r\n" +
                 $"Ghi chú: {noteText}";
 
-            picProduct.Image = productImage ?? Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng;
+            picProduct.Image = productImage ?? BrandAssets.Logo;
 
             RefreshNumbers();
 

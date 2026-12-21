@@ -4,6 +4,9 @@ namespace BobaShop.Application.Recommendations;
 
 public interface IRecommendationService
 {
+    Task<IReadOnlyList<RecommendedProductDto>> GetSuggestionsAsync(
+        int? productId, int? topN, CancellationToken ct);
+
     Task<IReadOnlyList<RecommendedProductDto>> GetPopularAsync(
         int? days = null, int? topN = null, CancellationToken cancellationToken = default);
 

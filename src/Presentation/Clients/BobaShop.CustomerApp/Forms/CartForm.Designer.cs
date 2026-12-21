@@ -1,4 +1,4 @@
-﻿using BobaShop.CustomerApp.Controls;
+using BobaShop.CustomerApp.Controls;
 
 namespace BobaShop.CustomerApp.Forms
 {
@@ -70,7 +70,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblSubTitle
             // 
             lblSubTitle.AutoSize = true;
-            lblSubTitle.Font = new Font("Segoe UI", 11F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblSubTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblSubTitle.ForeColor = Color.FromArgb(65, 105, 58);
             lblSubTitle.Location = new Point(79, 76);
             lblSubTitle.Margin = new Padding(4, 0, 4, 0);
@@ -82,7 +82,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(38, 78, 35);
             lblTitle.Location = new Point(79, 13);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
@@ -109,7 +109,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColAction
             // 
-            lblColAction.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColAction.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblColAction.ForeColor = Color.White;
             lblColAction.Location = new Point(1144, 0);
             lblColAction.Margin = new Padding(4, 0, 4, 0);
@@ -121,7 +121,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColTotal
             // 
-            lblColTotal.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColTotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblColTotal.ForeColor = Color.White;
             lblColTotal.Location = new Point(956, 0);
             lblColTotal.Margin = new Padding(4, 0, 4, 0);
@@ -133,7 +133,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColPrice
             // 
-            lblColPrice.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
             lblColPrice.ForeColor = Color.White;
             lblColPrice.Location = new Point(781, 0);
             lblColPrice.Margin = new Padding(4, 0, 4, 0);
@@ -145,7 +145,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColQty
             // 
-            lblColQty.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColQty.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblColQty.ForeColor = Color.White;
             lblColQty.Location = new Point(598, 0);
             lblColQty.Margin = new Padding(4, 0, 4, 0);
@@ -157,7 +157,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColOption
             // 
-            lblColOption.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColOption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblColOption.ForeColor = Color.White;
             lblColOption.Location = new Point(210, 0);
             lblColOption.Margin = new Padding(4, 0, 4, 0);
@@ -169,7 +169,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColProduct
             // 
-            lblColProduct.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblColProduct.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblColProduct.ForeColor = Color.White;
             lblColProduct.Location = new Point(69, 0);
             lblColProduct.Margin = new Padding(4, 0, 4, 0);
@@ -217,7 +217,7 @@ namespace BobaShop.CustomerApp.Forms
             // txtOrderNote
             // 
             txtOrderNote.BorderStyle = BorderStyle.FixedSingle;
-            txtOrderNote.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtOrderNote.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOrderNote.Location = new Point(20, 58);
             txtOrderNote.Margin = new Padding(4, 4, 4, 4);
             txtOrderNote.Multiline = true;
@@ -229,7 +229,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblNoteHeader
             // 
             lblNoteHeader.AutoSize = true;
-            lblNoteHeader.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNoteHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNoteHeader.ForeColor = Color.FromArgb(38, 78, 35);
             lblNoteHeader.Location = new Point(20, 15);
             lblNoteHeader.Margin = new Padding(4, 0, 4, 0);
@@ -261,7 +261,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblVoucherStatus
             // 
             lblVoucherStatus.AutoSize = true;
-            lblVoucherStatus.Font = new Font("Segoe UI", 8.5F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblVoucherStatus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblVoucherStatus.ForeColor = Color.FromArgb(65, 115, 58);
             lblVoucherStatus.Location = new Point(178, 58);
             lblVoucherStatus.Margin = new Padding(4, 0, 4, 0);
@@ -276,7 +276,7 @@ namespace BobaShop.CustomerApp.Forms
             btnApplyVoucher.Cursor = Cursors.Hand;
             btnApplyVoucher.FlatAppearance.BorderSize = 0;
             btnApplyVoucher.FlatStyle = FlatStyle.Flat;
-            btnApplyVoucher.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnApplyVoucher.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnApplyVoucher.ForeColor = Color.White;
             btnApplyVoucher.Location = new Point(515, 14);
             btnApplyVoucher.Margin = new Padding(4, 4, 4, 4);
@@ -289,7 +289,7 @@ namespace BobaShop.CustomerApp.Forms
             // txtVoucherCode
             // 
             txtVoucherCode.BorderStyle = BorderStyle.FixedSingle;
-            txtVoucherCode.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtVoucherCode.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtVoucherCode.Location = new Point(178, 15);
             txtVoucherCode.Margin = new Padding(4, 4, 4, 4);
             txtVoucherCode.Name = "txtVoucherCode";
@@ -300,7 +300,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblVoucherTitle
             // 
             lblVoucherTitle.AutoSize = true;
-            lblVoucherTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblVoucherTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblVoucherTitle.ForeColor = Color.FromArgb(38, 78, 35);
             lblVoucherTitle.Location = new Point(22, 19);
             lblVoucherTitle.Margin = new Padding(4, 0, 4, 0);
@@ -312,7 +312,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblFinalTotal
             // 
             lblFinalTotal.BackColor = Color.FromArgb(62, 112, 56);
-            lblFinalTotal.Font = new Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFinalTotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblFinalTotal.ForeColor = Color.White;
             lblFinalTotal.Location = new Point(394, 158);
             lblFinalTotal.Margin = new Padding(4, 0, 4, 0);
@@ -325,7 +325,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblFinalTitle
             // 
             lblFinalTitle.AutoSize = true;
-            lblFinalTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFinalTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblFinalTitle.ForeColor = Color.FromArgb(38, 78, 35);
             lblFinalTitle.Location = new Point(22, 165);
             lblFinalTitle.Margin = new Padding(4, 0, 4, 0);
@@ -345,7 +345,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblDiscount
             // 
-            lblDiscount.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDiscount.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDiscount.ForeColor = Color.FromArgb(180, 60, 50);
             lblDiscount.Location = new Point(400, 112);
             lblDiscount.Margin = new Padding(4, 0, 4, 0);
@@ -358,7 +358,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblDiscountTitle
             // 
             lblDiscountTitle.AutoSize = true;
-            lblDiscountTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDiscountTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDiscountTitle.ForeColor = Color.FromArgb(55, 88, 50);
             lblDiscountTitle.Location = new Point(22, 112);
             lblDiscountTitle.Margin = new Padding(4, 0, 4, 0);
@@ -369,7 +369,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblSubtotal
             // 
-            lblSubtotal.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSubtotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblSubtotal.ForeColor = Color.FromArgb(38, 78, 35);
             lblSubtotal.Location = new Point(388, 78);
             lblSubtotal.Margin = new Padding(4, 0, 4, 0);
@@ -382,7 +382,7 @@ namespace BobaShop.CustomerApp.Forms
             // lblSubtotalTitle
             // 
             lblSubtotalTitle.AutoSize = true;
-            lblSubtotalTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSubtotalTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
             lblSubtotalTitle.ForeColor = Color.FromArgb(55, 88, 50);
             lblSubtotalTitle.Location = new Point(22, 80);
             lblSubtotalTitle.Margin = new Padding(4, 0, 4, 0);
@@ -398,7 +398,7 @@ namespace BobaShop.CustomerApp.Forms
             btnClearCart.Cursor = Cursors.Hand;
             btnClearCart.FlatAppearance.BorderColor = Color.FromArgb(145, 180, 130);
             btnClearCart.FlatStyle = FlatStyle.Flat;
-            btnClearCart.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearCart.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnClearCart.ForeColor = Color.FromArgb(38, 78, 35);
             btnClearCart.Location = new Point(138, 778);
             btnClearCart.Margin = new Padding(4, 4, 4, 4);
@@ -415,7 +415,7 @@ namespace BobaShop.CustomerApp.Forms
             btnUpdateCart.Cursor = Cursors.Hand;
             btnUpdateCart.FlatAppearance.BorderColor = Color.FromArgb(145, 180, 130);
             btnUpdateCart.FlatStyle = FlatStyle.Flat;
-            btnUpdateCart.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdateCart.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnUpdateCart.ForeColor = Color.FromArgb(38, 78, 35);
             btnUpdateCart.Location = new Point(531, 778);
             btnUpdateCart.Margin = new Padding(4, 4, 4, 4);
@@ -432,7 +432,7 @@ namespace BobaShop.CustomerApp.Forms
             btnCheckout.Cursor = Cursors.Hand;
             btnCheckout.FlatAppearance.BorderSize = 0;
             btnCheckout.FlatStyle = FlatStyle.Flat;
-            btnCheckout.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCheckout.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
             btnCheckout.ForeColor = Color.White;
             btnCheckout.Location = new Point(956, 778);
             btnCheckout.Margin = new Padding(4, 4, 4, 4);
@@ -461,7 +461,7 @@ namespace BobaShop.CustomerApp.Forms
             MaximizeBox = false;
             Name = "CartForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Giỏ hàng - BobaShop";
+            Text = "Giỏ hàng - Drink Management POS";
             pnlBanner.ResumeLayout(false);
             pnlBanner.PerformLayout();
             pnlTableHeader.ResumeLayout(false);

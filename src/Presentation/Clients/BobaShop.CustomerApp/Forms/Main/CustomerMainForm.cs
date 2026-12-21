@@ -20,22 +20,17 @@ namespace BobaShop.CustomerApp.Forms.Main;
 [DesignerCategory("Code")]
 public class CustomerMainForm : Form
 {
-    private const int HeaderHeight = 72;
-    private const int PagePadding = 32;
-    private const int LogoSize = 40;
-    private const int NavGap = 28;
-    private const int ActiveIndicatorHeight = 3;
-
     private readonly LoginResult _session;
     private readonly IMenuService _menuService;
     private readonly IProfileService _profileService;
 
     private readonly Panel _pnlHeader;
-    private readonly Label _lblBrand;
+    private readonly BillPanel _bill;
+    private readonly ToolTip _tips = new();
     private readonly LinkLabel _lnkHome;
     private readonly LinkLabel _lnkMenu;
     private readonly LinkLabel _lnkOrders;
-    private readonly SearchBox _txtSearch;
+    private readonly AntdUI.Input _txtSearch;
     private readonly UserChip _userChip;
     private readonly LinkLabel _lnkLogout;
 
@@ -59,86 +54,78 @@ public class CustomerMainForm : Form
 
         SuspendLayout();
 
-        Text = "BobaShop";
+        Text = "Drink Management POS";
+        Icon = BrandAssets.AppIcon;
         AutoScaleMode = AutoScaleMode.None;
-        ClientSize = new Size(UiScale.Px(1200), UiScale.Px(720));
-        MinimumSize = new Size(UiScale.Px(1080), UiScale.Px(600));
+        ClientSize = new Size(UiScale.Px(1280), UiScale.Px(760));
+        MinimumSize = new Size(UiScale.Px(944), UiScale.Px(584));
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = AppColors.Background;
-        ForeColor = AppColors.TextPrimary;
+        BackColor = ShopPalette.Background;
+        ForeColor = ShopPalette.TextPrimary;
         Font = CustomerFonts.Body;
 
         _pnlHeader = new Panel
         {
-            Dock = DockStyle.Top,
-            Height = UiScale.Px(HeaderHeight),
-            BackColor = AppColors.Surface,
+            Dock = DockStyle.Left, Width = UiScale.Px(80), BackColor = ShopPalette.Surface
         };
-        _pnlHeader.Paint += PnlHeader_Paint;
-
-        var picLogo = new PictureBox
-        {
-            Image = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg")),
-            SizeMode = PictureBoxSizeMode.Zoom,
-            Size = new Size(UiScale.Px(LogoSize), UiScale.Px(LogoSize)),
-            Location = new Point(UiScale.Px(PagePadding), UiScale.Px((HeaderHeight - LogoSize) / 2)),
-            TabStop = false,
-        };
-
-        _lblBrand = new Label
-        {
-            AutoSize = true,
-            Font = CustomerFonts.Brand,
-            ForeColor = AppColors.Primary,
-            Text = "BobaShop",
-            UseMnemonic = false,
-        };
-
-        _lnkHome = CreateNavLink("Trang chủ");
-        _lnkMenu = CreateNavLink("Thực đơn");
-        _lnkOrders = CreateNavLink("Đơn hàng");
-
-        _txtSearch = new SearchBox
-        {
-            Size = new Size(UiScale.Px(220), UiScale.Px(40)),
-            PlaceholderText = "Tìm đồ uống",
-        };
+        var logo = new PictureBox { Image = BrandAssets.Logo, SizeMode = PictureBoxSizeMode.Zoom };
+        _pnlHeader.Place(logo, 16, 16, 48, 48);
+        _lnkMenu = CreateNavLink("Thực đơn", "\uE80F", 96);
+        _lnkHome = CreateNavLink("Khám phá", "\uE734", 160);
+        _lnkOrders = CreateNavLink("Đơn hàng", "\uE8A5", 224);
+        _btnCart = new CartButton();
+        _pnlHeader.Place(_btnCart, 16, 288, 48, 48);
+        _tips.SetToolTip(_btnCart, "Giỏ hàng");
+        _lnkLogout = CreateNavLink("Đăng xuất", "\uE8AC", 352);
+        _pnlHeader.Resize += (_, _) => _lnkLogout.Top = _pnlHeader.Height - UiScale.Px(64);
 
         _userChip = new UserChip(_session.FullName);
-        _lnkLogout = CreateNavLink("Đăng xuất");
-
-        _pnlHeader.Controls.Add(picLogo);
-        _pnlHeader.Controls.Add(_lblBrand);
-        _pnlHeader.Controls.Add(_lnkHome);
-        _pnlHeader.Controls.Add(_lnkMenu);
-        _pnlHeader.Controls.Add(_lnkOrders);
-        _pnlHeader.Controls.Add(_txtSearch);
-        _btnCart = new CartButton();
-
-        _pnlHeader.Controls.Add(_btnCart);
-        _pnlHeader.Controls.Add(_userChip);
-        _pnlHeader.Controls.Add(_lnkLogout);
+        _bill = new BillPanel(_userChip, BtnCart_Click) { Dock = DockStyle.Right };
+        var top = new Panel { Dock = DockStyle.Top, Height = UiScale.Px(80), BackColor = ShopPalette.Surface };
+        var brand = PosUi.Caption("Drink Management POS", CustomerFonts.Wordmark, ShopPalette.TextPrimary);
+        var subtitle = PosUi.Caption("Chọn đồ uống của bạn");
+        top.Place(brand, 16, 8, 280, 36);
+        top.Place(subtitle, 16, 44, 256, 24);
+        _txtSearch = new AntdUI.Input
+        {
+            BackColor = ShopPalette.Background, ForeColor = ShopPalette.TextPrimary,
+            PlaceholderColor = ShopPalette.TextSecondary, BorderColor = ShopPalette.Divider,
+            BorderHover = ShopPalette.Primary, BorderActive = ShopPalette.Primary,
+            Radius = 8, MaxLength = 100, PlaceholderText = "Tìm đồ uống", AllowClear = true,
+            PrefixSvg = "SearchOutlined"
+        };
+        top.Controls.Add(_txtSearch);
+        top.Resize += (_, _) =>
+        {
+            int width = Math.Min(UiScale.Px(336), top.Width / 2);
+            _txtSearch.SetBounds(top.Width - width - UiScale.Px(16), UiScale.Px(16), width, UiScale.Px(48));
+            brand.Width = subtitle.Width = Math.Max(1, _txtSearch.Left - UiScale.Px(24));
+        };
 
         _pnlPages = new Panel
         {
             Dock = DockStyle.Fill,
-            BackColor = AppColors.Background,
+            BackColor = ShopPalette.Background,
         };
 
-        _homePage = new HomePage(menuService, promotionService) { Dock = DockStyle.Fill };
-        _menuPage = new MenuPage(menuService) { Dock = DockStyle.Fill, Visible = false };
+        _homePage = new HomePage(menuService, promotionService) { Dock = DockStyle.Fill, Visible = false };
+        _menuPage = new MenuPage(menuService) { Dock = DockStyle.Fill };
         _pnlPages.Controls.Add(_homePage);
         _pnlPages.Controls.Add(_menuPage);
 
-        _activePage = _homePage;
-        _activeNavLink = _lnkHome;
+        _activePage = _menuPage;
+        _activeNavLink = _lnkMenu;
+        _activeNavLink.BackColor = ShopPalette.Selected;
 
         Controls.Add(_pnlPages);
+        Controls.Add(top);
+        Controls.Add(_bill);
         Controls.Add(_pnlHeader);
+        Disposed += (_, _) => _tips.Dispose();
 
-        ResumeLayout(false);
+        ResumeLayout(true);
 
-        _pnlHeader.Resize += (_, _) => LayoutHeader();
+
         _lnkHome.LinkClicked += (_, _) => ShowPage(_homePage, _lnkHome);
         _lnkMenu.LinkClicked += (_, _) => ShowPage(_menuPage, _lnkMenu);
         _lnkOrders.LinkClicked += (_, _) =>
@@ -154,7 +141,7 @@ public class CustomerMainForm : Form
         _txtSearch.TextChanged += TxtSearch_TextChanged;
         Shown += CustomerMainForm_Shown;
 
-        LayoutHeader();
+
         CartService.Current.CartChanged += UpdateCartCount;
         Disposed += (_, _) => CartService.Current.CartChanged -= UpdateCartCount;
         UpdateCartCount(this, EventArgs.Empty);
@@ -163,20 +150,18 @@ public class CustomerMainForm : Form
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool LoggedOut { get; private set; }
 
-    private static LinkLabel CreateNavLink(string text)
+    private LinkLabel CreateNavLink(string name, string icon, int y)
     {
-        return new LinkLabel
+        var link = new LinkLabel
         {
-            AutoSize = true,
-            Font = CustomerFonts.BodyBold,
-            Text = text,
-            LinkColor = AppColors.Primary,
-            ActiveLinkColor = AppColors.PrimaryDark,
-            VisitedLinkColor = AppColors.Primary,
-            LinkBehavior = LinkBehavior.HoverUnderline,
-            TabStop = true,
-            UseMnemonic = false,
+            AccessibleName = name, Text = icon, Font = PosUi.Icon, TextAlign = ContentAlignment.MiddleCenter,
+            LinkColor = ShopPalette.TextPrimary, ActiveLinkColor = ShopPalette.Highlight,
+            VisitedLinkColor = ShopPalette.TextPrimary, LinkBehavior = LinkBehavior.NeverUnderline,
+            Cursor = Cursors.Hand, TabStop = true
         };
+        _pnlHeader.Place(link, 16, y, 48, 48);
+        _tips.SetToolTip(link, name);
+        return link;
     }
 
     private async void CustomerMainForm_Shown(object? sender, EventArgs e)
@@ -197,7 +182,9 @@ public class CustomerMainForm : Form
         page.Visible = true;
         _activePage.Visible = false;
         _activePage = page;
+        _activeNavLink.BackColor = ShopPalette.Surface;
         _activeNavLink = navLink;
+        _activeNavLink.BackColor = ShopPalette.Selected;
         _pnlHeader.Invalidate();
     }
 
@@ -214,7 +201,7 @@ public class CustomerMainForm : Form
     {
         try
         {
-            var products = await _menuService.GetFeaturedProductsAsync();
+            var products = await _menuService.GetProductsAsync();
             var product = products.FirstOrDefault(p => p.ProductId == productId);
 
             if (product is null)
@@ -223,7 +210,7 @@ public class CustomerMainForm : Form
                 return;
             }
 
-            using var detailForm = new picProduct(product, null);
+            using var detailForm = new picProduct(product, ProductImages.Find(product));
             detailForm.ShowDialog(this);
         }
         catch (Exception ex)
@@ -232,52 +219,10 @@ public class CustomerMainForm : Form
         }
     }
 
-    private void LayoutHeader()
-    {
-        var height = _pnlHeader.ClientSize.Height;
-        var padding = UiScale.Px(PagePadding);
-
-        var x = padding + UiScale.Px(LogoSize) + UiScale.Px(12);
-        _lblBrand.Location = new Point(x, (height - _lblBrand.PreferredHeight) / 2);
-        x += _lblBrand.PreferredWidth + UiScale.Px(32);
-        foreach (var link in new[] { _lnkHome, _lnkMenu, _lnkOrders })
-        {
-            link.Location = new Point(x, (height - link.PreferredHeight) / 2);
-            x += link.PreferredWidth + UiScale.Px(NavGap);
-        }
-
-        var right = _pnlHeader.ClientSize.Width - padding;
-        right -= _lnkLogout.PreferredWidth;
-        _lnkLogout.Location = new Point(right, (height - _lnkLogout.PreferredHeight) / 2);
-        right -= UiScale.Px(20) + _userChip.Width;
-        _userChip.Location = new Point(right, (height - _userChip.Height) / 2);
-        right -= UiScale.Px(12) + _btnCart.Width;
-        _btnCart.Location = new Point(right, (height - _btnCart.Height) / 2);
-        right -= UiScale.Px(16) + _txtSearch.Width;
-        _txtSearch.Location = new Point(right, (height - _txtSearch.Height) / 2);
-
-        _pnlHeader.Invalidate();
-    }
-
-    private void PnlHeader_Paint(object? sender, PaintEventArgs e)
-    {
-        using var pen = new Pen(AppColors.Divider);
-        var y = _pnlHeader.ClientSize.Height - 1;
-        e.Graphics.DrawLine(pen, 0, y, _pnlHeader.ClientSize.Width, y);
-
-        var indicatorHeight = UiScale.Px(ActiveIndicatorHeight);
-        using var indicator = new SolidBrush(AppColors.Primary);
-        e.Graphics.FillRectangle(
-            indicator,
-            _activeNavLink.Left,
-            _pnlHeader.ClientSize.Height - indicatorHeight,
-            _activeNavLink.Width,
-            indicatorHeight);
-    }
-
     private void UpdateCartCount(object? sender, EventArgs e)
     {
         _btnCart.Count = CartService.Current.TotalQuantity;
+        _bill.RefreshBill();
     }
 
     private void BtnCart_Click(object? sender, EventArgs e)

@@ -8,6 +8,9 @@ public sealed class CreateOrderRequest
 {
     public required OrderType OrderType { get; init; }
     public required PaymentMethod PaymentMethod { get; init; }
+    [StringLength(100)]
+    public string? VoucherCode { get; init; }
+    public decimal? ExpectedTotal { get; init; }
     public int? TableID { get; init; }
     [Required, MinLength(1)]
     public required CreateOrderItemRequest[] Items { get; init; }

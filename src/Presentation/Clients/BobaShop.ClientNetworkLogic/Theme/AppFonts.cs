@@ -3,53 +3,52 @@ using System.Runtime.InteropServices;
 
 namespace BobaShop.ClientNetworkLogic.Theme;
 
-/// <summary>
-/// Font và cỡ chữ chung cho hai client. Các Font ở đây dùng chung suốt vòng đời
-/// ứng dụng, không Dispose ở Form.
-/// Font thiết kế: "Baloo 2" cho tiêu đề và nút, "Be Vietnam Pro" cho nội dung.
-/// Hai font này nằm sẵn trong thư mục Theme/Fonts và được nhúng vào file dll,
-/// nên máy chạy ứng dụng không cần cài font. Nạp không được thì tự dùng Segoe UI.
-/// </summary>
+/// <summary>Process-wide fonts for both WinForms clients. Do not dispose shared instances.</summary>
 public static class AppFonts
 {
-    public const string FallbackFamily = "Segoe UI";
-    public const string PreferredDisplayFamily = "Baloo 2";
-    public const string PreferredBodyFamily = "Be Vietnam Pro";
-
-    // Cờ FR_PRIVATE của GDI: font chỉ dùng được trong tiến trình này, không cài vào Windows.
     private const uint FontResourcePrivate = 0x10;
-
-    // Phải khai báo trước các Font bên dưới vì field static khởi tạo theo thứ tự trong file.
     private static readonly PrivateFontCollection BundledFonts = LoadBundledFonts();
-    private static readonly FontFamily? DisplayFontFamily = FindBundledFamily(PreferredDisplayFamily);
-    private static readonly FontFamily? BodyFontFamily = FindBundledFamily(PreferredBodyFamily);
+    public const string PreferredDisplayFamily = "Baloo 2";
+    public const string PreferredBodyFamily = "Inter";
+    public const string IconFamily = "Segoe MDL2 Assets";
+    public static string FallbackFamily => SystemFonts.MessageBoxFont!.Name;
+    private static readonly FontFamily? RegularFace = FindBundledFamily(PreferredBodyFamily);
+    private static readonly FontFamily? MediumFace = FindBundledFamily("Inter Medium");
+    private static readonly FontFamily? SemiBoldFace = FindBundledFamily("Inter SemiBold");
+    private static readonly FontFamily? DisplayFace = FindBundledFamily(PreferredDisplayFamily);
 
-    /// <summary>Khẩu hiệu lớn trên mảng ảnh thương hiệu.</summary>
-    public static readonly Font Hero = Create(DisplayFontFamily, PreferredDisplayFamily, 40F, FontStyle.Bold);
+    public static readonly Font Hero = Create(DisplayFace, PreferredDisplayFamily, 40F, FontStyle.Bold);
+    public static readonly Font Brand = Create(DisplayFace, PreferredDisplayFamily, 21F, FontStyle.Bold);
+    public static readonly Font Title = new("Cambria", 23F);
+    public static readonly Font Display = new("Cambria", 29F);
+    public static readonly Font Wordmark = new("Cambria", 16F);
+    public static readonly Font LoginTitle = new("Cambria", 28F);
+    public static readonly Font LoginBrand = new("Cambria", 19F);
+    public static readonly Font NavigationIcon = new(IconFamily, 16F);
 
-    /// <summary>Tên quán cạnh logo.</summary>
-    public static readonly Font Brand = Create(DisplayFontFamily, PreferredDisplayFamily, 21F, FontStyle.Bold);
+    public static readonly Font ProductName = Medium(10.5F);
+    public static readonly Font Price = SemiBold(10.5F);
+    public static readonly Font Description = Create(8.5F);
+    public static readonly Font Button = Medium(10F);
+    public static readonly Font Total = SemiBold(12F);
+    public static readonly Font Heading = SemiBold(13F);
+    public static readonly Font BodyLarge = Create(12.5F);
+    public static readonly Font Body = Create(10.5F);
+    public static readonly Font BodyBold = Price;
+    public static readonly Font Caption = Description;
 
-    /// <summary>Tiêu đề màn hình (Đăng nhập, Trang chủ).</summary>
-    public static readonly Font Title = Create(DisplayFontFamily, PreferredDisplayFamily, 25F, FontStyle.Bold);
+    public static Font Medium(float size) => Create(MediumFace, "Inter Medium", size, FontStyle.Regular);
+    public static Font SemiBold(float size) => Create(SemiBoldFace, "Inter SemiBold", size, FontStyle.Regular);
 
-    /// <summary>Tiêu đề khu vực, tên món trên thẻ.</summary>
-    public static readonly Font Heading = Create(BodyFontFamily, PreferredBodyFamily, 13F, FontStyle.Bold);
-
-    /// <summary>Đoạn mô tả lớn trên mảng ảnh thương hiệu.</summary>
-    public static readonly Font BodyLarge = Create(BodyFontFamily, PreferredBodyFamily, 12.5F, FontStyle.Regular);
-
-    /// <summary>Nội dung thường, ô nhập.</summary>
-    public static readonly Font Body = Create(BodyFontFamily, PreferredBodyFamily, 10.5F, FontStyle.Regular);
-
-    /// <summary>Nội dung cần nhấn mạnh, nhãn của ô nhập, liên kết.</summary>
-    public static readonly Font BodyBold = Create(BodyFontFamily, PreferredBodyFamily, 10.5F, FontStyle.Bold);
-
-    /// <summary>Chú thích, thông báo lỗi dưới ô nhập.</summary>
-    public static readonly Font Caption = Create(BodyFontFamily, PreferredBodyFamily, 9F, FontStyle.Regular);
-
-    /// <summary>Chữ trên nút.</summary>
-    public static readonly Font Button = Create(DisplayFontFamily, PreferredDisplayFamily, 14F, FontStyle.Bold);
+    // Caller owns fonts created for custom sizes, e.g. owner-drawn reports.
+    public static Font Create(float size, FontStyle style = FontStyle.Regular,
+        GraphicsUnit unit = GraphicsUnit.Point, byte charSet = 1)
+    {
+        var face = style.HasFlag(FontStyle.Bold) ? SemiBoldFace : RegularFace;
+        var actual = style & ~FontStyle.Bold;
+        if (face != null) return new Font(face, size, actual, unit, charSet);
+        return new Font(PreferredBodyFamily, size, style, unit, charSet);
+    }
 
     [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
     private static extern int AddFontResourceEx(string fileName, uint flags, IntPtr reserved);
@@ -132,7 +131,7 @@ public static class AppFonts
 
     private static Font Create(FontFamily? bundledFamily, string preferredFamily, float size, FontStyle style)
     {
-        // Ưu tiên font đi kèm, kế đến font cùng tên đã cài trong Windows, cuối cùng là Segoe UI.
+        // Ưu tiên font đi kèm, kế đến font cùng tên đã cài trong Windows, cuối cùng là font hệ thống.
         if (bundledFamily is not null)
         {
             try

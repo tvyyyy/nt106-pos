@@ -10,11 +10,10 @@ namespace BobaShop.CustomerApp.Controls;
 [DesignerCategory("Code")]
 public class AuthBrandPanel : ImageSlideshow
 {
-    private const string BrandName = "BobaShop";
+    private const string BrandName = "Drink Management POS";
     private const string Tagline = "Trà sữa pha theo ý bạn";
     private const string Subtitle = "Chọn mức đường, mức đá, topping và theo dõi đơn hàng ngay trên máy.";
 
-    private const string BrandCupsResourceName = "brand_cups";
     private const int OverlayAlpha = 148;
     private const int LogoSize = 52;
     private const int LogoRadius = 10;
@@ -27,16 +26,8 @@ public class AuthBrandPanel : ImageSlideshow
         BackColor = AppColors.BrandDark;
         OverlayColor = Color.FromArgb(OverlayAlpha, AppColors.BrandDark);
 
-        // Đã thêm dấu ; ở cuối
-        _logo = Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg"));
-
-        // Đã thay Properties.Resources.download1 bằng Image.FromFile để hết lỗi
-        SetImages(new[]
-        {
-            Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "download1.jpg")),
-            Properties.Resources.Cach_pha_tra_sua_hoa_nhai_ngon_la_mieng,
-            Properties.Resources.ResourceManager.GetObject(BrandCupsResourceName) as Image,
-        });
+        _logo = BrandAssets.Logo;
+        SetImages(BrandAssets.Slides);
     }
 
     protected override void OnPaintContent(Graphics graphics)

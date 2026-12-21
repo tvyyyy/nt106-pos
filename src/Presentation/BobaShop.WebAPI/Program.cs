@@ -18,9 +18,17 @@ using Microsoft.EntityFrameworkCore;
 // Tách ra trước khi đưa args cho builder để cấu hình command line không hiểu nhầm.
 const string SeedArgument = "--seed";
 const string ClearSeedArgument = "--clear-seed";
+const string SyncCatalogArgument = "--sync-catalog";
+const string DryRunArgument = "--dry-run";
 var runSeed = args.Contains(SeedArgument);
 var runClearSeed = args.Contains(ClearSeedArgument);
-var builder = WebApplication.CreateBuilder(args.Where(a => a is not SeedArgument and not ClearSeedArgument).ToArray());
+var runSyncCatalog = args.Contains(SyncCatalogArgument);
+var isDryRun = args.Contains(DryRunArgument);
+if ((isDryRun && !runSyncCatalog) || (runSyncCatalog && (runSeed || runClearSeed)))
+    throw new ArgumentException("Dùng --sync-catalog [--dry-run] riêng với các lệnh seed.");
+var builder = WebApplication.CreateBuilder(args
+    .Where(a => a is not SeedArgument and not ClearSeedArgument and not SyncCatalogArgument and not DryRunArgument)
+    .ToArray());
 builder.Logging.ClearProviders();
 builder.Logging.AddSimpleConsole();
 
@@ -100,6 +108,7 @@ builder.Services.AddControllers().AddJsonOptions(options => BobaShop.Application
 builder.Services.AddScoped<BobaShop.Application.Interfaces.IMenuService, BobaShop.Application.Services.MenuService>();
 builder.Services.AddSingleton(builder.Configuration.GetRequiredSection("Pricing:SizeSurcharge").Get<BobaShop.Application.Services.SizePricingOptions>()!);
 builder.Services.AddSingleton<BobaShop.Application.Services.OrderPriceCalculator>();
+builder.Services.AddSingleton(new BobaShop.Application.Services.DemoCheckout(builder.Environment.IsDevelopment()));
 builder.Services.AddScoped<BobaShop.Application.Interfaces.IOrderService, BobaShop.Application.Services.OrderService>();
 builder.Services.AddSingleton<BobaShop.Application.Interfaces.IOrderNotifier, BobaShop.WebAPI.Services.SignalROrderNotifier>();
 builder.Services.AddSignalR().AddJsonProtocol(options => BobaShop.Application.Common.ApiJson.Configure(options.PayloadSerializerOptions));
@@ -121,9 +130,14 @@ if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    if (runSyncCatalog)
+    {
+        var syncResult = await DataSeeder.SyncCatalogAsync(db, dryRun: isDryRun);
+        app.Logger.LogInformation("Đồng bộ catalog: {Result}", syncResult);
+        return;
+    }
     await db.Database.MigrateAsync();
     await DbSeeder.SeedAsync(db, app.Configuration, scope.ServiceProvider.GetRequiredService<IPasswordHasher>());
-
     if (runClearSeed)
         app.Logger.LogInformation("Đã xóa dữ liệu seed. {Summary}", await DataSeeder.ClearSeedAsync(db));
     if (runSeed)
@@ -136,9 +150,10 @@ if (app.Environment.IsDevelopment())
             await DataSeeder.SeedAsync(db, scope.ServiceProvider.GetRequiredService<IPasswordHasher>(), seedPassword));
     }
 }
-else if (runSeed || runClearSeed)
+else if (runSeed || runClearSeed || runSyncCatalog)
 {
-    app.Logger.LogWarning("Bỏ qua --seed/--clear-seed: chỉ chạy được ở môi trường Development.");
+    app.Logger.LogWarning("Bỏ qua --seed/--clear-seed/--sync-catalog: chỉ chạy được ở môi trường Development.");
+    if (runSyncCatalog) return;
 }
 
 // 5. Middleware pipeline

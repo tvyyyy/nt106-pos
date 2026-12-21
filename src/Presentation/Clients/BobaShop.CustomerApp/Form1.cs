@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using BobaShop.ClientNetworkLogic.Services;
@@ -21,7 +21,7 @@ namespace BobaShop.CustomerApp
 
             this.BackColor = AppColors.Background;
             this.Size = new Size(900, 850);
-            this.Text = "BobaShop - Test Gợi ý";
+            this.Text = "Drink Management POS - Test Gợi ý";
 
             _pnlPopular = CreatePanel("🔥 Bán chạy tuần này", 20);
             _pnlTopRated = CreatePanel("⭐ Đánh giá cao", 310);

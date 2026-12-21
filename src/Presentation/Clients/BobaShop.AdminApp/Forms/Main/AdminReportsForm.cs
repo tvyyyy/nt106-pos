@@ -95,7 +95,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 Name = "ColRank",
                 HeaderText = "#",
                 Width = 52,
-                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleCenter, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold) }
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleCenter, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F, FontStyle.Bold) }
             });
             dgvTopProducts.Columns.Add(new DataGridViewTextBoxColumn
             {
@@ -115,7 +115,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 Name = "ColRev",
                 HeaderText = "Doanh thu",
                 Width = 148,
-                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
             });
 
             StyleGrid(dgvDailyBreakdown);
@@ -158,7 +158,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 Name = "ColNet",
                 HeaderText = "Doanh thu thuần",
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
-                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
             });
         }
 
@@ -168,14 +168,14 @@ namespace BobaShop.AdminApp.Forms.Reports
             {
                 BackColor = Color.FromArgb(248, 249, 251),
                 ForeColor = Color.FromArgb(88, 96, 105),
-                Font = new Font("Segoe UI", 9.2F, FontStyle.Bold),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.2F, FontStyle.Bold),
                 Padding = new Padding(12, 0, 12, 0)
             };
             dgv.DefaultCellStyle = new DataGridViewCellStyle
             {
                 BackColor = Color.White,
                 ForeColor = Color.FromArgb(28, 32, 36),
-                Font = new Font("Segoe UI", 9.6F),
+                Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F),
                 SelectionBackColor = Color.FromArgb(236, 247, 232),
                 SelectionForeColor = Color.FromArgb(28, 32, 36),
                 Padding = new Padding(12, 0, 12, 0)
@@ -341,7 +341,7 @@ namespace BobaShop.AdminApp.Forms.Reports
 
             if (_dailyRows.Count == 0)
             {
-                using var emptyFont = new Font("Segoe UI", 10.5F);
+                using var emptyFont = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F);
                 using var emptyBrush = new SolidBrush(Color.FromArgb(130, 138, 148));
                 var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                 g.DrawString("Không có dữ liệu doanh thu trong khoảng thời gian đã chọn.", emptyFont, emptyBrush, new RectangleF(0, 0, w, h), sf);
@@ -366,7 +366,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             decimal yMax = Math.Ceiling(maxVal / stepUnit) * stepUnit;
 
             using var gridPen = new Pen(Color.FromArgb(236, 239, 244), 1f);
-            using var axisFont = new Font("Segoe UI", 8.5F);
+            using var axisFont = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F);
             using var axisBrush = new SolidBrush(Color.FromArgb(115, 123, 133));
 
             int gridLines = 4;
@@ -386,7 +386,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             float barW = Math.Clamp(slotW * 0.52f, 18f, 54f);
 
             using var barBrush = new SolidBrush(Color.FromArgb(46, 125, 50));
-            using var valFont = new Font("Segoe UI", 8.2F, FontStyle.Bold);
+            using var valFont = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.2F, FontStyle.Bold);
             using var valBrush = new SolidBrush(Color.FromArgb(46, 125, 50));
 
             for (int i = 0; i < count; i++)

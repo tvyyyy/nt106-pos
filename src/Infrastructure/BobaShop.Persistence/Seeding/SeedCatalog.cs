@@ -19,7 +19,7 @@ internal sealed record CatalogTopping(string Code, string Name, decimal Price, i
 
 /// <summary>
 /// Catalog mẫu cho hệ khuyến nghị, chuyển từ sheet "Catalog - Món" và "Catalog - Topping" của phân công v3:
-/// 6 danh mục, 35 món (4 món mới trong 14 ngày, 2 món hết hàng) và 12 topping.
+/// Bổ sung 7 món Coffee Sales, tổng cộng 7 danh mục, 42 món và 12 topping.
 /// Giá và phụ thu size là giả định của nhóm, chưa phải menu thật.
 /// </summary>
 internal static class SeedCatalog
@@ -30,6 +30,7 @@ internal static class SeedCatalog
     public const string IceBlended = "Đá xay";
     public const string PureTea = "Trà nguyên bản";
     public const string Yogurt = "Sữa chua & đặc biệt";
+    public const string ChocolateCocoa = "Chocolate & Ca cao";
 
     /// <summary>Phụ thu so với giá size S. UnitPrice = Product.Price + phụ thu size.</summary>
     public const decimal SizeMSurcharge = 5000m;
@@ -40,7 +41,7 @@ internal static class SeedCatalog
 
     public static readonly IReadOnlyList<string> Categories = new[]
     {
-        MilkTea, FruitTea, Coffee, IceBlended, PureTea, Yogurt,
+        MilkTea, FruitTea, Coffee, IceBlended, PureTea, Yogurt, ChocolateCocoa,
     };
 
     public static readonly IReadOnlyList<CatalogProduct> Products = new CatalogProduct[]
@@ -67,6 +68,14 @@ internal static class SeedCatalog
         new("CF04", "Cà phê muối", Coffee, 35000m, 6, true, 78),
         new("CF05", "Cappuccino", Coffee, 42000m, 3, true, 72),
         new("CF06", "Cold brew cam", Coffee, 45000m, 2, true, 6),
+        new("CF07", "Americano sữa", Coffee, 39000m, 4, true, 0),
+        new("CF08", "Latte", Coffee, 45000m, 4, true, 0),
+        new("CF09", "Americano", Coffee, 35000m, 4, true, 0),
+        new("CF10", "Cortado", Coffee, 42000m, 3, true, 0),
+        new("CF11", "Espresso", Coffee, 30000m, 3, true, 0),
+
+        new("CC01", "Chocolate nóng", ChocolateCocoa, 45000m, 4, true, 0),
+        new("CC02", "Ca cao", ChocolateCocoa, 39000m, 4, true, 0),
 
         new("DX01", "Matcha đá xay", IceBlended, 45000m, 6, true, 88),
         new("DX02", "Socola đá xay", IceBlended, 45000m, 5, true, 83),

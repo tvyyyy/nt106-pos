@@ -1,210 +1,256 @@
-﻿namespace BobaShop.CustomerApp.Forms.Auth
+namespace BobaShop.CustomerApp.Forms.Auth
 {
     partial class LoginForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing) components?.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
-            glassPanel1 = new BobaShop.CustomerApp.Controls.GlassPanel();
-            txtPassword = new BobaShop.CustomerApp.Controls.RoundedTextBox();
-            txtEmail = new BobaShop.CustomerApp.Controls.RoundedTextBox();
-            btnLogin = new BobaShop.CustomerApp.Controls.RoundedButton();
-            lnkRegister = new LinkLabel();
-            lbltrueError = new Label();
-            label2 = new Label();
+            layout = new TableLayoutPanel();
+            brand = new TableLayoutPanel();
+            logo = new PictureBox();
+            nameLabel = new Label();
+            photo = new PictureBox();
+            content = new TableLayoutPanel();
+            fields = new TableLayoutPanel();
+            title = new Label();
+            emailLabel = new Label();
+            txtEmail = new AntdUI.Input();
+            passwordLabel = new Label();
+            txtPassword = new AntdUI.Input();
+            options = new TableLayoutPanel();
+            chkRemember = new AntdUI.Checkbox();
+            chkShowPassword = new AntdUI.Checkbox();
             lblError = new Label();
+            btnLogin = new AntdUI.Button();
+            links = new TableLayoutPanel();
             lnkForgotPassword = new LinkLabel();
-            chkShowPassword = new CheckBox();
-            label1 = new Label();
-            glassPanel1.SuspendLayout();
+            lnkRegister = new LinkLabel();
             SuspendLayout();
-            // 
-            // glassPanel1
-            // 
-            glassPanel1.BackColor = Color.Transparent;
-            glassPanel1.Controls.Add(txtPassword);
-            glassPanel1.Controls.Add(txtEmail);
-            glassPanel1.Controls.Add(btnLogin);
-            glassPanel1.Controls.Add(lnkRegister);
-            glassPanel1.Controls.Add(lbltrueError);
-            glassPanel1.Controls.Add(label2);
-            glassPanel1.Controls.Add(lblError);
-            glassPanel1.Controls.Add(lnkForgotPassword);
-            glassPanel1.Controls.Add(chkShowPassword);
-            glassPanel1.Controls.Add(label1);
-            glassPanel1.GlassColor = Color.FromArgb(25, 35, 40);
-            glassPanel1.Location = new Point(335, 132);
-            glassPanel1.Name = "glassPanel1";
-            glassPanel1.Size = new Size(491, 374);
-            glassPanel1.TabIndex = 0;
-            // 
-            // txtPassword
-            // 
-            txtPassword.BackColor = Color.FromArgb(52, 63, 68);
-            txtPassword.BorderColor = Color.FromArgb(140, 255, 255, 255);
-            txtPassword.BorderRadius = 19;
-            txtPassword.FillColor = Color.FromArgb(52, 63, 68);
-            txtPassword.Location = new Point(47, 133);
-            txtPassword.Name = "txtPassword";
-            txtPassword.Padding = new Padding(16, 9, 16, 9);
-            txtPassword.PlaceholderText = "Mật khẩu";
-            txtPassword.Size = new Size(402, 49);
-            txtPassword.TabIndex = 12;
-            txtPassword.UseSystemPasswordChar = true;
-            // 
-            // txtEmail
-            // 
-            txtEmail.BackColor = Color.FromArgb(52, 63, 68);
-            txtEmail.BorderColor = Color.FromArgb(140, 255, 255, 255);
-            txtEmail.BorderRadius = 19;
-            txtEmail.FillColor = Color.FromArgb(52, 63, 68);
-            txtEmail.Location = new Point(47, 65);
+            layout.Name = "layout";
+            layout.Dock = DockStyle.Fill;
+            layout.Margin = Padding.Empty;
+            brand.Name = "brand";
+            brand.Dock = DockStyle.Fill;
+            brand.Margin = Padding.Empty;
+            logo.Name = "logo";
+            logo.Dock = DockStyle.Fill;
+            logo.Margin = Padding.Empty;
+            nameLabel.Name = "nameLabel";
+            nameLabel.Dock = DockStyle.Fill;
+            nameLabel.Margin = Padding.Empty;
+            photo.Name = "photo";
+            photo.Dock = DockStyle.Fill;
+            photo.Margin = Padding.Empty;
+            content.Name = "content";
+            content.Dock = DockStyle.Fill;
+            content.Margin = Padding.Empty;
+            fields.Name = "fields";
+            fields.Dock = DockStyle.Fill;
+            fields.Margin = Padding.Empty;
+            title.Name = "title";
+            title.Dock = DockStyle.Fill;
+            title.Margin = Padding.Empty;
+            emailLabel.Name = "emailLabel";
+            emailLabel.Dock = DockStyle.Fill;
+            emailLabel.Margin = Padding.Empty;
             txtEmail.Name = "txtEmail";
-            txtEmail.Padding = new Padding(16, 9, 16, 9);
-            txtEmail.PlaceholderText = "Email";
-            txtEmail.Size = new Size(402, 49);
-            txtEmail.TabIndex = 11;
-            txtEmail.UseSystemPasswordChar = false;
-            // 
-            // btnLogin
-            // 
-            btnLogin.BackColor = Color.White;
-            btnLogin.BorderRadius = 21;
-            btnLogin.FlatAppearance.BorderSize = 0;
-            btnLogin.FlatStyle = FlatStyle.Flat;
-            btnLogin.Font = new Font("Segoe UI", 10F);
-            btnLogin.ForeColor = Color.FromArgb(25, 35, 40);
-            btnLogin.Location = new Point(112, 278);
-            btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(280, 42);
-            btnLogin.TabIndex = 10;
-            btnLogin.Text = "ĐĂNG NHẬP";
-            btnLogin.UseVisualStyleBackColor = false;
-            // 
-            // lnkRegister
-            // 
-            lnkRegister.AutoSize = true;
-            lnkRegister.LinkColor = Color.White;
-            lnkRegister.Location = new Point(136, 325);
-            lnkRegister.Name = "lnkRegister";
-            lnkRegister.Size = new Size(229, 25);
-            lnkRegister.TabIndex = 8;
-            lnkRegister.TabStop = true;
-            lnkRegister.Text = "Chưa có tài khoản? Đăng kí";
-            // 
-            // lbltrueError
-            // 
-            lbltrueError.AutoSize = true;
-            lbltrueError.ForeColor = Color.Salmon;
-            lbltrueError.Location = new Point(32, 386);
-            lbltrueError.Name = "lbltrueError";
-            lbltrueError.Size = new Size(110, 25);
-            lbltrueError.TabIndex = 7;
-            lbltrueError.Text = "màu salmon";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(47, 304);
-            label2.Name = "label2";
-            label2.Size = new Size(0, 25);
-            label2.TabIndex = 6;
-            // 
-            // lblError
-            // 
-            lblError.AutoSize = true;
-            lblError.ForeColor = Color.Salmon;
-            lblError.Location = new Point(32, 295);
-            lblError.Name = "lblError";
-            lblError.Size = new Size(0, 25);
-            lblError.TabIndex = 5;
-            // 
-            // lnkForgotPassword
-            // 
-            lnkForgotPassword.AutoSize = true;
-            lnkForgotPassword.LinkColor = Color.White;
-            lnkForgotPassword.Location = new Point(317, 198);
-            lnkForgotPassword.Name = "lnkForgotPassword";
-            lnkForgotPassword.Size = new Size(142, 25);
-            lnkForgotPassword.TabIndex = 4;
-            lnkForgotPassword.TabStop = true;
-            lnkForgotPassword.Text = "Quên mật khẩu?";
-            // 
-            // chkShowPassword
-            // 
-            chkShowPassword.AutoSize = true;
-            chkShowPassword.ForeColor = Color.White;
-            chkShowPassword.Location = new Point(44, 198);
+            txtEmail.Dock = DockStyle.Fill;
+            txtEmail.Margin = Padding.Empty;
+            passwordLabel.Name = "passwordLabel";
+            passwordLabel.Dock = DockStyle.Fill;
+            passwordLabel.Margin = Padding.Empty;
+            txtPassword.Name = "txtPassword";
+            txtPassword.Dock = DockStyle.Fill;
+            txtPassword.Margin = Padding.Empty;
+            options.Name = "options";
+            options.Dock = DockStyle.Fill;
+            options.Margin = Padding.Empty;
+            chkRemember.Name = "chkRemember";
+            chkRemember.Dock = DockStyle.Fill;
+            chkRemember.Margin = Padding.Empty;
             chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Size = new Size(153, 29);
-            chkShowPassword.TabIndex = 3;
+            chkShowPassword.Dock = DockStyle.Fill;
+            chkShowPassword.Margin = Padding.Empty;
+            lblError.Name = "lblError";
+            lblError.Dock = DockStyle.Fill;
+            lblError.Margin = Padding.Empty;
+            btnLogin.Name = "btnLogin";
+            btnLogin.Dock = DockStyle.Fill;
+            btnLogin.Margin = Padding.Empty;
+            links.Name = "links";
+            links.Dock = DockStyle.Fill;
+            links.Margin = Padding.Empty;
+            lnkForgotPassword.Name = "lnkForgotPassword";
+            lnkForgotPassword.Dock = DockStyle.Fill;
+            lnkForgotPassword.Margin = Padding.Empty;
+            lnkRegister.Name = "lnkRegister";
+            lnkRegister.Dock = DockStyle.Fill;
+            lnkRegister.Margin = Padding.Empty;
+            layout.ColumnCount = 2;
+            layout.RowCount = 1;
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.Controls.Add(brand, 0, 0);
+            layout.Controls.Add(content, 1, 0);
+            brand.ColumnCount = 1;
+            brand.RowCount = 3;
+            brand.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            brand.RowStyles.Add(new RowStyle(SizeType.Absolute, 112F));
+            brand.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
+            brand.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            brand.Controls.Add(logo, 0, 0);
+            brand.Controls.Add(nameLabel, 0, 1);
+            brand.Controls.Add(photo, 0, 2);
+            content.ColumnCount = 1;
+            content.RowCount = 3;
+            content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            content.RowStyles.Add(new RowStyle(SizeType.Absolute, 392F));
+            content.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            content.Controls.Add(fields, 0, 1);
+            fields.ColumnCount = 1;
+            fields.RowCount = 9;
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            fields.Controls.Add(title, 0, 0);
+            fields.Controls.Add(emailLabel, 0, 1);
+            fields.Controls.Add(txtEmail, 0, 2);
+            fields.Controls.Add(passwordLabel, 0, 3);
+            fields.Controls.Add(txtPassword, 0, 4);
+            fields.Controls.Add(options, 0, 5);
+            fields.Controls.Add(lblError, 0, 6);
+            fields.Controls.Add(btnLogin, 0, 7);
+            fields.Controls.Add(links, 0, 8);
+            options.ColumnCount = 2;
+            options.RowCount = 1;
+            options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            options.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            options.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            options.Controls.Add(chkRemember, 0, 0);
+            options.Controls.Add(chkShowPassword, 1, 0);
+            links.ColumnCount = 2;
+            links.RowCount = 1;
+            links.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55F));
+            links.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45F));
+            links.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            links.Controls.Add(lnkForgotPassword, 0, 0);
+            links.Controls.Add(lnkRegister, 1, 0);
+            title.Text = "Đăng nhập";
+            nameLabel.Text = "Drink Management\r\nPOS";
+            emailLabel.Text = "Email";
+            passwordLabel.Text = "Mật khẩu";
+            chkRemember.Fill = Color.FromArgb(126, 83, 60);
+            chkShowPassword.Fill = Color.FromArgb(126, 83, 60);
+            chkRemember.ForeColor = Color.FromArgb(247, 231, 206);
+            chkShowPassword.ForeColor = Color.FromArgb(247, 231, 206);
+            btnLogin.BackHover = Color.FromArgb(149, 101, 74);
+            btnLogin.BackActive = Color.FromArgb(96, 61, 43);
+            chkRemember.Text = "Lưu mật khẩu";
             chkShowPassword.Text = "Hiện mật khẩu";
-            chkShowPassword.UseVisualStyleBackColor = true;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15F);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(199, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(105, 41);
-            label1.TabIndex = 0;
-            label1.Text = "LOGIN";
-            // 
-            // LoginForm
-            // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
-            BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1193, 633);
-            Controls.Add(glassPanel1);
-            DoubleBuffered = true;
+            btnLogin.Text = "Đăng nhập";
+            lnkForgotPassword.Text = "Quên mật khẩu?";
+            lnkRegister.Text = "Đăng ký";
+            title.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.LoginTitle;
+            nameLabel.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.LoginBrand;
+            btnLogin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
+            emailLabel.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
+            passwordLabel.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
+            txtEmail.Radius = 8;
+            txtEmail.BorderActive = Color.FromArgb(126, 83, 60);
+            txtEmail.BorderHover = Color.FromArgb(126, 83, 60);
+            txtPassword.Radius = 8;
+            txtPassword.BorderActive = Color.FromArgb(126, 83, 60);
+            txtPassword.BorderHover = Color.FromArgb(126, 83, 60);
+            lnkForgotPassword.LinkColor = Color.FromArgb(229, 185, 141);
+            lnkForgotPassword.LinkBehavior = LinkBehavior.HoverUnderline;
+            lnkRegister.LinkColor = Color.FromArgb(229, 185, 141);
+            lnkRegister.LinkBehavior = LinkBehavior.HoverUnderline;
+            brand.BackColor = Color.FromArgb(31, 31, 31);
+            logo.SizeMode = PictureBoxSizeMode.Zoom;
+            logo.Margin = new Padding(0, 16, 0, 0);
+            photo.SizeMode = PictureBoxSizeMode.Zoom;
+            nameLabel.TextAlign = ContentAlignment.MiddleCenter;
+            nameLabel.ForeColor = Color.FromArgb(247, 231, 206);
+            content.Padding = new Padding(48, 16, 48, 16);
+            title.TextAlign = ContentAlignment.MiddleLeft;
+            emailLabel.TextAlign = ContentAlignment.MiddleLeft;
+            passwordLabel.TextAlign = ContentAlignment.MiddleLeft;
+            txtEmail.PlaceholderColor = Color.FromArgb(138, 138, 138);
+            txtPassword.PlaceholderColor = Color.FromArgb(138, 138, 138);
+            txtEmail.PlaceholderText = "ten@example.com";
+            txtEmail.TabIndex = 0;
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.TabIndex = 1;
+            txtPassword.PlaceholderText = "Nhập mật khẩu";
+            options.TabIndex = 2;
+            chkShowPassword.TabIndex = 1;
+            btnLogin.TabIndex = 3;
+            links.TabIndex = 4;
+            lnkRegister.TabIndex = 1;
+            lblError.ForeColor = Color.FromArgb(255, 162, 144);
+            lblError.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9F);
+            lblError.TextAlign = ContentAlignment.MiddleLeft;
+            btnLogin.Type = AntdUI.TTypeMini.Primary;
+            btnLogin.BackColor = Color.FromArgb(126, 83, 60);
+            btnLogin.ForeColor = Color.White;
+            txtEmail.BackColor = Color.FromArgb(31, 31, 31);
+            txtPassword.BackColor = Color.FromArgb(31, 31, 31);
+            txtEmail.ForeColor = Color.FromArgb(247, 231, 206);
+            txtPassword.ForeColor = Color.FromArgb(247, 231, 206);
+            txtEmail.BorderColor = Color.FromArgb(98, 97, 94);
+            txtPassword.BorderColor = Color.FromArgb(98, 97, 94);
+            btnLogin.Radius = 8;
+            lnkRegister.TextAlign = ContentAlignment.MiddleRight;
+            lnkForgotPassword.TextAlign = ContentAlignment.MiddleLeft;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(18, 18, 18);
+            ForeColor = Color.FromArgb(247, 231, 206);
+            Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F);
+            ClientSize = new Size(880, 536);
+            MinimumSize = new Size(760, 488);
+            Controls.Add(layout);
+            StartPosition = FormStartPosition.CenterScreen;
             Name = "LoginForm";
-            Text = "LoginForm";
-            Load += LoginForm_Load;
-            glassPanel1.ResumeLayout(false);
-            glassPanel1.PerformLayout();
+            Text = "Drink Management POS";
             ResumeLayout(false);
         }
 
-        #endregion
-
-        private Controls.GlassPanel glassPanel1;
-        private LinkLabel lnkForgotPassword;
-        private CheckBox chkShowPassword;
-        private Label label1;
-        private LinkLabel lnkRegister;
-        private Label lbltrueError;
-        private Label label2;
+        private TableLayoutPanel layout;
+        private TableLayoutPanel brand;
+        private PictureBox logo;
+        private Label nameLabel;
+        private PictureBox photo;
+        private TableLayoutPanel content;
+        private TableLayoutPanel fields;
+        private Label title;
+        private Label emailLabel;
+        private AntdUI.Input txtEmail;
+        private Label passwordLabel;
+        private AntdUI.Input txtPassword;
+        private TableLayoutPanel options;
+        private AntdUI.Checkbox chkRemember;
+        private AntdUI.Checkbox chkShowPassword;
         private Label lblError;
-        private Controls.RoundedButton btnLogin;
-        private Controls.RoundedTextBox txtPassword;
-        private Controls.RoundedTextBox txtEmail;
+        private AntdUI.Button btnLogin;
+        private TableLayoutPanel links;
+        private LinkLabel lnkForgotPassword;
+        private LinkLabel lnkRegister;
     }
 }
