@@ -27,13 +27,15 @@ namespace BobaShop.CustomerApp.Forms
         {
             _accessToken = accessToken ?? string.Empty;
             InitializeComponent();
+            Icon = BrandAssets.AppIcon;
+            ForeColor = ShopPalette.TextPrimary;
             SetupCardStyling();
             SetupEvents();
         }
 
         private void SetupCardStyling()
         {
-            pnlHeader.Paint += (_, e) => { using var pen = new Pen(Color.FromArgb(228, 231, 236)); e.Graphics.DrawLine(pen, 0, pnlHeader.Height - 1, pnlHeader.Width, pnlHeader.Height - 1); };
+            pnlHeader.Paint += (_, e) => { using var pen = new Pen(ShopPalette.Divider); e.Graphics.DrawLine(pen, 0, pnlHeader.Height - 1, pnlHeader.Width, pnlHeader.Height - 1); };
             ApplyCardBorder(pnlLeftCard, 12);
             ApplyCardBorder(pnlSummaryCard, 12);
             ApplyCardBorder(pnlItemsCard, 12);
@@ -41,8 +43,8 @@ namespace BobaShop.CustomerApp.Forms
             ApplyRoundRegion(lblStatusBadge, 14);
             ApplyRoundRegion(btnRefresh, 10);
             ApplyRoundRegion(btnCancelOrder, 10);
-            lblItemsHeader.Paint += (_, e) => { using var pen = new Pen(Color.FromArgb(232, 235, 240)); e.Graphics.DrawLine(pen, 0, lblItemsHeader.Height - 1, lblItemsHeader.Width, lblItemsHeader.Height - 1); };
-            pnlSearchWrap.Paint += (_, e) => { using var pen = new Pen(Color.FromArgb(235, 237, 242)); e.Graphics.DrawLine(pen, 0, pnlSearchWrap.Height - 1, pnlSearchWrap.Width, pnlSearchWrap.Height - 1); };
+            lblItemsHeader.Paint += (_, e) => { using var pen = new Pen(ShopPalette.Divider); e.Graphics.DrawLine(pen, 0, lblItemsHeader.Height - 1, lblItemsHeader.Width, lblItemsHeader.Height - 1); };
+            pnlSearchWrap.Paint += (_, e) => { using var pen = new Pen(ShopPalette.Divider); e.Graphics.DrawLine(pen, 0, pnlSearchWrap.Height - 1, pnlSearchWrap.Width, pnlSearchWrap.Height - 1); };
         }
 
         private void SetupEvents()
@@ -55,7 +57,7 @@ namespace BobaShop.CustomerApp.Forms
             flpOrderItems.Resize += (_, _) => { foreach (Control c in flpOrderItems.Controls) c.Width = flpOrderItems.ClientSize.Width; };
             Shown += async (_, _) =>
             {
-                var spacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = Color.FromArgb(245, 246, 248) };
+                var spacer = new Panel { Dock = DockStyle.Top, Height = 10, BackColor = ShopPalette.Background };
                 pnlRightColumn.Controls.Add(spacer);
                 pnlRightColumn.Controls.SetChildIndex(spacer, 1);
                 ApplyRoundRegion(lblStatusBadge, 14);
@@ -116,11 +118,11 @@ namespace BobaShop.CustomerApp.Forms
             lblOrderDateValue.Text = "--";
             lblTotalValue.Text = "0 ₫";
             lblStatusBadge.Text = "Chưa có đơn";
-            lblStatusBadge.BackColor = Color.FromArgb(235, 235, 235);
-            lblStatusBadge.ForeColor = Color.FromArgb(90, 95, 102);
+            lblStatusBadge.BackColor = ShopPalette.Divider;
+            lblStatusBadge.ForeColor = Color.FromArgb(202, 191, 180);
             flpOrderItems.Controls.Clear();
             btnCancelOrder.Enabled = false;
-            btnCancelOrder.BackColor = Color.FromArgb(200, 203, 210);
+            btnCancelOrder.BackColor = ShopPalette.Divider;
         }
 
         private void RenderOrderList()
@@ -139,7 +141,7 @@ namespace BobaShop.CustomerApp.Forms
                     AutoSize = false,
                     Size = new Size(Math.Max(220, flpOrders.ClientSize.Width - 20), 90),
                     Font = CustomerFonts.Create(9.8F, FontStyle.Italic),
-                    ForeColor = Color.FromArgb(120, 125, 132),
+                    ForeColor = Color.FromArgb(202, 191, 180),
                     Text = "Tài khoản này chưa có đơn hàng nào.",
                     TextAlign = ContentAlignment.MiddleCenter,
                     Margin = new Padding(10, 20, 10, 0)
@@ -156,17 +158,17 @@ namespace BobaShop.CustomerApp.Forms
         private Panel CreateOrderListRow(OrderSummaryDto order, int width)
         {
             bool isSelected = _selectedOrder?.OrderID == order.OrderID;
-            var row = new Panel { Size = new Size(Math.Max(220, width - 20), 76), BackColor = isSelected ? Color.FromArgb(232, 245, 224) : Color.White, Margin = new Padding(10, 14, 10, 0), Cursor = Cursors.Hand };
+            var row = new Panel { Size = new Size(Math.Max(220, width - 20), 76), BackColor = isSelected ? ShopPalette.PrimaryDark : ShopPalette.Surface, Margin = new Padding(10, 14, 10, 0), Cursor = Cursors.Hand };
             ApplyRoundRegion(row, 8);
-            row.Paint += (_, e) => { e.Graphics.SmoothingMode = SmoothingMode.AntiAlias; using var path = CreateRoundRect(new Rectangle(0, 0, row.Width - 1, row.Height - 1), 8); using var pen = new Pen(isSelected ? Color.FromArgb(168, 208, 148) : Color.FromArgb(230, 233, 238), 1.2f); e.Graphics.DrawPath(pen, path); };
+            row.Paint += (_, e) => { e.Graphics.SmoothingMode = SmoothingMode.AntiAlias; using var path = CreateRoundRect(new Rectangle(0, 0, row.Width - 1, row.Height - 1), 8); using var pen = new Pen(isSelected ? ShopPalette.Highlight : ShopPalette.Divider, 1.2f); e.Graphics.DrawPath(pen, path); };
 
             var localTime = order.CreatedAt.Kind == DateTimeKind.Utc ? order.CreatedAt.ToLocalTime() : order.CreatedAt;
-            var lblId = new Label { AutoSize = true, Font = CustomerFonts.Create(10.5F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = $"#{order.OrderID}", Location = new Point(14, 14) };
-            var lblDate = new Label { AutoSize = true, Font = CustomerFonts.Create(9F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 44) };
+            var lblId = new Label { AutoSize = true, Font = CustomerFonts.Create(10.5F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = $"#{order.OrderID}", Location = new Point(14, 14) };
+            var lblDate = new Label { AutoSize = true, Font = CustomerFonts.Create(9F), ForeColor = Color.FromArgb(202, 191, 180), Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 44) };
             var (stText, stBg, stFg) = GetStatusStyle(order.Status);
             var lblBadge = new Label { AutoSize = false, Size = new Size(134, 24), BackColor = stBg, ForeColor = stFg, Font = CustomerFonts.Create(8.5F, FontStyle.Bold), Text = stText, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(row.Width - 146, 12), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             ApplyRoundRegion(lblBadge, 12);
-            var lblPrice = new Label { AutoSize = false, Size = new Size(134, 22), Font = CustomerFonts.Create(10F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(order.FinalAmount), TextAlign = ContentAlignment.MiddleRight, Location = new Point(row.Width - 146, 43), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPrice = new Label { AutoSize = false, Size = new Size(134, 22), Font = CustomerFonts.Create(10F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = Formatter.Currency(order.FinalAmount), TextAlign = ContentAlignment.MiddleRight, Location = new Point(row.Width - 146, 43), Anchor = AnchorStyles.Top | AnchorStyles.Right };
 
             void Pick(object? _, EventArgs __) => _ = SelectOrderAsync(order.OrderID);
             row.Click += Pick;
@@ -201,25 +203,25 @@ namespace BobaShop.CustomerApp.Forms
 
             bool canCancel = order.Status == OrderStatus.Pending;
             btnCancelOrder.Enabled = canCancel;
-            btnCancelOrder.BackColor = canCancel ? Color.FromArgb(235, 87, 78) : Color.FromArgb(200, 203, 210);
+            btnCancelOrder.BackColor = canCancel ? ShopPalette.Primary : ShopPalette.Divider;
         }
 
         private Panel CreateDrinkDetailRow(OrderDetailDto item, int width)
         {
-            var panel = new Panel { Size = new Size(width, 122), BackColor = Color.White, Margin = Padding.Empty };
-            panel.Paint += (_, e) => { using var pen = new Pen(Color.FromArgb(235, 237, 240)); e.Graphics.DrawLine(pen, 0, panel.Height - 1, panel.Width, panel.Height - 1); };
-            var pic = new PictureBox { Size = new Size(84, 90), Location = new Point(22, 16), SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.FromArgb(245, 240, 232) };
+            var panel = new Panel { Size = new Size(width, 122), BackColor = ShopPalette.Surface, Margin = Padding.Empty };
+            panel.Paint += (_, e) => { using var pen = new Pen(ShopPalette.Divider); e.Graphics.DrawLine(pen, 0, panel.Height - 1, panel.Width, panel.Height - 1); };
+            var pic = new PictureBox { Size = new Size(84, 90), Location = new Point(22, 16), SizeMode = PictureBoxSizeMode.Zoom, BackColor = ShopPalette.Background };
             ApplyRoundRegion(pic, 10);
             var img = ProductImages.Find(item.ProductName);
             if (img is not null) pic.Image = img; else pic.Paint += (_, e) => DrawCupPlaceholder(e.Graphics, pic.ClientRectangle);
 
             string toppingsText = item.Toppings.Count > 0 ? string.Join(", ", item.Toppings.Select(t => t.ToppingName)) : "Không có";
             string noteText = string.IsNullOrWhiteSpace(item.Note) ? "Không có" : item.Note;
-            var lblName = new Label { AutoSize = true, Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = item.ProductName, Location = new Point(124, 15) };
-            var lblOptions = new Label { AutoSize = true, Font = CustomerFonts.Create(9.5F), ForeColor = Color.FromArgb(95, 100, 108), Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}\nTopping: {toppingsText}\nGhi chú: {noteText}", Location = new Point(124, 42) };
+            var lblName = new Label { AutoSize = true, Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = item.ProductName, Location = new Point(124, 15) };
+            var lblOptions = new Label { AutoSize = true, Font = CustomerFonts.Create(9.5F), ForeColor = Color.FromArgb(202, 191, 180), Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}\nTopping: {toppingsText}\nGhi chú: {noteText}", Location = new Point(124, 42) };
             decimal lineTotal = (item.UnitPrice + item.Toppings.Sum(t => t.Price)) * item.Quantity;
-            var lblPrice = new Label { AutoSize = false, Size = new Size(110, 26), Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = Color.FromArgb(28, 32, 36), Text = Formatter.Currency(lineTotal), TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 130, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
-            var lblQty = new Label { AutoSize = false, Size = new Size(45, 26), Font = CustomerFonts.Create(10.5F), ForeColor = Color.FromArgb(60, 65, 72), Text = $"x{item.Quantity}", TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 180, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblPrice = new Label { AutoSize = false, Size = new Size(110, 26), Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = Formatter.Currency(lineTotal), TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 130, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            var lblQty = new Label { AutoSize = false, Size = new Size(45, 26), Font = CustomerFonts.Create(10.5F), ForeColor = ShopPalette.TextPrimary, Text = $"x{item.Quantity}", TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 180, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             panel.Controls.AddRange(new Control[] { pic, lblName, lblOptions, lblQty, lblPrice });
             return panel;
         }
@@ -242,11 +244,11 @@ namespace BobaShop.CustomerApp.Forms
         private static string FormatIce(IceLevel level) => level switch { IceLevel.NoIce => "Không đá", IceLevel.Less => "Ít đá", IceLevel.Normal => "Bình thường", IceLevel.Extra => "Nhiều đá", _ => level.ToString() };
         private static (string Text, Color Bg, Color Fg) GetStatusStyle(OrderStatus status) => status switch
         {
-            OrderStatus.Pending => ("Chờ xác nhận", Color.FromArgb(254, 243, 199), Color.FromArgb(146, 64, 14)),
-            OrderStatus.Preparing => ("Đang pha chế", Color.FromArgb(224, 240, 212), Color.FromArgb(46, 102, 34)),
-            OrderStatus.Completed => ("Đã giao", Color.FromArgb(220, 242, 212), Color.FromArgb(34, 104, 34)),
-            OrderStatus.Cancelled => ("Đã hủy", Color.FromArgb(254, 226, 226), Color.FromArgb(185, 28, 28)),
-            _ => (status.ToString(), Color.FromArgb(235, 235, 235), Color.FromArgb(60, 60, 60))
+            OrderStatus.Pending => ("Chờ xác nhận", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
+            OrderStatus.Preparing => ("Đang pha chế", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
+            OrderStatus.Completed => ("Đã giao", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
+            OrderStatus.Cancelled => ("Đã hủy", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
+            _ => (status.ToString(), ShopPalette.Divider, ShopPalette.TextPrimary)
         };
 
         private static void DrawCupPlaceholder(Graphics g, Rectangle rect)
@@ -282,7 +284,7 @@ namespace BobaShop.CustomerApp.Forms
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 var rect = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
                 using var path = CreateRoundRect(rect, radius);
-                using var pen = new Pen(Color.FromArgb(226, 229, 235), 1.2f);
+                using var pen = new Pen(ShopPalette.Divider, 1.2f);
                 g.DrawPath(pen, path);
             };
         }

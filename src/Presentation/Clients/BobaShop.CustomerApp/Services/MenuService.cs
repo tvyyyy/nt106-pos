@@ -1,3 +1,4 @@
+using BobaShop.Application.Recommendations.Dtos;
 using BobaShop.ClientNetworkLogic;
 using HomeDtos = BobaShop.Application.Home;
 
@@ -14,6 +15,15 @@ public sealed class MenuService : IMenuService
     public MenuService(ApiClient apiClient)
     {
         _apiClient = apiClient;
+    }
+
+    public async Task<IReadOnlyList<int>> GetRankedIdsAsync(int? productId, CancellationToken ct)
+    {
+        var route = "api/recommendations/suggestions?topN=50";
+        if (productId.HasValue) route += $"&productId={productId.Value}";
+        var response = await _apiClient.GetAsync<List<RecommendedProductDto>>(route, ct: ct);
+        if (!response.Success) throw new InvalidOperationException(response.Message);
+        return response.Data?.Select(item => item.ProductID).ToArray() ?? [];
     }
 
     public async Task<IReadOnlyList<MenuCategory>> GetCategoriesAsync(CancellationToken cancellationToken = default)

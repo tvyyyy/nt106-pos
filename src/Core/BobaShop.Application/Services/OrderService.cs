@@ -6,14 +6,19 @@ using BobaShop.Domain.Enums;
 
 namespace BobaShop.Application.Services;
 
-public sealed class OrderService(IOrderRepository repository, IUnitOfWork unitOfWork, OrderPriceCalculator prices, IOrderNotifier notifier) : IOrderService
+public sealed record DemoCheckout(bool Enabled);
+
+public sealed class OrderService(IOrderRepository repository, IUnitOfWork unitOfWork, OrderPriceCalculator prices, IOrderNotifier notifier,
+    DemoCheckout? demo = null) : IOrderService
 {
     public async Task<OrderDto> CreateAsync(int userId, CreateOrderRequest request, CancellationToken ct)
     {
         var errors = new Dictionary<string, string[]>();
         if (request.Items is not { Length: > 0 } || request.Items.Any(x => x is null || x.ToppingIDs is null))
             throw new ValidationException(new Dictionary<string, string[]> { ["items"] = ["Danh sách món không hợp lệ."] });
-        if (request.PaymentMethod != PaymentMethod.Cash) errors["paymentMethod"] = ["Chỉ hỗ trợ tiền mặt."];
+        if (request.PaymentMethod != PaymentMethod.Cash &&
+            !(demo?.Enabled == true && request.PaymentMethod == PaymentMethod.VNPayDemo))
+            errors["paymentMethod"] = ["Phương thức thanh toán chưa được hỗ trợ."];
         if (request.OrderType == OrderType.DineIn
             ? request.TableID is not int table || !await repository.ActiveTableAsync(table, ct)
             : request.TableID.HasValue) errors["tableID"] = ["Bàn không hợp lệ cho loại đơn này."];

@@ -108,6 +108,7 @@ builder.Services.AddControllers().AddJsonOptions(options => BobaShop.Application
 builder.Services.AddScoped<BobaShop.Application.Interfaces.IMenuService, BobaShop.Application.Services.MenuService>();
 builder.Services.AddSingleton(builder.Configuration.GetRequiredSection("Pricing:SizeSurcharge").Get<BobaShop.Application.Services.SizePricingOptions>()!);
 builder.Services.AddSingleton<BobaShop.Application.Services.OrderPriceCalculator>();
+builder.Services.AddSingleton(new BobaShop.Application.Services.DemoCheckout(builder.Environment.IsDevelopment()));
 builder.Services.AddScoped<BobaShop.Application.Interfaces.IOrderService, BobaShop.Application.Services.OrderService>();
 builder.Services.AddSingleton<BobaShop.Application.Interfaces.IOrderNotifier, BobaShop.WebAPI.Services.SignalROrderNotifier>();
 builder.Services.AddSignalR().AddJsonProtocol(options => BobaShop.Application.Common.ApiJson.Configure(options.PayloadSerializerOptions));

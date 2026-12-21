@@ -91,7 +91,18 @@ public partial class CheckoutForm : Form
         };
 
         this.Place(Caption("Thanh toán", Medium, ShopPalette.TextPrimary), 24, 240, 280, 28);
-        this.Place(Caption("Tiền mặt khi nhận món", CustomerFonts.Body, ShopPalette.Highlight), 24, 268, 280, 28);
+        var cash = Caption("Tiền mặt ✓", Medium, ShopPalette.TextPrimary);
+        cash.BackColor = ShopPalette.Primary;
+        cash.TextAlign = ContentAlignment.MiddleCenter;
+        var qr = ActionButton("QR VNPay · Demo");
+        this.Place(cash, 24, 268, 112, 40);
+        this.Place(qr, 144, 268, 160, 40);
+        qr.Click += async (_, _) =>
+        {
+            if (_submitting || !PaymentDialog.Simulate(this, Math.Max(0m, _items.Sum(i => i.TotalPrice) - _discountAmount))) return;
+            await SubmitOrderAsync(true);
+        };
+
         this.Place(Caption("Ghi chú thêm cho món", Medium, ShopPalette.TextPrimary), 24, 312, 280, 28);
         _txtNote = new TextBox
         {
@@ -160,7 +171,7 @@ public partial class CheckoutForm : Form
         }
     }
 
-    private async Task SubmitOrderAsync()
+    private async Task SubmitOrderAsync(bool demo = false)
     {
         if (!SessionManager.Current.IsAuthenticated)
         {
@@ -189,7 +200,7 @@ public partial class CheckoutForm : Form
             var request = new CreateOrderRequest
             {
                 OrderType = isDineIn ? OrderType.DineIn : OrderType.Takeaway,
-                PaymentMethod = PaymentMethod.Cash,
+                PaymentMethod = demo ? PaymentMethod.VNPayDemo : PaymentMethod.Cash,
                 VoucherCode = _voucherCode,
                 ExpectedTotal = Math.Max(0M, _items.Sum(i => i.TotalPrice) - _discountAmount),
                 TableID = tableId,
@@ -225,12 +236,7 @@ public partial class CheckoutForm : Form
             }
 
             CreatedOrder = result.Data;
-            MessageBox.Show(
-                $"Đặt đơn #{result.Data.OrderID} thành công! Quán đã nhận được đơn hàng của bạn.",
-                "Đã nhận đơn",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
+            PaymentDialog.Receipt(this, result.Data);
             DialogResult = DialogResult.OK;
             Close();
         }
@@ -248,3 +254,4 @@ public partial class CheckoutForm : Form
         public override string ToString() => Name;
     }
 }
+

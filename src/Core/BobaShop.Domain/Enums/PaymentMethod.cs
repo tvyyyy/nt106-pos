@@ -1,3 +1,3 @@
 namespace BobaShop.Domain.Enums;
 
-public enum PaymentMethod { Cash, PayOS }
+public enum PaymentMethod { Cash, PayOS, VNPayDemo }

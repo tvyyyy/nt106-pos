@@ -18,6 +18,7 @@ public class MenuPage : Panel
     private string _query = "";
     private DrinkTile? _selected;
     private bool _arranging;
+    private readonly MenuChat _chat;
 
     public MenuPage(IMenuService menuService)
     {
@@ -25,7 +26,8 @@ public class MenuPage : Panel
         DoubleBuffered = true;
         BackColor = ShopPalette.Background;
         _count.TextAlign = ContentAlignment.MiddleRight;
-        Controls.AddRange([_tabs, _heading, _count, _list]);
+        _chat = new MenuChat(menuService, () => _tiles.Select(t => t.Product));
+        Controls.AddRange([_chat, _tabs, _heading, _count, _list]);
         SizeChanged += (_, _) => Arrange();
         VisibleChanged += (_, _) => Arrange();
     }
@@ -40,6 +42,7 @@ public class MenuPage : Panel
             if (IsDisposed) return;
             AddTab("Tất cả", null);
             var groups = (await categories).ToDictionary(c => c.CategoryId, c => c.CategoryName);
+            _chat.SetCategories(groups);
             foreach (var group in groups) AddTab(group.Value, group.Key);
             foreach (var product in await products)
             {
@@ -123,6 +126,8 @@ public class MenuPage : Panel
             _count.SetBounds(pad + width / 2, y, width / 2, Px(40));
             y += Px(48);
             _list.SetBounds(0, y, Width, Math.Max(0, Height - y));
+            _chat.ArrangeIn(ClientSize);
+            _list.AutoScrollMargin = new Size(0, Px(64));
             int usable = width - SystemInformation.VerticalScrollBarWidth;
             int columns = usable >= Px(592) ? 2 : 1;
             int cell = (usable - (columns - 1) * pad) / columns;
