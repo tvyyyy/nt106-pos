@@ -17,6 +17,12 @@ public static class ChatProvider
         services.AddSingleton(_ =>
         {
             var options = new OpenAIClientOptions();
+            if (config["Chat:Provider"] == "Ollama")
+            {
+                options.Endpoint = new Uri("http://127.0.0.1:11434/v1");
+                // Ollama ignores the credential required by the OpenAI-compatible SDK.
+                return new OpenAIClient(new System.ClientModel.ApiKeyCredential("ollama"), options);
+            }
             if (config["Chat:Provider"] == "OpenAICompatible")
                 options.Endpoint = new Uri(config["Chat:Endpoint"] ?? throw new InvalidOperationException("Missing endpoint"));
             else if (config["Chat:Provider"] != "OpenAI") throw new InvalidOperationException("Unknown provider");
