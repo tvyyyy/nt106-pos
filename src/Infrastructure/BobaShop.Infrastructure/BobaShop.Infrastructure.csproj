@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="10.3.0" />
     <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.19.2" />
     <ProjectReference Include="..\..\Core\BobaShop.Application\BobaShop.Application.csproj" />
     <ProjectReference Include="..\BobaShop.Persistence\BobaShop.Persistence.csproj" />
