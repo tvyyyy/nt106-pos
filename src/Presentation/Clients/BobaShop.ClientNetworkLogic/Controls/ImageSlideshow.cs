@@ -54,7 +54,13 @@ public class ImageSlideshow : Control
             true);
 
         _timer = new System.Windows.Forms.Timer { Interval = 40 };
-        _timer.Tick += (_, _) => Invalidate();
+        _timer.Tick += (_, _) =>
+        {
+            if (!Visible || (Parent is not null && !Parent.ClientRectangle.IntersectsWith(Bounds))) return;
+            if (ZoomAmount != 0 || _nextIndex >= 0 ||
+                _clock.Elapsed.TotalSeconds - _slideStartedAt >= SlideSeconds - FadeSeconds)
+                Invalidate();
+        };
     }
 
     private enum NavigationTarget

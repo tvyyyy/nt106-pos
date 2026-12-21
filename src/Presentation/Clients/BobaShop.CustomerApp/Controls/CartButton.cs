@@ -38,7 +38,7 @@ public class CartButton : Control
             | ControlStyles.ResizeRedraw
             | ControlStyles.Selectable,
             true);
-        BackColor = AppColors.Surface;
+        BackColor = ShopPalette.Surface;
         Cursor = Cursors.Hand;
         TabStop = true;
         AccessibleName = "Giỏ hàng";
@@ -123,11 +123,11 @@ public class CartButton : Control
         var highlighted = _isHovered || Focused;
         if (highlighted)
         {
-            using var hoverBrush = new SolidBrush(AppColors.Background);
+            using var hoverBrush = new SolidBrush(ShopPalette.Background);
             graphics.FillEllipse(hoverBrush, bounds);
         }
 
-        using var iconBrush = new SolidBrush(highlighted ? AppColors.PrimaryDark : AppColors.Primary);
+        using var iconBrush = new SolidBrush(highlighted ? ShopPalette.PrimaryDark : ShopPalette.Primary);
         graphics.DrawString(CartGlyph, _iconFont, iconBrush, bounds, centered);
 
         if (_count <= 0)
@@ -138,11 +138,11 @@ public class CartButton : Control
         // Huy hiệu số món: tròn đỏ, chữ trắng, nằm ở góc trên phải của nút.
         var badgeSize = UiScale.Px(BadgeSize);
         var badge = new Rectangle(Width - badgeSize - 1, 0, badgeSize, badgeSize);
-        using var badgeBrush = new SolidBrush(AppColors.Error);
+        using var badgeBrush = new SolidBrush(ShopPalette.Error);
         graphics.FillEllipse(badgeBrush, badge);
 
         var countText = _count > MaxDisplayCount ? $"{MaxDisplayCount}+" : _count.ToString();
-        using var countBrush = new SolidBrush(AppColors.OnPrimary);
+        using var countBrush = new SolidBrush(ShopPalette.OnPrimary);
         graphics.DrawString(countText, _badgeFont, countBrush, badge, centered);
     }
 

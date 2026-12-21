@@ -33,7 +33,7 @@ public class ProductCard : Control
             | ControlStyles.OptimizedDoubleBuffer
             | ControlStyles.ResizeRedraw,
             true);
-        BackColor = AppColors.Surface;
+        BackColor = ShopPalette.Surface;
         Cursor = Cursors.Hand;
         TabStop = false;
 
@@ -58,7 +58,7 @@ public class ProductCard : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         var graphics = e.Graphics;
-        graphics.Clear(AppColors.Surface);
+        graphics.Clear(ShopPalette.Surface);
 
         if (Width <= 2 || Height <= 2)
         {
@@ -75,7 +75,7 @@ public class ProductCard : Control
         }
         else
         {
-            using var placeholder = new SolidBrush(AppColors.Divider);
+            using var placeholder = new SolidBrush(ShopPalette.Divider);
             graphics.FillRectangle(placeholder, imageBounds);
         }
 
@@ -91,8 +91,8 @@ public class ProductCard : Control
             Width - (padding * 2),
             Math.Max(0F, priceTop - imageHeight - padding));
 
-        using var nameBrush = new SolidBrush(AppColors.TextPrimary);
-        using var priceBrush = new SolidBrush(AppColors.Primary);
+        using var nameBrush = new SolidBrush(ShopPalette.TextPrimary);
+        using var priceBrush = new SolidBrush(ShopPalette.Primary);
         using var nameFormat = new StringFormat
         {
             Trimming = StringTrimming.EllipsisWord,
@@ -102,7 +102,7 @@ public class ProductCard : Control
         graphics.DrawString(Product.ProductName, CustomerFonts.BodyBold, nameBrush, nameBounds, nameFormat);
         graphics.DrawString(Formatter.Currency(Product.Price), CustomerFonts.Heading, priceBrush, padding, priceTop);
 
-        using var border = new Pen(AppColors.Divider);
+        using var border = new Pen(ShopPalette.Divider);
         graphics.DrawRectangle(border, 0, 0, Width - 1, Height - 1);
     }
 

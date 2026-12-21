@@ -27,7 +27,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
             Icon = BrandAssets.AppIcon;
             logo.Image = BrandAssets.Logo;
-            photo.Image = BrandAssets.Slides[0];
+            photo.Image = BrandAssets.LoginPhoto;
             AcceptButton = btnLogin;
             try
             {

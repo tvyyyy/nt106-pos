@@ -8,20 +8,22 @@ namespace BobaShop.CustomerApp.Controls
 {
     public class ProductMiniCard : UserControl
     {
-        private PictureBox picProductImage;
-        private Label lblProductName;
-        private Label lblPrice;
+        private PictureBox picProductImage = null!;
+        private Label lblProductName = null!;
+        private Label lblPrice = null!;
         private readonly Label _reason = new();
 
 
         public ProductMiniCard()
         {
             this.Size = new Size(Px(208), Px(240));
-            this.BackColor = AppColors.Surface;
+            this.BackColor = ShopPalette.Surface;
             this.Margin = new Padding(0, 0, Px(16), 0);
             this.DoubleBuffered = true;
             this.Cursor = Cursors.Hand;
             InitializeUI();
+            foreach (Control child in Controls)
+                child.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
         }
 
         private void InitializeUI()
@@ -31,7 +33,7 @@ namespace BobaShop.CustomerApp.Controls
                 Size = new Size(Px(208), Px(112)),
                 Location = new Point(0, 0),
                 SizeMode = PictureBoxSizeMode.Zoom,
-                BackColor = AppColors.Background
+                BackColor = ShopPalette.Surface
             };
             this.Controls.Add(picProductImage);
 
@@ -39,7 +41,7 @@ namespace BobaShop.CustomerApp.Controls
             {
                 Text = "Trà Sữa Trân Châu",
                 Font = CustomerFonts.Create(11, FontStyle.Bold),
-                ForeColor = AppColors.TextPrimary,
+                ForeColor = ShopPalette.TextPrimary,
                 Location = new Point(Px(16), Px(120)),
                 Size = new Size(Px(176), Px(48)),
                 AutoEllipsis = true
@@ -50,13 +52,13 @@ namespace BobaShop.CustomerApp.Controls
             {
                 Text = "35.000đ",
                 Font = CustomerFonts.Create(12, FontStyle.Bold),
-                ForeColor = AppColors.Primary,
+                ForeColor = ShopPalette.Primary,
                 Location = new Point(Px(16), Px(168)),
                 Size = new Size(Px(176), Px(32))
             };
             this.Controls.Add(lblPrice);
             _reason.SetBounds(Px(16), Px(200), Px(176), Px(32));
-            _reason.ForeColor = AppColors.TextSecondary;
+            _reason.ForeColor = ShopPalette.TextSecondary;
             _reason.Font = CustomerFonts.Caption;
             _reason.AutoEllipsis = true;
             Controls.Add(_reason);

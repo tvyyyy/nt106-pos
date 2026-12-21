@@ -22,7 +22,7 @@ public class ProductGrid : FlowLayoutPanel
     {
         FlowDirection = FlowDirection.LeftToRight;
         WrapContents = true;
-        BackColor = AppColors.Background;
+        BackColor = ShopPalette.Background;
         Margin = Padding.Empty;
     }
 

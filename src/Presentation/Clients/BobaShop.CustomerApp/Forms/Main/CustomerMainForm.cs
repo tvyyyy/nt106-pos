@@ -33,7 +33,7 @@ public class CustomerMainForm : Form
     private readonly LinkLabel _lnkHome;
     private readonly LinkLabel _lnkMenu;
     private readonly LinkLabel _lnkOrders;
-    private readonly SearchBox _txtSearch;
+    private readonly AntdUI.Input _txtSearch;
     private readonly UserChip _userChip;
     private readonly LinkLabel _lnkLogout;
 
@@ -63,16 +63,16 @@ public class CustomerMainForm : Form
         ClientSize = new Size(UiScale.Px(1200), UiScale.Px(720));
         MinimumSize = new Size(UiScale.Px(888), UiScale.Px(568));
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = AppColors.Background;
-        ForeColor = AppColors.TextPrimary;
+        BackColor = ShopPalette.Background;
+        ForeColor = ShopPalette.TextPrimary;
         Font = CustomerFonts.Body;
 
         _pnlHeader = new Panel
         {
             Dock = DockStyle.Left,
             Width = UiScale.Px(240),
-            AutoScroll = true,
-            BackColor = AppColors.Surface,
+            AutoScroll = false,
+            BackColor = ShopPalette.Surface,
         };
         _pnlHeader.Paint += PnlHeader_Paint;
 
@@ -88,8 +88,8 @@ public class CustomerMainForm : Form
         _lblBrand = new Label
         {
             AutoSize = true,
-            Font = CustomerFonts.Heading,
-            ForeColor = AppColors.Primary,
+            Font = CustomerFonts.Wordmark,
+            ForeColor = ShopPalette.TextPrimary,
             Text = "Drink Management\nPOS",
             TextAlign = ContentAlignment.MiddleCenter,
             UseMnemonic = false,
@@ -99,8 +99,16 @@ public class CustomerMainForm : Form
         _lnkMenu = CreateNavLink("Thực đơn");
         _lnkOrders = CreateNavLink("Đơn hàng");
 
-        _txtSearch = new SearchBox
+        _txtSearch = new AntdUI.Input
         {
+            BackColor = ShopPalette.Background,
+            ForeColor = ShopPalette.TextPrimary,
+            PlaceholderColor = ShopPalette.TextSecondary,
+            BorderColor = ShopPalette.Divider,
+            BorderHover = ShopPalette.Primary,
+            BorderActive = ShopPalette.Primary,
+            Radius = 8,
+            MaxLength = 100,
             Size = new Size(UiScale.Px(192), UiScale.Px(40)),
             PlaceholderText = "Tìm đồ uống",
         };
@@ -123,7 +131,7 @@ public class CustomerMainForm : Form
         _pnlPages = new Panel
         {
             Dock = DockStyle.Fill,
-            BackColor = AppColors.Background,
+            BackColor = ShopPalette.Background,
         };
 
         _homePage = new HomePage(menuService, promotionService) { Dock = DockStyle.Fill };
@@ -133,6 +141,7 @@ public class CustomerMainForm : Form
 
         _activePage = _homePage;
         _activeNavLink = _lnkHome;
+        _activeNavLink.LinkColor = ShopPalette.Primary;
 
         Controls.Add(_pnlPages);
         Controls.Add(_pnlHeader);
@@ -171,9 +180,9 @@ public class CustomerMainForm : Form
             AutoSize = true,
             Font = CustomerFonts.BodyBold,
             Text = text,
-            LinkColor = AppColors.Primary,
-            ActiveLinkColor = AppColors.PrimaryDark,
-            VisitedLinkColor = AppColors.Primary,
+            LinkColor = ShopPalette.TextPrimary,
+            ActiveLinkColor = ShopPalette.PrimaryDark,
+            VisitedLinkColor = ShopPalette.TextPrimary,
             LinkBehavior = LinkBehavior.HoverUnderline,
             TabStop = true,
             UseMnemonic = false,
@@ -198,7 +207,9 @@ public class CustomerMainForm : Form
         page.Visible = true;
         _activePage.Visible = false;
         _activePage = page;
+        _activeNavLink.LinkColor = ShopPalette.TextPrimary;
         _activeNavLink = navLink;
+        _activeNavLink.LinkColor = ShopPalette.Primary;
         _pnlHeader.Invalidate();
     }
 
@@ -238,15 +249,16 @@ public class CustomerMainForm : Form
         int x = UiScale.Px(24);
         _lblBrand.Location = new Point((_pnlHeader.Width - _lblBrand.PreferredSize.Width) / 2, UiScale.Px(96));
         _txtSearch.Location = new Point(x, UiScale.Px(168));
-        int y = UiScale.Px(240);
+        int y = UiScale.Px(224);
         foreach (var link in new[] { _lnkHome, _lnkMenu, _lnkOrders })
         {
             link.Location = new Point(x, y);
-            y += UiScale.Px(48);
+            y += UiScale.Px(40);
         }
 
         _btnCart.Location = new Point(x, y);
-        int bottom = Math.Max(UiScale.Px(440), _pnlHeader.ClientSize.Height - UiScale.Px(112));
+        int bottom = Math.Max(UiScale.Px(392), _pnlHeader.ClientSize.Height - UiScale.Px(112));
+        _userChip.Width = Math.Min(_userChip.Width, UiScale.Px(192));
         _userChip.Location = new Point(x, bottom);
         _lnkLogout.Location = new Point(x, bottom + UiScale.Px(56));
         _pnlHeader.Invalidate();
@@ -254,10 +266,10 @@ public class CustomerMainForm : Form
 
     private void PnlHeader_Paint(object? sender, PaintEventArgs e)
     {
-        using var pen = new Pen(AppColors.Divider);
+        using var pen = new Pen(ShopPalette.Divider);
         int right = _pnlHeader.ClientSize.Width - 1;
         e.Graphics.DrawLine(pen, right, 0, right, _pnlHeader.Height);
-        using var indicator = new SolidBrush(AppColors.Primary);
+        using var indicator = new SolidBrush(ShopPalette.Primary);
         e.Graphics.FillRectangle(indicator, 0, _activeNavLink.Top,
             UiScale.Px(ActiveIndicatorHeight), _activeNavLink.Height);
     }

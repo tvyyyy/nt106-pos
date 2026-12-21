@@ -34,7 +34,7 @@ public class UserChip : Control
             | ControlStyles.ResizeRedraw
             | ControlStyles.Selectable,
             true);
-        BackColor = AppColors.Surface;
+        BackColor = ShopPalette.Surface;
         Cursor = Cursors.Hand;
         TabStop = true;
 
@@ -91,7 +91,7 @@ public class UserChip : Control
         graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
         var highlighted = _isHovered || Focused;
-        var accent = highlighted ? AppColors.PrimaryDark : AppColors.Primary;
+        var accent = highlighted ? ShopPalette.PrimaryDark : ShopPalette.Primary;
 
         // Hình tròn mang chữ cái đầu.
         var avatarSize = UiScale.Px(AvatarSize);
@@ -99,7 +99,7 @@ public class UserChip : Control
         using var avatarBrush = new SolidBrush(accent);
         graphics.FillEllipse(avatarBrush, avatarBounds);
 
-        using var initialsBrush = new SolidBrush(AppColors.OnPrimary);
+        using var initialsBrush = new SolidBrush(ShopPalette.OnPrimary);
         using var centered = new StringFormat
         {
             Alignment = StringAlignment.Center,

@@ -35,13 +35,13 @@ public class MenuPage : Panel
 
         AutoScroll = true;
         AutoScrollMargin = new Size(0, UiScale.Px(PagePadding));
-        BackColor = AppColors.Background;
+        BackColor = ShopPalette.Background;
 
         _lblTitle = new Label
         {
             AutoSize = true,
             Font = CustomerFonts.Title,
-            ForeColor = AppColors.TextPrimary,
+            ForeColor = ShopPalette.TextPrimary,
             Text = "Thực đơn",
             UseMnemonic = false,
         };
@@ -50,14 +50,14 @@ public class MenuPage : Panel
         {
             FlowDirection = FlowDirection.LeftToRight,
             WrapContents = true,
-            BackColor = AppColors.Background,
+            BackColor = ShopPalette.Background,
         };
 
         _lblStatus = new Label
         {
             AutoSize = true,
             Font = CustomerFonts.Body,
-            ForeColor = AppColors.TextSecondary,
+            ForeColor = ShopPalette.TextSecondary,
             UseMnemonic = false,
             Visible = false,
         };
@@ -165,11 +165,11 @@ public class MenuPage : Panel
         foreach (var chip in _categoryChips)
         {
             var selected = Equals(chip.Tag, _selectedCategoryId);
-            chip.BackColor = selected ? AppColors.Primary : AppColors.Surface;
-            chip.ForeColor = selected ? AppColors.OnPrimary : AppColors.TextPrimary;
-            chip.FlatAppearance.BorderColor = selected ? AppColors.Primary : AppColors.InputBorder;
-            chip.FlatAppearance.MouseOverBackColor = selected ? AppColors.PrimaryDark : AppColors.Divider;
-            chip.FlatAppearance.MouseDownBackColor = selected ? AppColors.PrimaryDark : AppColors.Divider;
+            chip.BackColor = selected ? ShopPalette.Primary : ShopPalette.Surface;
+            chip.ForeColor = selected ? ShopPalette.OnPrimary : ShopPalette.TextPrimary;
+            chip.FlatAppearance.BorderColor = selected ? ShopPalette.Primary : ShopPalette.InputBorder;
+            chip.FlatAppearance.MouseOverBackColor = selected ? ShopPalette.PrimaryDark : ShopPalette.Divider;
+            chip.FlatAppearance.MouseDownBackColor = selected ? ShopPalette.PrimaryDark : ShopPalette.Divider;
         }
     }
 
