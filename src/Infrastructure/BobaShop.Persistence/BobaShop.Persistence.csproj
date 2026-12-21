@@ -1,6 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <EmbeddedResource Include="Services/AlsItems.json" LogicalName="AlsItems.json" />
     <ProjectReference Include="..\..\Core\BobaShop.Domain\BobaShop.Domain.csproj" />
     <ProjectReference Include="..\..\Core\BobaShop.Application\BobaShop.Application.csproj" />
   </ItemGroup>

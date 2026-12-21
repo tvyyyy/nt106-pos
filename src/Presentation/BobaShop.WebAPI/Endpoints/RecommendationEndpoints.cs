@@ -12,6 +12,14 @@ public static class RecommendationEndpoints
     {
         var group = endpoints.MapGroup(ApiRoutes.Recommendations.Base).WithTags("Recommendations");
 
+        group.MapGet("/suggestions", async (
+            int? productId, int? topN, IRecommendationService service, CancellationToken ct) =>
+        {
+            if (!ValidTopN(topN) || productId is < 1)
+                return Results.BadRequest(ApiResponse<object>.Fail("productId phải dương và topN từ 1 đến 50."));
+            return Success(await service.GetSuggestionsAsync(productId, topN, ct));
+        });
+
         group.MapGet(ApiRoutes.Recommendations.Popular, async (
             int? days, int? topN, IRecommendationService service, CancellationToken ct) =>
         {

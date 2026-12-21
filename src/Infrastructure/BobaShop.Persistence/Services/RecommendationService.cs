@@ -79,13 +79,46 @@ public sealed class RecommendationService : IRecommendationService
             }).ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<RecommendedProductDto>> GetSuggestionsAsync(
+        int? productId, int? topN, CancellationToken ct)
+    {
+        var history = new Dictionary<string, long>();
+        if (productId.HasValue)
+        {
+            var name = await _db.Products.AsNoTracking()
+                .Where(p => p.ProductID == productId && p.IsAvailable)
+                .Select(p => p.ProductName).SingleOrDefaultAsync(ct);
+            if (name is null) return [];
+            history[name] = 1;
+        }
+        return await RankItemsAsync(history, GetLimit(topN), ct);
+    }
+
+    private async Task<List<RecommendedProductDto>> RankItemsAsync(
+        Dictionary<string, long> history, int limit, CancellationToken ct)
+    {
+        var products = await _db.Products.AsNoTracking().Where(p => p.IsAvailable)
+            .Select(p => new { p.ProductID, p.ProductName, p.Price, p.ImageURL }).ToListAsync(ct);
+        return products.Where(p => !history.ContainsKey(p.ProductName))
+            .Select(p => new RecommendedProductDto
+            {
+                ProductID = p.ProductID, Name = p.ProductName, Price = p.Price, ImageURL = p.ImageURL,
+                Score = AlsItemModels.Score(p.ProductName, history),
+                Reason = history.Count == 0 ? "Gợi ý từ xu hướng chung" : "Tương tự món bạn đã chọn"
+            })
+            .Where(p => p.Score > 0)
+            .OrderByDescending(p => p.Score).ThenBy(p => p.ProductID).Take(limit).ToList();
+    }
+
     public async Task<IReadOnlyList<RecommendedProductDto>> GetForUserAsync(
         int userId, int? topN = null, CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(userId);
         var limit = GetLimit(topN);
 
-        var alsItems = _alsStore.GetForUser(userId);
+        // Only use a user snapshot when explicitly configured for this database.
+        var alsItems = string.IsNullOrWhiteSpace(_options.AlsRecommendationsPath)
+            ? null : _alsStore.GetForUser(userId);
         if (alsItems is { Count: > 0 })
         {
             var alsIds = alsItems.Select(x => x.ProductId).Distinct().ToArray();
@@ -130,6 +163,19 @@ public sealed class RecommendationService : IRecommendationService
         }
 
         var now = DateTime.UtcNow;
+        var preferences = await _db.OrderDetails.AsNoTracking()
+            .Where(d => d.Order.UserID == userId && d.Order.Status == OrderStatus.Completed && d.Order.CreatedAt <= now)
+            .GroupBy(d => d.Product.ProductName)
+            .Select(g => new { Name = g.Key, Quantity = g.Sum(d => (long)d.Quantity) })
+            .ToDictionaryAsync(x => x.Name, x => x.Quantity, cancellationToken);
+        var ranked = await RankItemsAsync(preferences, limit, cancellationToken);
+        if (ranked.Count > 0)
+        {
+            if (ranked.Count == limit) return ranked;
+            return ranked.Concat(await GetFallbackAsync(limit, cancellationToken))
+                .DistinctBy(p => p.ProductID).Take(limit).ToList();
+        }
+
         var orders = _db.Orders.AsNoTracking().Where(o => o.UserID == userId &&
             o.Status == OrderStatus.Completed && o.CreatedAt <= now);
         if (await orders.CountAsync(cancellationToken) < _options.MinOrdersForPersonal)
