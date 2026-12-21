@@ -22,6 +22,8 @@ public sealed class ApiClient : IDisposable
         _ownsClient = ownsClient;
     }
 
+    public Uri? BaseAddress => _http.BaseAddress;
+
     public Task<ApiResult<TResponse>> GetAsync<TResponse>(string route, string? accessToken = null, CancellationToken ct = default) =>
         SendAsync<TResponse>(new HttpRequestMessage(HttpMethod.Get, route), accessToken, ct);
 
