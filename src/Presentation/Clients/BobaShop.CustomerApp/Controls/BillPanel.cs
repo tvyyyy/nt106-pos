@@ -8,7 +8,7 @@ namespace BobaShop.CustomerApp.Controls;
 
 internal sealed class BillPanel : Panel
 {
-    private readonly Panel _rows = new() { Dock = DockStyle.Fill, AutoScroll = true };
+    private readonly Panel _rows = new() { AutoScroll = true };
     private readonly Label _count = Caption("");
     private readonly Label _total = Caption("", CustomerFonts.Total, ShopPalette.Highlight);
     private readonly Button _checkout = ActionButton("Thanh toán", true);
@@ -44,7 +44,7 @@ internal sealed class BillPanel : Panel
             if (checkout.ShowDialog(this) == DialogResult.OK) CartService.Current.ClearSelected();
         };
         bottom.Place(_checkout, 16, 104, 280, 48);
-        Controls.AddRange([_rows, top, bottom]);
+        Controls.AddRange([new DarkScrollHost(_rows) { Dock = DockStyle.Fill }, top, bottom]);
     }
 
     internal void RefreshBill()

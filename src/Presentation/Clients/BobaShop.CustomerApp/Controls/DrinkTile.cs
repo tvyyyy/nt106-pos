@@ -6,7 +6,7 @@ using static BobaShop.ClientNetworkLogic.Helpers.UiScale;
 
 namespace BobaShop.CustomerApp.Controls;
 
-internal sealed class DrinkTile : Panel
+internal sealed class DrinkTile : PosCard
 {
     internal MenuProduct Product { get; }
     internal bool Matches;
@@ -28,11 +28,13 @@ internal sealed class DrinkTile : Panel
         Size = new Size(Px(288), Px(324));
         Cursor = Cursors.Hand;
         _price.TextAlign = ContentAlignment.MiddleRight;
-        this.Place(Caption(product.ProductName, CustomerFonts.ProductName, ShopPalette.TextPrimary), 12, 8, 176, 40);
-        this.Place(_price, 188, 8, 88, 40);
+        this.Place(Caption(product.ProductName, CustomerFonts.ProductName, ShopPalette.TextPrimary), 16, 8, 168, 40);
+        this.Place(_price, 184, 8, 88, 40);
         _price.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         Controls[0].Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        this.Place(new PictureBox { Image = _image, SizeMode = PictureBoxSizeMode.Zoom }, 12, 48, 64, 64);
+        var photo = new PictureBox { Image = _image, SizeMode = PictureBoxSizeMode.Zoom, BackColor = ShopPalette.Photo };
+        this.Place(photo, 16, 48, 64, 64);
+        PosShape.Round(photo, ShopPalette.ButtonRadius);
         var description = new DrinkDescription(product.Description ?? category);
         this.Place(description, 88, 48, 188, 32);
         description.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -40,7 +42,7 @@ internal sealed class DrinkTile : Panel
         details.ForeColor = ShopPalette.Highlight;
         details.TextAlign = ContentAlignment.MiddleLeft;
         details.FlatAppearance.BorderSize = 0;
-        this.Place(details, 84, 80, 192, 32);
+        this.Place(details, 88, 80, 184, 32);
         details.Click += (_, _) =>
         {
             using var dialog = new picProduct(Product, _image);
@@ -51,22 +53,23 @@ internal sealed class DrinkTile : Panel
         foreach (Control control in Controls)
             if (control != details) control.Click += (_, _) => Selected?.Invoke();
 
-        this.Place(_options, 8, 120, 272, 196);
+        this.Place(_options, 8, 120, 272, 200);
+        _options.SizeChanged += (_, _) => PosShape.Round(_options, ShopPalette.ButtonRadius);
         _options.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
         _options.BackColor = ShopPalette.BrandDark;
         AddChoices("Cỡ", 8, ["S", "M", "L"], _size, s => _size = s);
-        AddChoices("Đá", 52, ["0%", "50%", "70%", "100%"], _ice, s => _ice = s);
-        AddChoices("Đường", 96, ["0%", "50%", "70%", "100%"], _sugar, s => _sugar = s);
+        AddChoices("Đá", 56, ["0%", "50%", "70%", "100%"], _ice, s => _ice = s);
+        AddChoices("Đường", 104, ["0%", "50%", "70%", "100%"], _sugar, s => _sugar = s);
         var quantity = Caption("1", Medium, ShopPalette.TextPrimary);
         quantity.TextAlign = ContentAlignment.MiddleCenter;
         var minus = ActionButton("−");
         var plus = ActionButton("+");
         minus.Click += (_, _) => { if (_quantity > 1) _quantity--; quantity.Text = _quantity.ToString(); UpdatePrice(); };
         plus.Click += (_, _) => { _quantity++; quantity.Text = _quantity.ToString(); UpdatePrice(); };
-        _options.Place(minus, 8, 148, 32, 36);
-        _options.Place(quantity, 40, 148, 36, 36);
-        _options.Place(plus, 76, 148, 32, 36);
-        _options.Place(_add, 116, 148, 148, 36);
+        _options.Place(minus, 8, 152, 32, 36);
+        _options.Place(quantity, 40, 152, 36, 36);
+        _options.Place(plus, 76, 152, 32, 36);
+        _options.Place(_add, 116, 152, 148, 36);
         _add.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         _add.Click += (_, _) => CartService.Current.AddItem(new CartItem
         {
@@ -102,7 +105,7 @@ internal sealed class DrinkTile : Panel
             {
                 int left = available * i / buttons.Count;
                 int right = available * (i + 1) / buttons.Count;
-                buttons[i].SetBounds(Px(64) + left, Px(y), right - left - Px(2), Px(36));
+                buttons[i].SetBounds(Px(64) + left, Px(y), right - left - Px(8), Px(36));
             }
         };
     }
@@ -111,14 +114,9 @@ internal sealed class DrinkTile : Panel
 
     internal void Expand(bool expanded)
     {
+        if (_options.Visible == expanded && Visible) return;
         _options.Visible = expanded;
         Invalidate();
     }
 
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        base.OnPaint(e);
-        using var pen = new Pen(_options.Visible ? ShopPalette.Highlight : ShopPalette.Divider);
-        e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-    }
 }

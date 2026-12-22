@@ -1,3 +1,4 @@
+using BobaShop.Infrastructure.AI;
 using BobaShop.Persistence;
 using BobaShop.Persistence.Context;
 using BobaShop.Persistence.Seed;
@@ -120,6 +121,8 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddChatProvider(builder.Configuration);
+builder.Services.AddChatLimit();
 var app = builder.Build();
 
 if (!firebaseEnabled)
@@ -175,8 +178,10 @@ app.UseStaticFiles();
 if (app.Environment.IsDevelopment()) app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 app.MapRecommendationEndpoints();
+app.MapChat();
 app.MapHub<BobaShop.WebAPI.Hubs.OrderHub>(BobaShop.Application.Common.Constants.ApiRoutes.Hubs.Orders);
 app.MapHub<BobaShop.WebAPI.Hubs.NotificationHub>(BobaShop.Application.Common.Constants.ApiRoutes.Hubs.Notifications);
 

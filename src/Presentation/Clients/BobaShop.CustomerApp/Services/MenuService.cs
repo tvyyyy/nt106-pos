@@ -10,6 +10,7 @@ namespace BobaShop.CustomerApp.Services;
 /// </summary>
 public sealed class MenuService : IMenuService
 {
+    internal Uri? Server => _apiClient.BaseAddress;
     private readonly ApiClient _apiClient;
 
     public MenuService(ApiClient apiClient)

@@ -2,6 +2,8 @@ namespace BobaShop.Application.Common.Constants;
 
 public static class ApiRoutes
 {
+    public const string Chat = "/api/chat";
+
     public static class Auth
     {
         public const string Base = "/api/auth";

@@ -16,4 +16,7 @@
     <Project Path="src/Presentation/Clients/BobaShop.ClientNetworkLogic/BobaShop.ClientNetworkLogic.csproj" />
     <Project Path="src/Presentation/Clients/BobaShop.CustomerApp/BobaShop.CustomerApp.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BobaShop.Chat.Tests/BobaShop.Chat.Tests.csproj" />
+  </Folder>
 </Solution>
