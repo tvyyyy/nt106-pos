@@ -52,6 +52,7 @@ public sealed class MenuTools(IMenuService menu, IRecommendationService recommen
     {
         var live = (await menu.GetProductsAsync(new ProductQuery(),ct)).Where(p=>p.IsAvailable).ToDictionary(p=>p.ProductID);
         if (productId.HasValue && !live.ContainsKey(productId.Value)) return [];
+        using var elapsed = ChatMetrics.Measure("als","ALS");
         var ids = (await recommendations.GetSuggestionsAsync(productId,8,ct)).Select(x=>x.ProductID);
         return Remember(ids.Where(live.ContainsKey).Select(id=>live[id]));
     }

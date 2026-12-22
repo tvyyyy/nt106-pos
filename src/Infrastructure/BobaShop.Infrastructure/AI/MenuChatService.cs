@@ -64,6 +64,7 @@ public sealed class MenuChatService(IChatClient client, MenuTools tools, ChatSes
             bool local = mode?.Local == true;
             ChatReply Save(string text, int[]? ids)
             {
+                if (ChatMetrics.Current is {} metrics) metrics.Ids = ids ?? [];
                 session.LastIds = ids ?? [];
                 session.History.Enqueue(request);
                 session.History.Enqueue(new(ChatRole.Assistant,text));
@@ -81,7 +82,7 @@ public sealed class MenuChatService(IChatClient client, MenuTools tools, ChatSes
                         // Ask for one position rather than generating a paragraph containing menu facts.
                         // Only reorder candidates already validated against the same price/category constraints.
                         var list = string.Join("\n",selection.Products.Select((p,n)=>$"{n+1}. {p.ProductName} {p.Price:0}"));
-                        var vote = await client.GetResponseAsync([
+                        var vote = await GenerateAsync([
                             new ChatMessage(ChatRole.System,"/no_think Chọn món hợp nhất. Trả đúng một chữ số thứ tự."),
                             new ChatMessage(ChatRole.User,$"{input.Message}\n{list} /no_think")
                         ],new ChatOptions { Temperature=0, MaxOutputTokens=8, ResponseFormat=PositionFormat },ct);
@@ -108,7 +109,7 @@ public sealed class MenuChatService(IChatClient client, MenuTools tools, ChatSes
             for (int step=0; step<5; step++)
             {
                 var options = new ChatOptions { Temperature=0.1f, MaxOutputTokens=local ? 64 : 400, ResponseFormat=local ? LocalFormat : null, Tools=!local && step<4 && calls<4 ? functions : null };
-                var response = await client.GetResponseAsync(messages,options,ct);
+                var response = await GenerateAsync(messages,options,ct);
                 messages.AddRange(response.Messages);
                 var actions = response.Messages.SelectMany(m=>m.Contents).OfType<FunctionCallContent>().ToArray();
                 if (actions.Length==0)
@@ -127,6 +128,12 @@ public sealed class MenuChatService(IChatClient client, MenuTools tools, ChatSes
             throw new InvalidOperationException("Step budget");
         }
         finally { session.Gate.Release(); }
+    }
+
+    private async Task<ChatResponse> GenerateAsync(IEnumerable<ChatMessage> messages, ChatOptions options, CancellationToken ct)
+    {
+        using var elapsed = ChatMetrics.Measure("generation","LLM");
+        return await client.GetResponseAsync(messages,options,ct);
     }
 
     private static readonly ChatResponseFormat PositionFormat = ChatResponseFormat.ForJsonSchema(

@@ -27,7 +27,9 @@ public sealed class MenuIndex(IEmbeddingGenerator<string, Embedding<float>> gene
         {
             var docs = entries.Select(e => e.Doc).Distinct().ToArray();
             var missing = docs.Except(_cache.Keys).ToList();
-            var vectors = await generator.GenerateAsync(missing.Append(query), cancellationToken:ct);
+            GeneratedEmbeddings<Embedding<float>> vectors;
+            using (ChatMetrics.Measure("embedding","RAG"))
+                vectors = await generator.GenerateAsync(missing.Append(query), cancellationToken:ct);
             ct.ThrowIfCancellationRequested();
             var current = _cache.Where(p => docs.Contains(p.Key)).ToDictionary();
             for (int j=0;j<missing.Count;j++) current[missing[j]] = vectors[j].Vector;

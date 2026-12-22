@@ -1,0 +1,79 @@
+{
+  "base": "9c1fc05",
+  "split": "dev",
+  "labels": "provisional",
+  "models": [
+    "qwen3:1.7b",
+    "all-minilm"
+  ],
+  "summary": {
+    "count": 70,
+    "recommendationCases": 64,
+    "askCases": 6,
+    "precision_at_3": 0.39062,
+    "max_possible_p3": 0.71875,
+    "hit_at_3": 0.625,
+    "clarification_recall": 0.0,
+    "fallback_rate": 0.05714,
+    "fallback_errors": {
+      "timeout": 4
+    },
+    "request_ms": {
+      "n": 70,
+      "p50": 2208.485,
+      "p95": 25006.98
+    },
+    "retries_429": 18,
+    "active_stage_ms": {
+      "sql": {
+        "n": 70,
+        "p50": 5.25,
+        "p95": 11.249
+      },
+      "embedding": {
+        "n": 19,
+        "p50": 49.45,
+        "p95": 2100.332
+      },
+      "tasteEmbedding": {
+        "n": 19,
+        "p50": 539.471,
+        "p95": 4537.044
+      },
+      "tasteHead": {
+        "n": 19,
+        "p50": 0.129,
+        "p95": 19.692
+      },
+      "generation": {
+        "n": 47,
+        "p50": 2704.921,
+        "p95": 24999.277
+      },
+      "als": {
+        "n": 26,
+        "p50": 2.861,
+        "p95": 24.32
+      }
+    },
+    "load_ms": {
+      "n": 19,
+      "p50": 150.106,
+      "p95": 170.333
+    },
+    "paths": {
+      "rule+ALS+LLM": 20,
+      "rule+LLM": 8,
+      "rule": 14,
+      "rule+RAG+LLM": 15,
+      "rule+RAG": 3,
+      "rule+ALS": 6,
+      "rule+LLM+fallback": 3,
+      "rule+RAG+LLM+fallback": 1
+    },
+    "price_checked_items": 60,
+    "price_violation_rate": 0.45,
+    "type_checked_items": 94,
+    "type_violation_rate": 0.18085
+  }
+}

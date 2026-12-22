@@ -41,6 +41,7 @@ var recommendationOptions = builder.Configuration.GetSection(RecommendationOptio
 recommendationOptions.Validate();
 builder.Services.AddSingleton(recommendationOptions);
 builder.Services.AddPersistence(connectionString);
+builder.Services.ConfigureDbContext<ApplicationDbContext>(options => options.AddInterceptors(new ChatSqlMetrics()));
 builder.Services.AddInfrastructure(builder.Configuration);
 var jwtSection = builder.Configuration.GetSection("Jwt");
 var jwtSettings = new AuthOptions
@@ -176,6 +177,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 
 if (app.Environment.IsDevelopment()) app.UseCors();
+app.UseChatMetrics();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();

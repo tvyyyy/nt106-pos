@@ -1,0 +1,296 @@
+[
+  {
+    "productID": 3,
+    "productName": "Trà sữa trân châu",
+    "price": 35000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 4,
+    "productName": "Trà sữa matcha",
+    "price": 40000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 5,
+    "productName": "Trà đào cam sả",
+    "price": 38000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 6,
+    "productName": "Trà vải",
+    "price": 36000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 8,
+    "productName": "Trà sữa trân châu đường đen",
+    "price": 35000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 9,
+    "productName": "Trà sữa truyền thống",
+    "price": 30000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 10,
+    "productName": "Hồng trà sữa",
+    "price": 32000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 11,
+    "productName": "Trà sữa khoai môn",
+    "price": 36000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 12,
+    "productName": "Trà sữa Thái xanh",
+    "price": 34000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 13,
+    "productName": "Trà sữa oolong nướng",
+    "price": 38000.0,
+    "categoryID": 1,
+    "categoryName": "Trà sữa"
+  },
+  {
+    "productID": 15,
+    "productName": "Trà vải hoa hồng",
+    "price": 36000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 16,
+    "productName": "Trà dâu tằm",
+    "price": 36000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 17,
+    "productName": "Trà chanh dây",
+    "price": 34000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 18,
+    "productName": "Trà xoài nhiệt đới",
+    "price": 38000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 19,
+    "productName": "Trà ổi hồng",
+    "price": 38000.0,
+    "categoryID": 2,
+    "categoryName": "Trà trái cây"
+  },
+  {
+    "productID": 20,
+    "productName": "Cà phê sữa đá",
+    "price": 29000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 21,
+    "productName": "Cà phê đen đá",
+    "price": 25000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 22,
+    "productName": "Bạc xỉu",
+    "price": 32000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 23,
+    "productName": "Cà phê muối",
+    "price": 35000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 24,
+    "productName": "Cappuccino",
+    "price": 42000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 25,
+    "productName": "Cold brew cam",
+    "price": 45000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 26,
+    "productName": "Americano sữa",
+    "price": 39000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 27,
+    "productName": "Latte",
+    "price": 45000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 28,
+    "productName": "Americano",
+    "price": 35000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 29,
+    "productName": "Cortado",
+    "price": 42000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 30,
+    "productName": "Espresso",
+    "price": 30000.0,
+    "categoryID": 3,
+    "categoryName": "Cà phê"
+  },
+  {
+    "productID": 31,
+    "productName": "Chocolate nóng",
+    "price": 45000.0,
+    "categoryID": 7,
+    "categoryName": "Chocolate & Ca cao"
+  },
+  {
+    "productID": 32,
+    "productName": "Ca cao",
+    "price": 39000.0,
+    "categoryID": 7,
+    "categoryName": "Chocolate & Ca cao"
+  },
+  {
+    "productID": 33,
+    "productName": "Matcha đá xay",
+    "price": 45000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 34,
+    "productName": "Socola đá xay",
+    "price": 45000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 35,
+    "productName": "Cookie & Cream đá xay",
+    "price": 48000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 36,
+    "productName": "Xoài đá xay",
+    "price": 42000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 37,
+    "productName": "Dâu đá xay",
+    "price": 42000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 38,
+    "productName": "Cà phê đá xay",
+    "price": 42000.0,
+    "categoryID": 4,
+    "categoryName": "Đá xay"
+  },
+  {
+    "productID": 39,
+    "productName": "Trà đen",
+    "price": 22000.0,
+    "categoryID": 5,
+    "categoryName": "Trà nguyên bản"
+  },
+  {
+    "productID": 40,
+    "productName": "Trà xanh nhài",
+    "price": 22000.0,
+    "categoryID": 5,
+    "categoryName": "Trà nguyên bản"
+  },
+  {
+    "productID": 41,
+    "productName": "Oolong",
+    "price": 25000.0,
+    "categoryID": 5,
+    "categoryName": "Trà nguyên bản"
+  },
+  {
+    "productID": 43,
+    "productName": "Sữa chua trân châu",
+    "price": 35000.0,
+    "categoryID": 6,
+    "categoryName": "Sữa chua & đặc biệt"
+  },
+  {
+    "productID": 44,
+    "productName": "Sữa chua dâu",
+    "price": 38000.0,
+    "categoryID": 6,
+    "categoryName": "Sữa chua & đặc biệt"
+  },
+  {
+    "productID": 45,
+    "productName": "Sữa tươi trân châu đường đen",
+    "price": 38000.0,
+    "categoryID": 6,
+    "categoryName": "Sữa chua & đặc biệt"
+  },
+  {
+    "productID": 46,
+    "productName": "Yakult đào",
+    "price": 38000.0,
+    "categoryID": 6,
+    "categoryName": "Sữa chua & đặc biệt"
+  },
+  {
+    "productID": 47,
+    "productName": "Sữa chua xoài",
+    "price": 38000.0,
+    "categoryID": 6,
+    "categoryName": "Sữa chua & đặc biệt"
+  }
+]

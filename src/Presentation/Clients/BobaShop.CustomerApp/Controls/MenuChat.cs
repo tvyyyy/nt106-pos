@@ -123,6 +123,9 @@ internal sealed class MenuChat : Panel
         _send.Text = "…";
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         _pending = timeout;
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        string? failure = _api == null ? "offline" : null;
+        bool usedFallback = false;
         try
         {
             string? answer = null;
@@ -134,6 +137,7 @@ internal sealed class MenuChat : Panel
                 {
                     var result = await _api.PostAsync<ChatRequest, ChatReply>(ApiRoutes.Chat,
                         new(_session,query), SessionManager.Current.AccessToken, limit.Token);
+                    if (!result.Success) failure = (int)result.StatusCode == 0 ? "transport" : $"HTTP_{(int)result.StatusCode}";
                     answer = result.StatusCode switch
                     {
                         HttpStatusCode.TooManyRequests => result.Message,
@@ -141,11 +145,12 @@ internal sealed class MenuChat : Panel
                         _ => result.Data?.Text
                     };
                 }
-                catch (OperationCanceledException) when (!timeout.IsCancellationRequested) { }
+                catch (OperationCanceledException) when (!timeout.IsCancellationRequested) { failure = "api_timeout"; }
             }
             timeout.Token.ThrowIfCancellationRequested();
             if (answer == null)
             {
+                usedFallback = true;
                 var term = BobaShop.ClientNetworkLogic.Helpers.SearchText.Normalize(query);
                 answer = System.Text.RegularExpressions.Regex.IsMatch(term, @"thanh phan|di ung|caff?ein|lactose|co sua|khong sua")
                     ? "Mình chưa có dữ liệu xác nhận. Bạn hãy hỏi nhân viên trước khi chọn món."
@@ -156,11 +161,13 @@ internal sealed class MenuChat : Panel
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine(ex);
+            failure = timeout.IsCancellationRequested ? "client_timeout" : ex.GetType().Name;
             if (!IsDisposed) AppendAnswer("Chưa lấy được gợi ý. Bạn thử lại sau nhé.");
         }
         finally
         {
+            if (usedFallback || failure != null)
+                LogFailure(usedFallback, failure ?? "empty_reply", timer.ElapsedMilliseconds);
             _pending = null;
             if (!IsDisposed)
             {
@@ -169,6 +176,23 @@ internal sealed class MenuChat : Panel
                 _send.Enabled = true;
                 if (_open && ContainsFocus) _input.Focus();
             }
+        }
+    }
+
+    private static void LogFailure(bool fallback, string error, long elapsedMs)
+    {
+        try
+        {
+            string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "DrinkPOS", "Logs");
+            Directory.CreateDirectory(folder);
+            var record = new { time = DateTime.UtcNow, fallback, error, elapsedMs };
+            File.AppendAllText(Path.Combine(folder,"chat-client.jsonl"),
+                System.Text.Json.JsonSerializer.Serialize(record) + Environment.NewLine);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            System.Diagnostics.Trace.WriteLine(e.GetType().Name);
         }
     }
 

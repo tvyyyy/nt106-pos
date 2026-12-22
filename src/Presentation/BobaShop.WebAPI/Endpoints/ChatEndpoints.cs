@@ -1,3 +1,5 @@
+using BobaShop.Infrastructure.AI;
+using System.Text.Json;
 using BobaShop.Application.Chat;
 using BobaShop.Application.Common.Constants;
 using BobaShop.Application.Contracts;
@@ -9,6 +11,25 @@ namespace BobaShop.WebAPI.Endpoints;
 
 public static class ChatEndpoints
 {
+    public static void UseChatMetrics(this WebApplication app) =>
+        app.UseWhen(ctx => ctx.Request.Path.Equals(ApiRoutes.Chat,StringComparison.OrdinalIgnoreCase), branch =>
+            branch.Use(async (ctx,next) =>
+            {
+                using var m = new ChatMetrics();
+                var trace = Guid.NewGuid().ToString("N");
+                ctx.Response.Headers["X-Chat-Trace"] = trace;
+                try { await next(); }
+                catch (Exception ex) { m.Error = ex.GetType().Name; throw; }
+                finally
+                {
+                    var status = ctx.RequestAborted.IsCancellationRequested ? 499 : ctx.Response.StatusCode;
+                    if (status>=400 && m.Error==null) m.Error = $"HTTP_{status}";
+                    var record = new { trace, status, paths=m.Paths, totalMs=m.Elapsed, stages=m.Ms,
+                        sqlReads=m.Reads, loadMs=m.LoadMs, error=m.Error, productIds=m.Ids };
+                    app.Logger.LogInformation("ChatMetrics {Record}", JsonSerializer.Serialize(record));
+                }
+            }));
+
     private static string? UserId(HttpContext ctx) =>
         ctx.User.FindFirstValue("sub") ?? ctx.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -39,6 +60,11 @@ public static class ChatEndpoints
             }
             catch (Exception ex) when (!ct.IsCancellationRequested)
             {
+                if (ChatMetrics.Current is {} metrics)
+                {
+                    metrics.Paths.Add("fallback");
+                    metrics.Error = timeout.IsCancellationRequested ? "timeout" : ex.GetType().Name;
+                }
                 app.Logger.LogWarning("Chat unavailable: {Type}", ex.GetType().Name);
                 return Results.Json(ApiResponse<ChatReply>.Fail("Tạm dùng tư vấn dự phòng."), statusCode: 503);
             }
