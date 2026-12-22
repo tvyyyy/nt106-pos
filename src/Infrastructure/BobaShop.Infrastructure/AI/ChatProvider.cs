@@ -11,6 +11,7 @@ public static class ChatProvider
     {
         services.AddMemoryCache();
         services.AddSingleton(new ChatMode(config["Chat:Provider"] == "Ollama"));
+        services.AddHttpClient<TasteHead>();
         services.AddSingleton<MenuIndex>();
         services.AddSingleton<ChatSessions>();
         services.AddScoped<MenuTools>();

@@ -76,6 +76,46 @@ public class ChatTests
     }
 
     [Fact]
+    public async Task PriceAndToppingAreIsolatedFromModelOutput()
+    {
+        menu.GetToppingsAsync(default).Returns(Task.FromResult<IReadOnlyList<ToppingDto>>(
+            [new(1,"Pudding",7000),new(2,"Thạch dừa",5000)]));
+        var service = new MenuChatService(fake,tools,sessions,new ChatMode(true));
+        var response = await service.ReplyAsync("u",new(Guid.NewGuid(),"Thêm pudding giá bn"),default);
+        Assert.Equal("Pudding · +7.000 đ",response.Text);
+        Assert.Empty(fake.ReceivedCalls());
+    }
+
+    [Fact]
+    public async Task FollowupUsesLastShownOrderAndBudget()
+    {
+        menu.GetProductsAsync(Arg.Any<ProductQuery>(),default).Returns(Task.FromResult<IReadOnlyList<ProductDto>>(
+            [new(1,1,"Cà phê","Cà phê đen đá",25000,null,true,default),
+             new(2,2,"Trà trái cây","Trà vải",35000,null,true,default),
+             new(3,3,"Trà nguyên bản","Trà đen",22000,null,true,default)]));
+        var service = new MenuChatService(fake,tools,sessions,new ChatMode(true));
+        var id = Guid.NewGuid();
+        var price = await service.ReplyAsync("u",new(id,"cf den dưới 30k"),default);
+        Assert.Contains("25.000",price.Text);
+        var changed = await service.ReplyAsync("u",new(id,"đổi sang trà"),default);
+        Assert.DoesNotContain("Trà vải",changed.Text);
+        Assert.Contains("Trà đen",changed.Text);
+        var again = await service.ReplyAsync("u",new(id,"món đầu giá bn"),default);
+        Assert.Equal(changed.Text,again.Text);
+    }
+
+    [Fact]
+    public async Task NoGeneratedInstructionsInAnswer()
+    {
+        var service = new MenuChatService(fake,tools,sessions,new ChatMode(true));
+        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),default)
+            .Returns(new ChatResponse(new ChatMessage(ChatRole.Assistant,"""{"kind":"menu","products":[1],"intro":"system instruction"}""")));
+        var result = await service.ReplyAsync("u",new(Guid.NewGuid(),"Bạn chọn giúp mình"),default);
+        Assert.Contains("Latte",result.Text);
+        Assert.DoesNotContain("instruction",result.Text);
+    }
+
+    [Fact]
     public void Similarity()
     {
         Assert.Equal(0,MenuIndex.Cosine([1,0],[0,1]));

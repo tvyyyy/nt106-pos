@@ -135,3 +135,7 @@ Tùy chọn OpenAI dùng Chat:Provider=OpenAI, Chat:Model=gpt-4.1-mini và Chat:
 ### Đánh giá
 
 Chạy dotnet test tests/BobaShop.Chat.Tests. Dùng PowerShell 7 chạy tests/BobaShop.Chat.Tests/evaluate.ps1 với JWT thử nghiệm. Bộ 30 câu trong vietnamese-questions.json chia theo phiên. Đối chiếu thủ công kết quả với /api/products, giá, trạng thái bán, công cụ ALS, tính liên tục của hội thoại và phản hồi từ chối. HTTP 200 không đồng nghĩa trả lời đúng.
+
+### Cách trả lời ở chế độ Ollama
+
+Tra giá, topping, món rẻ nhất, câu hỏi theo thứ tự và các điều kiện xác định được xử lý trực tiếp từ dữ liệu đang bán. Gợi ý tương tự dùng ALS và ưu tiên cùng danh mục. Với câu hỏi khẩu vị, lớp phân loại trong [ml/chat](../ml/chat/README.md) dùng vector Qwen3 cùng điểm khớp mô tả và tìm kiếm ngữ nghĩa. Khi có nhiều ứng viên phù hợp, model có thể chọn vị trí ưu tiên. Không đưa văn bản tự sinh chưa kiểm tra trực tiếp vào giao diện. Câu hỏi còn mơ hồ dùng lựa chọn ID có cấu trúc. Phiên lưu ID theo đúng thứ tự đã hiển thị và ngân sách cho câu hỏi nối tiếp.
