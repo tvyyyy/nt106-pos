@@ -64,6 +64,18 @@ public class ChatTests
     }
 
     [Fact]
+    public async Task LocalModelCannotInventProductsOrPrices()
+    {
+        var service=new MenuChatService(fake,tools,sessions,new ChatMode(true));
+        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),default)
+          .Returns(new ChatResponse(new ChatMessage(ChatRole.Assistant,"""{"kind":"menu","intro":"Latte 1 đ","products":[999],"toppings":[123]}""")));
+        var text=(await service.ReplyAsync("u",new(Guid.NewGuid(),"Latte giá bao nhiêu"),default)).Text;
+        Assert.Contains("Latte · 45.000",text);
+        Assert.DoesNotContain("999",text);
+        Assert.DoesNotContain("1 đ",text);
+    }
+
+    [Fact]
     public void Similarity()
     {
         Assert.Equal(0,MenuIndex.Cosine([1,0],[0,1]));

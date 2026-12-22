@@ -10,6 +10,7 @@ public static class ChatProvider
     public static void AddChatProvider(this IServiceCollection services, IConfiguration config)
     {
         services.AddMemoryCache();
+        services.AddSingleton(new ChatMode(config["Chat:Provider"] == "Ollama"));
         services.AddSingleton<MenuIndex>();
         services.AddSingleton<ChatSessions>();
         services.AddScoped<MenuTools>();
