@@ -142,7 +142,7 @@ namespace BobaShop.AdminApp.Forms.Auth
             Rectangle rightBox = new Rectangle(rect.X + 58, rect.Y, rect.Width - 58, rect.Height);
 
             using (SolidBrush leftBrush = new SolidBrush(Color.FromArgb(225, 227, 223)))
-            using (SolidBrush rightBrush = new SolidBrush(Color.FromArgb(196, 198, 193)))
+            using (SolidBrush rightBrush = new SolidBrush(Color.FromArgb(225, 227, 223)))
             using (SolidBrush iconBrush = new SolidBrush(Color.FromArgb(45, 58, 36)))
             {
                 g.FillRectangle(leftBrush, leftBox);
@@ -183,7 +183,7 @@ namespace BobaShop.AdminApp.Forms.Auth
             if (string.IsNullOrWhiteSpace(txtEmail.Text))
             {
                 txtEmail.Text = "Email ID";
-                txtEmail.ForeColor = Color.FromArgb(80, 84, 78);
+                txtEmail.ForeColor = Color.FromArgb(55, 60, 50);
             }
         }
 
@@ -203,7 +203,7 @@ namespace BobaShop.AdminApp.Forms.Auth
             {
                 txtPassword.UseSystemPasswordChar = false;
                 txtPassword.Text = "Password";
-                txtPassword.ForeColor = Color.FromArgb(80, 84, 78);
+                txtPassword.ForeColor = Color.FromArgb(55, 60, 50);
             }
         }
 

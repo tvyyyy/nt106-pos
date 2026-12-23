@@ -44,10 +44,10 @@
             // 
             // txtEmail (Ô nhập Email ID - Dùng GraphicsUnit.Pixel để không bị DPI làm tràn)
             // 
-            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
+            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(225, 227, 223);
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtEmail.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
+            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(25, 35, 18);
             this.txtEmail.Location = new System.Drawing.Point(278, 294);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(320, 26);
@@ -58,10 +58,10 @@
             // 
             // txtPassword (Ô nhập Password)
             // 
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
+            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(225, 227, 223);
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPassword.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
+            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(25, 35, 18);
             this.txtPassword.Location = new System.Drawing.Point(278, 376);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(320, 26);
