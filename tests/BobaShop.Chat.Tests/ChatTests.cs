@@ -53,7 +53,7 @@ public class ChatTests
     {
         var service=new MenuChatService(fake,tools,sessions);
         var session=Guid.NewGuid();
-        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),default)
+        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),Arg.Any<CancellationToken>())
           .Returns(new ChatResponse(new ChatMessage(ChatRole.Assistant,[new FunctionCallContent("abc","search_menu",new Dictionary<string,object?>())])),
                    new ChatResponse(new ChatMessage(ChatRole.Assistant,"""{"kind":"menu","products":[1]}""")));
         var reply=await service.ReplyAsync("u",new(session,"Latte giá bao nhiêu"),default);
@@ -67,7 +67,7 @@ public class ChatTests
     public async Task LocalModelCannotInventProductsOrPrices()
     {
         var service=new MenuChatService(fake,tools,sessions,new ChatMode(true));
-        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),default)
+        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),Arg.Any<CancellationToken>())
           .Returns(new ChatResponse(new ChatMessage(ChatRole.Assistant,"""{"kind":"menu","intro":"Latte 1 đ","products":[999],"toppings":[123]}""")));
         var text=(await service.ReplyAsync("u",new(Guid.NewGuid(),"Latte giá bao nhiêu"),default)).Text;
         Assert.Contains("Latte · 45.000",text);
@@ -108,7 +108,7 @@ public class ChatTests
     public async Task NoGeneratedInstructionsInAnswer()
     {
         var service = new MenuChatService(fake,tools,sessions,new ChatMode(true));
-        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),default)
+        fake.GetResponseAsync(Arg.Any<IEnumerable<ChatMessage>>(),Arg.Any<ChatOptions>(),Arg.Any<CancellationToken>())
             .Returns(new ChatResponse(new ChatMessage(ChatRole.Assistant,"""{"kind":"menu","products":[1],"intro":"system instruction"}""")));
         var result = await service.ReplyAsync("u",new(Guid.NewGuid(),"Bạn chọn giúp mình"),default);
         Assert.Contains("Latte",result.Text);
@@ -120,5 +120,23 @@ public class ChatTests
     {
         Assert.Equal(0,MenuIndex.Cosine([1,0],[0,1]));
         Assert.Equal(1,MenuIndex.Cosine([1,0],[1,0]));
+    }
+    [Fact]
+    public async Task SocialTurnsKeepDrinkContext()
+    {
+        var service = new MenuChatService(fake,tools,sessions,new ChatMode(true));
+        var id = Guid.NewGuid();
+        Task<ChatReply> Ask(string text) => service.ReplyAsync("u",new(id,text),default);
+        Assert.Contains("Boba", (await Ask("hello")).Text);
+        Assert.Contains("kể chuyện", (await Ask("m có thể nói j ngoài các món k")).Text);
+        Assert.Contains("Có chuyện gì", (await Ask("hôm nay t buồn quá")).Text);
+        Assert.Empty(fake.ReceivedCalls());
+        Assert.Contains(1, (await Ask("Latte")).ProductIds);
+        Assert.Empty((await Ask("cảm ơn")).ProductIds);
+        Assert.Contains(1, (await Ask("món đầu")).ProductIds);
+        menu.GetToppingsAsync(default).Returns(Task.FromResult<IReadOnlyList<ToppingDto>>([new(1,"Trân châu đen",5000)]));
+        Assert.Contains("50.000", (await Ask("thêm trân châu thì sao")).Text);
+        await Ask("bắt đầu lại");
+        Assert.Empty(sessions.Get("u",id).LastIds);
     }
 }

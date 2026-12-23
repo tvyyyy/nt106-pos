@@ -25,7 +25,7 @@ public static class ChatEndpoints
                     var status = ctx.RequestAborted.IsCancellationRequested ? 499 : ctx.Response.StatusCode;
                     if (status>=400 && m.Error==null) m.Error = $"HTTP_{status}";
                     var record = new { trace, status, paths=m.Paths, totalMs=m.Elapsed, stages=m.Ms,
-                        sqlReads=m.Reads, loadMs=m.LoadMs, error=m.Error, productIds=m.Ids };
+                        slots=m.Slots, sqlReads=m.Reads, loadMs=m.LoadMs, error=m.Error, productIds=m.Ids };
                     app.Logger.LogInformation("ChatMetrics {Record}", JsonSerializer.Serialize(record));
                 }
             }));

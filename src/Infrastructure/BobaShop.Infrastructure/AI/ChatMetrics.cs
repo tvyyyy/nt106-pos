@@ -16,6 +16,7 @@ public sealed class ChatMetrics : IDisposable
     public readonly HashSet<string> Paths = ["rule"];
     public Dictionary<string,double> Ms { get; } = new()
         { ["sql"]=0, ["embedding"]=0, ["tasteEmbedding"]=0, ["tasteHead"]=0, ["generation"]=0, ["als"]=0 };
+    public object? Slots { get; set; }
     public int Reads { get; set; }
     public double? LoadMs { get; set; }
     public string? Error { get; set; }

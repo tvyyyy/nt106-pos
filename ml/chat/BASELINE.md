@@ -49,3 +49,29 @@ changes to prompts, conversation structure, models or menu.
   Native Qwen embedding load_duration is converted from ns to ms. Null means
   unavailable, including OpenAI-compatible calls. Do not sum stage durations.
   Client fallback exceptions are recorded in %LOCALAPPDATA%/DrinkPOS/Logs/chat-client.jsonl.
+
+## Step 1a · dev only
+
+The 70 dev labels were approved without edits. Compare two complete runs using
+their own API logs. Keep the CSV and interactive HTML next to private logs.
+
+    python ml/chat/audit_dev.py before.jsonl before.log before.csv
+    python ml/chat/audit_dev.py after.jsonl after.log after.csv before.csv
+
+The last command also writes after.html. A regression is a lost Hit@3 or a
+missed required clarification. Check decreases in the number of acceptable
+items separately. The original API did not log slots. Before-slot values
+are a reconstruction of common legacy parser rules, not observed state.
+After-slot values are from ChatMetrics. Error tags are diagnostic hypotheses.
+The expected constraints are the approved price/category/ID fields. The
+dataset does not independently annotate every excluded flavor.
+
+Prices are in VND. A lone approximate amount uses ±10%, an explicit interval
+includes both limits, and strict comparisons exclude equality. For a vague
+high/low preference the rule takes the highest/lowest 10% of eligible items
+rounded up, including ties, and displays at most three. Superlatives select
+the extreme price only. These preferences do not overwrite the next turn's
+numeric budget. The generator deadline is 8 seconds per call. A timed-out
+vote preserves the already filtered candidates, records error=timeout and
+path=rule-timeout, and returns HTTP 200. Count these separately from HTTP 503
+client fallback. The overall API timeout is unchanged.

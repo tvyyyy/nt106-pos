@@ -7,6 +7,7 @@ namespace BobaShop.Infrastructure.AI;
 
 public sealed class MenuTools(IMenuService menu, IRecommendationService recommendations, MenuIndex index)
 {
+    internal DrinkSlots? Constraints { get; set; }
     public Dictionary<int,ProductDto> Products { get; } = [];
     public Dictionary<int,ToppingDto> Extras { get; } = [];
 
@@ -20,7 +21,7 @@ public sealed class MenuTools(IMenuService menu, IRecommendationService recommen
 
     private ProductDto[] Remember(IEnumerable<ProductDto> items)
     {
-        var valid = items.Where(x=>x.IsAvailable).ToArray();
+        var valid = items.Where(x=>x.IsAvailable && Constraints?.Accept(x)!=false).ToArray();
         foreach(var p in valid) Products[p.ProductID] = p;
         return valid;
     }
@@ -34,7 +35,7 @@ public sealed class MenuTools(IMenuService menu, IRecommendationService recommen
             var exact = items.Where(p=>p.ProductName.Contains(keyword,StringComparison.OrdinalIgnoreCase)).ToArray();
             ranked = exact.Length > 0 ? exact : await index.RankAsync(items,keyword,ct);
         }
-        return Remember(ranked.Where(p=>(categoryId==null || p.CategoryID==categoryId)
+        return Remember(ranked.Where(p=>Constraints?.Accept(p)!=false && (categoryId==null || p.CategoryID==categoryId)
             && (maxPrice==null || p.Price<=maxPrice)).Take(string.IsNullOrWhiteSpace(keyword)?50:10));
     }
 
@@ -46,6 +47,12 @@ public sealed class MenuTools(IMenuService menu, IRecommendationService recommen
         var items = await menu.GetToppingsAsync(ct);
         foreach(var t in items) Extras[t.ToppingID] = t;
         return items.ToArray();
+    }
+
+    internal async Task<ProductDto[]> Popular(CancellationToken ct)
+    {
+        var ranked = await recommendations.GetPopularAsync(topN: 20, cancellationToken: ct);
+        return Remember(ranked.Where(x => Products.ContainsKey(x.ProductID)).Select(x => Products[x.ProductID]).ToArray());
     }
 
     public async Task<ProductDto[]> Suggestions(CancellationToken ct, int? productId=null)
