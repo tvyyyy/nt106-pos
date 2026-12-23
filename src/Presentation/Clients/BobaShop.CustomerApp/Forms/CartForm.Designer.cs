@@ -57,7 +57,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlBanner
             // 
-            pnlBanner.BackColor = Color.FromArgb(221, 238, 209);
+            pnlBanner.BackColor = ShopPalette.BrandDark;
             pnlBanner.Controls.Add(lblSubTitle);
             pnlBanner.Controls.Add(lblTitle);
             pnlBanner.Dock = DockStyle.Top;
@@ -70,9 +70,9 @@ namespace BobaShop.CustomerApp.Forms
             // lblSubTitle
             // 
             lblSubTitle.AutoSize = true;
-            lblSubTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblSubTitle.ForeColor = Color.FromArgb(65, 105, 58);
-            lblSubTitle.Location = new Point(79, 76);
+            lblSubTitle.Font = CustomerFonts.Body;
+            lblSubTitle.ForeColor = ShopPalette.TextSecondary;
+            lblSubTitle.Location = new Point(44, 88);
             lblSubTitle.Margin = new Padding(4, 0, 4, 0);
             lblSubTitle.Name = "lblSubTitle";
             lblSubTitle.Size = new Size(351, 30);
@@ -82,9 +82,9 @@ namespace BobaShop.CustomerApp.Forms
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(22F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = Color.FromArgb(38, 78, 35);
-            lblTitle.Location = new Point(79, 13);
+            lblTitle.Font = CustomerFonts.Display;
+            lblTitle.ForeColor = ShopPalette.TextPrimary;
+            lblTitle.Location = new Point(40, 4);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(212, 60);
@@ -93,7 +93,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlTableHeader
             // 
-            pnlTableHeader.BackColor = Color.FromArgb(74, 124, 68);
+            pnlTableHeader.BackColor = ShopPalette.BrandDark;
             pnlTableHeader.Controls.Add(lblColAction);
             pnlTableHeader.Controls.Add(lblColTotal);
             pnlTableHeader.Controls.Add(lblColPrice);
@@ -109,8 +109,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColAction
             // 
-            lblColAction.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblColAction.ForeColor = Color.White;
+            lblColAction.Font = CustomerFonts.BodyBold;
+            lblColAction.ForeColor = ShopPalette.OnPrimary;
             lblColAction.Location = new Point(1144, 0);
             lblColAction.Margin = new Padding(4, 0, 4, 0);
             lblColAction.Name = "lblColAction";
@@ -121,8 +121,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColTotal
             // 
-            lblColTotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblColTotal.ForeColor = Color.White;
+            lblColTotal.Font = CustomerFonts.Total;
+            lblColTotal.ForeColor = ShopPalette.OnPrimary;
             lblColTotal.Location = new Point(956, 0);
             lblColTotal.Margin = new Padding(4, 0, 4, 0);
             lblColTotal.Name = "lblColTotal";
@@ -133,8 +133,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColPrice
             // 
-            lblColPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
-            lblColPrice.ForeColor = Color.White;
+            lblColPrice.Font = CustomerFonts.Price;
+            lblColPrice.ForeColor = ShopPalette.OnPrimary;
             lblColPrice.Location = new Point(781, 0);
             lblColPrice.Margin = new Padding(4, 0, 4, 0);
             lblColPrice.Name = "lblColPrice";
@@ -145,8 +145,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColQty
             // 
-            lblColQty.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblColQty.ForeColor = Color.White;
+            lblColQty.Font = CustomerFonts.BodyBold;
+            lblColQty.ForeColor = ShopPalette.OnPrimary;
             lblColQty.Location = new Point(598, 0);
             lblColQty.Margin = new Padding(4, 0, 4, 0);
             lblColQty.Name = "lblColQty";
@@ -157,8 +157,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColOption
             // 
-            lblColOption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblColOption.ForeColor = Color.White;
+            lblColOption.Font = CustomerFonts.BodyBold;
+            lblColOption.ForeColor = ShopPalette.OnPrimary;
             lblColOption.Location = new Point(210, 0);
             lblColOption.Margin = new Padding(4, 0, 4, 0);
             lblColOption.Name = "lblColOption";
@@ -169,8 +169,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblColProduct
             // 
-            lblColProduct.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblColProduct.ForeColor = Color.White;
+            lblColProduct.Font = CustomerFonts.BodyBold;
+            lblColProduct.ForeColor = ShopPalette.OnPrimary;
             lblColProduct.Location = new Point(69, 0);
             lblColProduct.Margin = new Padding(4, 0, 4, 0);
             lblColProduct.Name = "lblColProduct";
@@ -194,7 +194,7 @@ namespace BobaShop.CustomerApp.Forms
             // flpCartItems
             // 
             flpCartItems.AutoScroll = true;
-            flpCartItems.BackColor = Color.White;
+            flpCartItems.BackColor = ShopPalette.Surface;
             flpCartItems.FlowDirection = FlowDirection.TopDown;
             flpCartItems.Location = new Point(40, 210);
             flpCartItems.Margin = new Padding(4, 4, 4, 4);
@@ -205,7 +205,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // pnlNoteCard
             // 
-            pnlNoteCard.BackColor = Color.FromArgb(228, 241, 217);
+            pnlNoteCard.BackColor = ShopPalette.Surface;
             pnlNoteCard.Controls.Add(txtOrderNote);
             pnlNoteCard.Controls.Add(lblNoteHeader);
             pnlNoteCard.Location = new Point(40, 538);
@@ -216,8 +216,10 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // txtOrderNote
             // 
+            txtOrderNote.BackColor = ShopPalette.BrandDark;
+            txtOrderNote.ForeColor = ShopPalette.TextPrimary;
             txtOrderNote.BorderStyle = BorderStyle.FixedSingle;
-            txtOrderNote.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtOrderNote.Font = CustomerFonts.Body;
             txtOrderNote.Location = new Point(20, 58);
             txtOrderNote.Margin = new Padding(4, 4, 4, 4);
             txtOrderNote.Multiline = true;
@@ -229,18 +231,18 @@ namespace BobaShop.CustomerApp.Forms
             // lblNoteHeader
             // 
             lblNoteHeader.AutoSize = true;
-            lblNoteHeader.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNoteHeader.ForeColor = Color.FromArgb(38, 78, 35);
+            lblNoteHeader.Font = CustomerFonts.BodyBold;
+            lblNoteHeader.ForeColor = ShopPalette.TextPrimary;
             lblNoteHeader.Location = new Point(20, 15);
             lblNoteHeader.Margin = new Padding(4, 0, 4, 0);
             lblNoteHeader.Name = "lblNoteHeader";
             lblNoteHeader.Size = new Size(231, 30);
             lblNoteHeader.TabIndex = 0;
-            lblNoteHeader.Text = "✎  Ghi chú đơn hàng";
+            lblNoteHeader.Text = "Ghi chú đơn hàng";
             // 
             // pnlSummaryCard
             // 
-            pnlSummaryCard.BackColor = Color.FromArgb(228, 241, 217);
+            pnlSummaryCard.BackColor = ShopPalette.Surface;
             pnlSummaryCard.Controls.Add(lblVoucherStatus);
             pnlSummaryCard.Controls.Add(btnApplyVoucher);
             pnlSummaryCard.Controls.Add(txtVoucherCode);
@@ -261,8 +263,8 @@ namespace BobaShop.CustomerApp.Forms
             // lblVoucherStatus
             // 
             lblVoucherStatus.AutoSize = true;
-            lblVoucherStatus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblVoucherStatus.ForeColor = Color.FromArgb(65, 115, 58);
+            lblVoucherStatus.Font = CustomerFonts.Caption;
+            lblVoucherStatus.ForeColor = ShopPalette.TextSecondary;
             lblVoucherStatus.Location = new Point(178, 58);
             lblVoucherStatus.Margin = new Padding(4, 0, 4, 0);
             lblVoucherStatus.Name = "lblVoucherStatus";
@@ -271,13 +273,13 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // btnApplyVoucher
             // 
-            btnApplyVoucher.BackColor = Color.FromArgb(74, 124, 68);
+            btnApplyVoucher.BackColor = ShopPalette.Primary;
             btnApplyVoucher.BorderRadius = 10;
             btnApplyVoucher.Cursor = Cursors.Hand;
             btnApplyVoucher.FlatAppearance.BorderSize = 0;
             btnApplyVoucher.FlatStyle = FlatStyle.Flat;
-            btnApplyVoucher.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnApplyVoucher.ForeColor = Color.White;
+            btnApplyVoucher.Font = CustomerFonts.Button;
+            btnApplyVoucher.ForeColor = ShopPalette.OnPrimary;
             btnApplyVoucher.Location = new Point(515, 14);
             btnApplyVoucher.Margin = new Padding(4, 4, 4, 4);
             btnApplyVoucher.Name = "btnApplyVoucher";
@@ -288,8 +290,10 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // txtVoucherCode
             // 
+            txtVoucherCode.BackColor = ShopPalette.BrandDark;
+            txtVoucherCode.ForeColor = ShopPalette.TextPrimary;
             txtVoucherCode.BorderStyle = BorderStyle.FixedSingle;
-            txtVoucherCode.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtVoucherCode.Font = CustomerFonts.Body;
             txtVoucherCode.Location = new Point(178, 15);
             txtVoucherCode.Margin = new Padding(4, 4, 4, 4);
             txtVoucherCode.Name = "txtVoucherCode";
@@ -300,20 +304,20 @@ namespace BobaShop.CustomerApp.Forms
             // lblVoucherTitle
             // 
             lblVoucherTitle.AutoSize = true;
-            lblVoucherTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblVoucherTitle.ForeColor = Color.FromArgb(38, 78, 35);
+            lblVoucherTitle.Font = CustomerFonts.BodyBold;
+            lblVoucherTitle.ForeColor = ShopPalette.TextPrimary;
             lblVoucherTitle.Location = new Point(22, 19);
             lblVoucherTitle.Margin = new Padding(4, 0, 4, 0);
             lblVoucherTitle.Name = "lblVoucherTitle";
             lblVoucherTitle.Size = new Size(148, 28);
             lblVoucherTitle.TabIndex = 7;
-            lblVoucherTitle.Text = "🎟 Mã ưu đãi:";
+            lblVoucherTitle.Text = "Mã ưu đãi:";
             // 
             // lblFinalTotal
             // 
-            lblFinalTotal.BackColor = Color.FromArgb(62, 112, 56);
-            lblFinalTotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblFinalTotal.ForeColor = Color.White;
+            lblFinalTotal.BackColor = ShopPalette.BrandDark;
+            lblFinalTotal.Font = CustomerFonts.Total;
+            lblFinalTotal.ForeColor = ShopPalette.OnPrimary;
             lblFinalTotal.Location = new Point(394, 158);
             lblFinalTotal.Margin = new Padding(4, 0, 4, 0);
             lblFinalTotal.Name = "lblFinalTotal";
@@ -325,18 +329,18 @@ namespace BobaShop.CustomerApp.Forms
             // lblFinalTitle
             // 
             lblFinalTitle.AutoSize = true;
-            lblFinalTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(11F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFinalTitle.ForeColor = Color.FromArgb(38, 78, 35);
+            lblFinalTitle.Font = CustomerFonts.BodyBold;
+            lblFinalTitle.ForeColor = ShopPalette.TextPrimary;
             lblFinalTitle.Location = new Point(22, 165);
             lblFinalTitle.Margin = new Padding(4, 0, 4, 0);
             lblFinalTitle.Name = "lblFinalTitle";
             lblFinalTitle.Size = new Size(291, 30);
             lblFinalTitle.TabIndex = 5;
-            lblFinalTitle.Text = "💳  Thành tiền thanh toán:";
+            lblFinalTitle.Text = "Tổng thanh toán";
             // 
             // pnlSummaryLine
             // 
-            pnlSummaryLine.BackColor = Color.FromArgb(190, 214, 178);
+            pnlSummaryLine.BackColor = ShopPalette.Divider;
             pnlSummaryLine.Location = new Point(22, 148);
             pnlSummaryLine.Margin = new Padding(4, 4, 4, 4);
             pnlSummaryLine.Name = "pnlSummaryLine";
@@ -345,8 +349,8 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblDiscount
             // 
-            lblDiscount.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDiscount.ForeColor = Color.FromArgb(180, 60, 50);
+            lblDiscount.Font = CustomerFonts.BodyBold;
+            lblDiscount.ForeColor = ShopPalette.Error;
             lblDiscount.Location = new Point(400, 112);
             lblDiscount.Margin = new Padding(4, 0, 4, 0);
             lblDiscount.Name = "lblDiscount";
@@ -358,19 +362,19 @@ namespace BobaShop.CustomerApp.Forms
             // lblDiscountTitle
             // 
             lblDiscountTitle.AutoSize = true;
-            lblDiscountTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDiscountTitle.ForeColor = Color.FromArgb(55, 88, 50);
+            lblDiscountTitle.Font = CustomerFonts.BodyBold;
+            lblDiscountTitle.ForeColor = ShopPalette.TextSecondary;
             lblDiscountTitle.Location = new Point(22, 112);
             lblDiscountTitle.Margin = new Padding(4, 0, 4, 0);
             lblDiscountTitle.Name = "lblDiscountTitle";
             lblDiscountTitle.Size = new Size(145, 30);
             lblDiscountTitle.TabIndex = 2;
-            lblDiscountTitle.Text = "🎁  Giảm giá:";
+            lblDiscountTitle.Text = "Giảm giá:";
             // 
             // lblSubtotal
             // 
-            lblSubtotal.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblSubtotal.ForeColor = Color.FromArgb(38, 78, 35);
+            lblSubtotal.Font = CustomerFonts.Total;
+            lblSubtotal.ForeColor = ShopPalette.TextPrimary;
             lblSubtotal.Location = new Point(388, 78);
             lblSubtotal.Margin = new Padding(4, 0, 4, 0);
             lblSubtotal.Name = "lblSubtotal";
@@ -382,71 +386,71 @@ namespace BobaShop.CustomerApp.Forms
             // lblSubtotalTitle
             // 
             lblSubtotalTitle.AutoSize = true;
-            lblSubtotalTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblSubtotalTitle.ForeColor = Color.FromArgb(55, 88, 50);
+            lblSubtotalTitle.Font = CustomerFonts.Total;
+            lblSubtotalTitle.ForeColor = ShopPalette.TextSecondary;
             lblSubtotalTitle.Location = new Point(22, 80);
             lblSubtotalTitle.Margin = new Padding(4, 0, 4, 0);
             lblSubtotalTitle.Name = "lblSubtotalTitle";
             lblSubtotalTitle.Size = new Size(212, 30);
             lblSubtotalTitle.TabIndex = 0;
-            lblSubtotalTitle.Text = "🏷  Tổng tiền hàng:";
+            lblSubtotalTitle.Text = "Tổng tiền hàng:";
             // 
             // btnClearCart
             // 
-            btnClearCart.BackColor = Color.FromArgb(228, 241, 217);
+            btnClearCart.BackColor = ShopPalette.Surface;
             btnClearCart.BorderRadius = 22;
             btnClearCart.Cursor = Cursors.Hand;
-            btnClearCart.FlatAppearance.BorderColor = Color.FromArgb(145, 180, 130);
+            btnClearCart.FlatAppearance.BorderColor = ShopPalette.InputBorder;
             btnClearCart.FlatStyle = FlatStyle.Flat;
-            btnClearCart.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnClearCart.ForeColor = Color.FromArgb(38, 78, 35);
+            btnClearCart.Font = CustomerFonts.Button;
+            btnClearCart.ForeColor = ShopPalette.TextPrimary;
             btnClearCart.Location = new Point(138, 778);
             btnClearCart.Margin = new Padding(4, 4, 4, 4);
             btnClearCart.Name = "btnClearCart";
             btnClearCart.Size = new Size(294, 62);
             btnClearCart.TabIndex = 5;
-            btnClearCart.Text = "🗑  Xóa giỏ hàng";
+            btnClearCart.Text = "Xóa giỏ hàng";
             btnClearCart.UseVisualStyleBackColor = false;
             // 
             // btnUpdateCart
             // 
-            btnUpdateCart.BackColor = Color.FromArgb(228, 241, 217);
+            btnUpdateCart.BackColor = ShopPalette.Surface;
             btnUpdateCart.BorderRadius = 22;
             btnUpdateCart.Cursor = Cursors.Hand;
-            btnUpdateCart.FlatAppearance.BorderColor = Color.FromArgb(145, 180, 130);
+            btnUpdateCart.FlatAppearance.BorderColor = ShopPalette.InputBorder;
             btnUpdateCart.FlatStyle = FlatStyle.Flat;
-            btnUpdateCart.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnUpdateCart.ForeColor = Color.FromArgb(38, 78, 35);
+            btnUpdateCart.Font = CustomerFonts.Button;
+            btnUpdateCart.ForeColor = ShopPalette.TextPrimary;
             btnUpdateCart.Location = new Point(531, 778);
             btnUpdateCart.Margin = new Padding(4, 4, 4, 4);
             btnUpdateCart.Name = "btnUpdateCart";
             btnUpdateCart.Size = new Size(319, 62);
             btnUpdateCart.TabIndex = 6;
-            btnUpdateCart.Text = "↻  Tiếp tục chọn món";
+            btnUpdateCart.Text = "Tiếp tục chọn món";
             btnUpdateCart.UseVisualStyleBackColor = false;
             // 
             // btnCheckout
             // 
-            btnCheckout.BackColor = Color.FromArgb(58, 108, 52);
+            btnCheckout.BackColor = ShopPalette.Primary;
             btnCheckout.BorderRadius = 22;
             btnCheckout.Cursor = Cursors.Hand;
             btnCheckout.FlatAppearance.BorderSize = 0;
             btnCheckout.FlatStyle = FlatStyle.Flat;
-            btnCheckout.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnCheckout.ForeColor = Color.White;
+            btnCheckout.Font = CustomerFonts.Button;
+            btnCheckout.ForeColor = ShopPalette.OnPrimary;
             btnCheckout.Location = new Point(956, 778);
             btnCheckout.Margin = new Padding(4, 4, 4, 4);
             btnCheckout.Name = "btnCheckout";
             btnCheckout.Size = new Size(344, 62);
             btnCheckout.TabIndex = 7;
-            btnCheckout.Text = "💳  Thanh toán  ➔";
+            btnCheckout.Text = "Thanh toán";
             btnCheckout.UseVisualStyleBackColor = false;
             // 
             // CartForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(239, 247, 232);
+            BackColor = ShopPalette.Background;
             ClientSize = new Size(1388, 862);
             Controls.Add(btnCheckout);
             Controls.Add(btnUpdateCart);
@@ -461,7 +465,7 @@ namespace BobaShop.CustomerApp.Forms
             MaximizeBox = false;
             Name = "CartForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Giỏ hàng - Drink Management POS";
+            Text = "Giỏ hàng - BobaShop";
             pnlBanner.ResumeLayout(false);
             pnlBanner.PerformLayout();
             pnlTableHeader.ResumeLayout(false);

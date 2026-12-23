@@ -46,7 +46,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             // picProduct
             // 
-            picProduct.BackColor = Color.FromArgb(245, 248, 242);
+            picProduct.BackColor = ShopPalette.Photo;
             picProduct.Location = new Point(62, 13);
             picProduct.Name = "picProduct";
             picProduct.Size = new Size(84, 84);
@@ -56,19 +56,20 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblProductName
             // 
-            lblProductName.AutoSize = true;
-            lblProductName.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.ProductName;
-            lblProductName.ForeColor = Color.FromArgb(46, 79, 43);
+            lblProductName.AutoEllipsis = true;
+            lblProductName.Font = CustomerFonts.ProductName;
+            lblProductName.ForeColor = ShopPalette.TextPrimary;
             lblProductName.Location = new Point(168, 12);
             lblProductName.Name = "lblProductName";
-            lblProductName.Size = new Size(165, 25);
+            lblProductName.Size = new Size(295, 27);
             lblProductName.TabIndex = 2;
             lblProductName.Text = "Trà Sữa Trân Châu";
             // 
             // lblOptions
             // 
-            lblOptions.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Description;
-            lblOptions.ForeColor = Color.FromArgb(95, 108, 92);
+            lblOptions.AutoEllipsis = true;
+            lblOptions.Font = CustomerFonts.Description;
+            lblOptions.ForeColor = ShopPalette.TextSecondary;
             lblOptions.Location = new Point(168, 40);
             lblOptions.Name = "lblOptions";
             lblOptions.Size = new Size(295, 62);
@@ -77,13 +78,13 @@ namespace BobaShop.CustomerApp.Services
             // 
             // btnMinus
             // 
-            btnMinus.BackColor = Color.FromArgb(92, 138, 71);
+            btnMinus.BackColor = ShopPalette.Primary;
             btnMinus.BorderRadius = 16;
             btnMinus.Cursor = Cursors.Hand;
             btnMinus.FlatAppearance.BorderSize = 0;
             btnMinus.FlatStyle = FlatStyle.Flat;
-            btnMinus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnMinus.ForeColor = Color.White;
+            btnMinus.Font = CustomerFonts.Button;
+            btnMinus.ForeColor = ShopPalette.OnPrimary;
             btnMinus.Location = new Point(478, 38);
             btnMinus.Name = "btnMinus";
             btnMinus.Size = new Size(34, 34);
@@ -93,10 +94,10 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblQuantity
             // 
-            lblQuantity.BackColor = Color.FromArgb(245, 248, 242);
+            lblQuantity.BackColor = ShopPalette.BrandDark;
             lblQuantity.BorderStyle = BorderStyle.FixedSingle;
-            lblQuantity.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblQuantity.ForeColor = Color.FromArgb(46, 79, 43);
+            lblQuantity.Font = CustomerFonts.BodyBold;
+            lblQuantity.ForeColor = ShopPalette.TextPrimary;
             lblQuantity.Location = new Point(518, 38);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(42, 34);
@@ -106,13 +107,13 @@ namespace BobaShop.CustomerApp.Services
             // 
             // btnPlus
             // 
-            btnPlus.BackColor = Color.FromArgb(92, 138, 71);
+            btnPlus.BackColor = ShopPalette.Primary;
             btnPlus.BorderRadius = 16;
             btnPlus.Cursor = Cursors.Hand;
             btnPlus.FlatAppearance.BorderSize = 0;
             btnPlus.FlatStyle = FlatStyle.Flat;
-            btnPlus.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnPlus.ForeColor = Color.White;
+            btnPlus.Font = CustomerFonts.Button;
+            btnPlus.ForeColor = ShopPalette.OnPrimary;
             btnPlus.Location = new Point(566, 38);
             btnPlus.Name = "btnPlus";
             btnPlus.Size = new Size(34, 34);
@@ -122,8 +123,8 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblUnitPrice
             // 
-            lblUnitPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Price;
-            lblUnitPrice.ForeColor = Color.FromArgb(65, 83, 62);
+            lblUnitPrice.Font = CustomerFonts.Price;
+            lblUnitPrice.ForeColor = ShopPalette.TextSecondary;
             lblUnitPrice.Location = new Point(625, 38);
             lblUnitPrice.Name = "lblUnitPrice";
             lblUnitPrice.Size = new Size(125, 34);
@@ -133,8 +134,8 @@ namespace BobaShop.CustomerApp.Services
             // 
             // lblTotalPrice
             // 
-            lblTotalPrice.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblTotalPrice.ForeColor = Color.FromArgb(46, 107, 46);
+            lblTotalPrice.Font = CustomerFonts.Total;
+            lblTotalPrice.ForeColor = ShopPalette.TextPrimary;
             lblTotalPrice.Location = new Point(765, 38);
             lblTotalPrice.Name = "lblTotalPrice";
             lblTotalPrice.Size = new Size(140, 34);
@@ -144,13 +145,13 @@ namespace BobaShop.CustomerApp.Services
             // 
             // btnDelete
             // 
-            btnDelete.BackColor = Color.FromArgb(236, 244, 230);
+            btnDelete.BackColor = ShopPalette.BrandDark;
             btnDelete.BorderRadius = 18;
             btnDelete.Cursor = Cursors.Hand;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnDelete.ForeColor = Color.FromArgb(180, 60, 50);
+            btnDelete.Font = CustomerFonts.Button;
+            btnDelete.ForeColor = ShopPalette.Error;
             btnDelete.Location = new Point(942, 36);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(38, 38);
@@ -160,7 +161,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             // pnlBottomLine
             // 
-            pnlBottomLine.BackColor = Color.FromArgb(224, 235, 218);
+            pnlBottomLine.BackColor = ShopPalette.Divider;
             pnlBottomLine.Dock = DockStyle.Bottom;
             pnlBottomLine.Location = new Point(0, 109);
             pnlBottomLine.Name = "pnlBottomLine";
@@ -171,7 +172,7 @@ namespace BobaShop.CustomerApp.Services
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
+            BackColor = ShopPalette.Surface;
             Controls.Add(pnlBottomLine);
             Controls.Add(btnDelete);
             Controls.Add(lblTotalPrice);

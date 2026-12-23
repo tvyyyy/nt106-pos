@@ -28,7 +28,6 @@ namespace BobaShop.CustomerApp.Forms
             InitializeComponent();
             OrderDialogLayout.Configure(this);
             Load += (_, _) => RenderCartItems();
-            Shown += (_, _) => RenderCartItems();
             chkSelectAll.CheckedChanged += ChkSelectAll_CheckedChanged;
             btnApplyVoucher.Click += async (_, _) => await ApplyVoucherAsync();
             btnClearCart.Click += BtnClearCart_Click;
@@ -39,8 +38,8 @@ namespace BobaShop.CustomerApp.Forms
         private void RenderCartItems()
         {
             flpCartItems.SuspendLayout();
-            flpCartItems.Controls.Clear();
-            int rowWidth = Math.Max(960, flpCartItems.ClientSize.Width - 28);
+            while (flpCartItems.Controls.Count > 0) flpCartItems.Controls[0].Dispose();
+            int rowWidth = flpCartItems.ClientSize.Width - SystemInformation.VerticalScrollBarWidth;
             var items = CartService.Current.Items;
 
             if (items.Count == 0)
@@ -48,8 +47,8 @@ namespace BobaShop.CustomerApp.Forms
                 flpCartItems.Controls.Add(new Label
                 {
                     Text = "Giỏ hàng của bạn đang trống. Hãy chọn thêm trà sữa nhé!",
-                    Font = CustomerFonts.Create(11F, FontStyle.Italic),
-                    ForeColor = Color.FromArgb(110, 125, 105),
+                    Font = CustomerFonts.Body,
+                    ForeColor = ShopPalette.TextSecondary,
                     Size = new Size(rowWidth, 180),
                     TextAlign = ContentAlignment.MiddleCenter
                 });
@@ -61,8 +60,8 @@ namespace BobaShop.CustomerApp.Forms
                     var row = new CartItemRow(item, item.ProductImage)
                     {
                         Width = rowWidth,
-                        Height = 126,
-                        Margin = new Padding(0, 0, 0, 14)
+
+                        Margin = Padding.Empty
                     };
                     row.ItemUpdated += (_, _) => RecalculateSummary();
                     row.ItemDeleted += (_, _) => { CartService.Current.RemoveItem(item); RenderCartItems(); };
@@ -97,6 +96,7 @@ namespace BobaShop.CustomerApp.Forms
             lblSubtotal.Text = Formatter.Currency(subtotal);
             lblDiscount.Text = _discountAmount > 0M ? $"-({Formatter.Currency(_discountAmount)})" : "0 đ";
             lblFinalTotal.Text = Formatter.Currency(finalTotal);
+            btnClearCart.Enabled = items.Count > 0;
             btnCheckout.Enabled = subtotal > 0M;
         }
 
@@ -109,7 +109,7 @@ namespace BobaShop.CustomerApp.Forms
             {
                 _appliedVoucherCode = null;
                 _discountAmount = 0M;
-                lblVoucherStatus.ForeColor = Color.FromArgb(180, 60, 50);
+                lblVoucherStatus.ForeColor = ShopPalette.Error;
                 lblVoucherStatus.Text = "Vui lòng nhập mã ưu đãi.";
                 RecalculateSummary();
                 return;
@@ -117,7 +117,7 @@ namespace BobaShop.CustomerApp.Forms
 
             if (subtotal <= 0M)
             {
-                lblVoucherStatus.ForeColor = Color.FromArgb(180, 60, 50);
+                lblVoucherStatus.ForeColor = ShopPalette.Error;
                 lblVoucherStatus.Text = "Vui lòng chọn ít nhất 1 món trước khi áp mã.";
                 return;
             }
@@ -136,7 +136,7 @@ namespace BobaShop.CustomerApp.Forms
                 {
                     _appliedVoucherCode = null;
                     _discountAmount = 0M;
-                    lblVoucherStatus.ForeColor = Color.FromArgb(180, 60, 50);
+                    lblVoucherStatus.ForeColor = ShopPalette.Error;
                     lblVoucherStatus.Text = ExtractErrorMessage(body, $"HTTP {(int)res.StatusCode}: Mã giảm giá không hợp lệ.");
                     RecalculateSummary();
                     return;
@@ -151,13 +151,13 @@ namespace BobaShop.CustomerApp.Forms
 
                 _appliedVoucherCode = code;
                 _discountAmount = Math.Min(subtotal, Math.Max(0M,  discount));
-                lblVoucherStatus.ForeColor = Color.FromArgb(46, 107, 46);
+                lblVoucherStatus.ForeColor = ShopPalette.TextPrimary;
                 lblVoucherStatus.Text = $"Đã áp dụng lã {code} (-{Formatter.Currency(_discountAmount)})";
                 RecalculateSummary();
             }
             catch (Exception ex)
             {
-                lblVoucherStatus.ForeColor = Color.FromArgb(180, 60, 50);
+                lblVoucherStatus.ForeColor = ShopPalette.Error;
                 lblVoucherStatus.Text = $"Không kiểm tra được mã: {ex.Message}";
             }
             finally { btnApplyVoucher.Enabled = true; }
