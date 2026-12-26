@@ -57,6 +57,11 @@ public static class ApiRoutes
 
     public static class Manager
     {
+        public const string Products = "/api/manager/products";
+        public const string Toppings = "/api/manager/toppings";
+        public const string Tables = "/api/manager/tables";
+        public const string Revenue = "/api/manager/reports/revenue";
+
         public static class Orders
         {
             public const string Base = "/api/manager/orders";

@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<BobaShop.Application.Interfaces.IUnitOfWork, Repositories.UnitOfWork>();
         services.AddScoped<BobaShop.Application.Interfaces.IMenuRepository, Repositories.MenuRepository>();
         services.AddScoped<BobaShop.Application.Interfaces.IOrderRepository, Repositories.OrderRepository>();
+        services.AddScoped<BobaShop.Application.Manager.IManagerRepository, Repositories.ManagerRepository>();
         return services;
     }
 }

@@ -122,6 +122,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddChatProvider(builder.Configuration);
+builder.Services.AddScoped<BobaShop.Application.Manager.ManagerService>();
 builder.Services.AddChatLimit();
 builder.Services.AddRateLimiter(options =>
     options.AddPolicy("auth", context =>
