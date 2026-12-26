@@ -88,7 +88,7 @@ public sealed class OrderService(IOrderRepository repository, IUnitOfWork unitOf
             (OrderStatus.Preparing, OrderStatus.Completed or OrderStatus.Cancelled) => !userId.HasValue,
             _ => false
         };
-        if (!allowed || !await repository.TryUpdateStatusAsync(id, order.Status, next, ct))
+        if (!allowed || !await repository.TryUpdateStatusAsync(id, order.Status, next, reason, ct))
             throw new ConflictException("Trạng thái đơn đã thay đổi hoặc không cho phép thao tác này.");
         await notifier.NotifyOrderStatusChangedAsync(new(id, order.UserID, order.Status, next, reason, DateTime.UtcNow), ct);
     }

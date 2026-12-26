@@ -23,7 +23,7 @@ public interface IOrderRepository
     Task<Voucher?> FindVoucherAsync(string code, CancellationToken ct);
     Task SaveWithVoucherAsync(Order order, Voucher voucher, CancellationToken ct);
     void Add(Order order);
-    Task<bool> TryUpdateStatusAsync(int orderId, OrderStatus from, OrderStatus to, CancellationToken ct);
+    Task<bool> TryUpdateStatusAsync(int orderId, OrderStatus from, OrderStatus to, string? reason, CancellationToken ct);
 }
 
 public interface IOrderNotifier

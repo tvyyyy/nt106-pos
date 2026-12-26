@@ -8,7 +8,7 @@ public sealed record OrderDetailDto(int ProductID, string ProductName, decimal U
 public record OrderSummaryDto(int OrderID, int UserID, OrderStatus Status, decimal FinalAmount, DateTime CreatedAt);
 public sealed record OrderDto(int OrderID, int UserID, OrderStatus Status, decimal FinalAmount, DateTime CreatedAt,
     OrderType OrderType, int? TableID, PaymentMethod PaymentMethod, PaymentStatus PaymentStatus,
-    decimal TotalAmount, decimal DiscountAmount, IReadOnlyList<OrderDetailDto> Items)
+    decimal TotalAmount, decimal DiscountAmount, IReadOnlyList<OrderDetailDto> Items, string? CancelReason = null)
     : OrderSummaryDto(OrderID, UserID, Status, FinalAmount, CreatedAt);
 public sealed record OrderStatusChangedDto(int OrderID, int UserID, OrderStatus OldStatus, OrderStatus NewStatus,
     string? Reason, DateTime ChangedAtUtc);
