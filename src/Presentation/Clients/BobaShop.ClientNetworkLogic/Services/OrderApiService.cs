@@ -16,11 +16,11 @@ public sealed class OrderApiService : IDisposable
     private readonly ApiClient _apiClient;
     private readonly bool _ownsClient;
 
-    public OrderApiService(string baseAddress = "http://localhost:5227/")
+    public OrderApiService(string? baseAddress = null)
     {
         _http = new HttpClient
         {
-            BaseAddress = new Uri(baseAddress, UriKind.Absolute),
+            BaseAddress = new Uri(baseAddress ?? ApiSettings.BaseUrl, UriKind.Absolute),
             Timeout = TimeSpan.FromSeconds(20)
         };
         _apiClient = new ApiClient(_http, ownsClient: false);

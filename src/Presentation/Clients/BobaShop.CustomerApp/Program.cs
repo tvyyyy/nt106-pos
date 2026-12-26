@@ -8,10 +8,8 @@ namespace BobaShop.CustomerApp;
 
 static class Program
 {
-    private const string ApiArgumentName = "--api";
 
 
-    private const string DefaultApiUrl = "http://localhost:5227";
 
     [STAThread]
     static void Main(string[] args)
@@ -22,26 +20,12 @@ static class Program
 
         try
         {
-            Run(GetApiBaseUrl(args));
+            Run(ApiSettings.Configure(args));
         }
         catch (Exception ex)
         {
             DialogHelper.ShowError(null, $"Ứng dụng gặp lỗi và cần đóng lại.\n\nChi tiết: {ex.Message}");
         }
-    }
-
-    private static string? GetApiBaseUrl(string[] args)
-    {
-        for (var i = 0; i < args.Length - 1; i++)
-        {
-            if (string.Equals(args[i], ApiArgumentName, StringComparison.OrdinalIgnoreCase))
-            {
-                return args[i + 1];
-            }
-        }
-
-        // Trả về URL mặc định để khi bấm F5 chạy trực tiếp vẫn kết nối sang Server thật
-        return DefaultApiUrl;
     }
 
     private static void Run(string? apiBaseUrl)

@@ -52,7 +52,7 @@ public class HomePage : Panel
     {
         _menuService = menuService;
         DoubleBuffered = true;
-        _apiClient = new RecommendationApiClient("http://localhost:5227");
+        _apiClient = new RecommendationApiClient(BobaShop.ClientNetworkLogic.ApiSettings.BaseUrl);
 
         AutoScroll = true;
         BackColor = ShopPalette.Background;

@@ -5,8 +5,6 @@ using BobaShop.ClientNetworkLogic;
 using BobaShop.ClientNetworkLogic.Helpers;
 static class Program
 {
-    private const string ApiArgumentName = "--api";
-    private const string DefaultApiBaseUrl = "http://localhost:5227";
 
     /// <summary>
     ///  The main entry point for the application.
@@ -21,30 +19,13 @@ static class Program
 
         try
         {
-            Run(GetApiBaseUrl(args));
+            Run(ApiSettings.Configure(args));
         }
         catch (Exception ex)
         {
             // Lỗi không lường trước: báo cho người dùng rồi thoát, thay vì để ứng dụng tắt đột ngột.
             DialogHelper.ShowError(null, $"Ứng dụng gặp lỗi và cần đóng lại.\n\nChi tiết: {ex.Message}");
         }
-    }
-
-    /// <summary>
-    /// Đọc địa chỉ Web API từ tham số dòng lệnh "--api <địa chỉ>". Không có thì dùng địa chỉ mặc định
-    /// của Web API khi chạy trên máy phát triển.
-    /// </summary>
-    private static string GetApiBaseUrl(string[] args)
-    {
-        for (var i = 0; i < args.Length - 1; i++)
-        {
-            if (string.Equals(args[i], ApiArgumentName, StringComparison.OrdinalIgnoreCase))
-            {
-                return args[i + 1];
-            }
-        }
-
-        return DefaultApiBaseUrl;
     }
 
     private static void Run(string apiBaseUrl)

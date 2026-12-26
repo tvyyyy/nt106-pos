@@ -15,9 +15,9 @@ public sealed class OrderSignalRClient : IAsyncDisposable
     public event Action<OrderDto>? OrderCreated;
     public event Action<OrderStatusChangedDto>? OrderStatusChanged;
 
-    public OrderSignalRClient(string baseAddress = "http://localhost:5227/", string? accessToken = null)
+    public OrderSignalRClient(string? baseAddress = null, string? accessToken = null)
     {
-        var trimmed = baseAddress.TrimEnd('/');
+        var trimmed = (baseAddress ?? ApiSettings.BaseUrl).TrimEnd('/');
         _hubUrl = $"{trimmed}{ApiRoutes.Hubs.Orders}";
         _explicitToken = accessToken;
     }

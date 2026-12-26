@@ -19,7 +19,7 @@ namespace BobaShop.AdminApp.Forms.Menu
     {
         private static readonly HttpClient SharedHttp = new()
         {
-            BaseAddress = new Uri("http://localhost:5227")
+            BaseAddress = new Uri(BobaShop.ClientNetworkLogic.ApiSettings.BaseUrl)
         };
 
         private sealed record MenuItemDto(

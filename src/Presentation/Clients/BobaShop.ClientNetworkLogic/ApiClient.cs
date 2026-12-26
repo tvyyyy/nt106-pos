@@ -11,8 +11,8 @@ public sealed class ApiClient : IDisposable
     private readonly bool _ownsClient;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    public ApiClient(string baseAddress = "http://localhost:5227/")
-        : this(new HttpClient { BaseAddress = new Uri(baseAddress, UriKind.Absolute), Timeout = TimeSpan.FromSeconds(20) }, ownsClient: true)
+    public ApiClient(string? baseAddress = null)
+        : this(new HttpClient { BaseAddress = new Uri(baseAddress ?? ApiSettings.BaseUrl, UriKind.Absolute), Timeout = TimeSpan.FromSeconds(20) }, ownsClient: true)
     {
     }
 

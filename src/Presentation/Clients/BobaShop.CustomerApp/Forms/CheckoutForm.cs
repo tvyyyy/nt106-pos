@@ -37,7 +37,7 @@ public partial class CheckoutForm : Form
         IReadOnlyList<CartItem> items,
         string? voucherCode,
         decimal discountAmount,
-        string initialNote, string apiBaseUrl = "http://localhost:5227/")
+        string initialNote, string? apiBaseUrl = null)
     {
         _orderApi = new OrderApiService(apiBaseUrl);
         _items = items;
