@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>BobaShop · Khách hàng</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="menu.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<section id="auth">
+  <header>
+    <div class="brand"><img src="shared/cup.svg" alt="">BobaShop</div>
+    <button id="switch" type="button">Tạo tài khoản</button>
+  </header>
+  <main>
+    <form autocomplete="off" novalidate>
+      <h1>Đăng nhập</h1>
+      <div id="fields"></div>
+      <div id="options">
+        <label><input id="remember" type="checkbox"> Ghi nhớ đăng nhập</label>
+        <button type="button" id="forgot">Quên mật khẩu?</button>
+      </div>
+      <p id="message" role="status"></p>
+      <button class="primary" id="submit" type="submit" disabled>Đang tải…</button>
+    </form>
+  </main>
+</section>
+<section id="store" hidden>
+  <nav>
+    <div class="brand"><img src="shared/cup.svg" alt="">BobaShop</div>
+    <button class="active" id="menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Thực đơn</button>
+    <button data-open="discover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11L12 3L22 11M5 10V21H19V10M10 21V14H14V21"/></svg>Khám phá</button>
+    <button data-open="history"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L15 19L12 21L9 19L5 21ZM9 8H15M9 12H15"/></svg>Đơn của tôi</button>
+    <button data-open="chat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11A9 9 0 0 1 9 20L3 22L4 16A9 9 0 1 1 21 11ZM8 11H8.2M12 11H12.2M16 11H16.2"/></svg>Hỏi món</button>
+    <button id="profile" data-open="profile"></button>
+    <button id="logout"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4V20H10M10 12H22M17 7L22 12L17 17"/></svg>Đăng xuất</button>
+  </nav>
+  <main>
+    <header>
+      <h1>Thực đơn</h1>
+      <label id="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10"/></svg><input type="search" id="query" placeholder="Tìm đồ uống" maxlength="100" aria-label="Tìm đồ uống"></label>
+    </header>
+    <div id="tabs"></div>
+    <div class="workspace">
+      <section id="catalog" aria-label="Danh sách món"></section>
+      <aside>
+        <button class="billTitle" data-open="cart">Giỏ hàng <span id="count"></span></button>
+        <div id="lines"></div>
+        <button class="voucher" data-open="cart">Mã giảm giá <span>Nhập mã</span></button>
+        <div class="total">Tổng đã chọn <b id="total">0 ₫</b></div>
+        <button id="checkout" class="primary" data-open="checkout" disabled>Thanh toán</button>
+      </aside>
+    </div>
+    <div id="alert" role="alert" hidden></div>
+  </main>
+  <dialog id="choose">
+    <div class="dialogHead"><h2 id="name"></h2><button id="close" aria-label="Đóng">×</button></div>
+    <p id="description"></p>
+    <div id="choices"></div>
+    <div class="dialogEnd"><button id="details">Chi tiết và topping</button><button id="add" class="primary">Thêm vào giỏ</button></div>
+  </dialog>
+</section>
+</body>
+</html>

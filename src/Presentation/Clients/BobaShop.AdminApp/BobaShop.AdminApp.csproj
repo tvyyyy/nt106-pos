@@ -31,4 +31,8 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../BobaShop.CustomerApp/Resources/brand-cups.jpg" Link="wwwroot/cover.jpg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

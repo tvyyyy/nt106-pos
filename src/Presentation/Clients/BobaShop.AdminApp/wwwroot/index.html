@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>BobaShop · Quản trị</title>
+<link rel="stylesheet" href="shared/base.css">
+
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<section id="auth">
+  <header>
+    <div class="brand"><img src="shared/cup.svg" alt="">BobaShop</div>
+    <span>Quản trị cửa hàng</span>
+  </header>
+  <main>
+    <form autocomplete="off" novalidate>
+      <h1>Đăng nhập</h1>
+      <div id="fields"></div>
+      <div id="options">
+        <button type="button" id="forgot">Quên mật khẩu?</button>
+      </div>
+      <p id="message" role="status"></p>
+      <button class="primary" id="submit" type="submit" disabled>Đang tải…</button>
+    </form>
+  </main>
+</section>
+
+</body>
+</html>

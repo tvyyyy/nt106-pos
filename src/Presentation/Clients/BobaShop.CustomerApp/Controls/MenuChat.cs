@@ -90,7 +90,7 @@ internal sealed class MenuChat : Panel
         Region = shape;
     }
 
-    private void Toggle()
+    internal void Toggle()
     {
         _open = !_open;
         _toggle.Text = _open ? "\uE70D" : "\uE8BD";

@@ -63,7 +63,7 @@ internal static class ProductImages
         try
         {
             using var original = Image.FromFile(path);
-            return new Bitmap(original);
+            return new Bitmap(original) { Tag = Path.GetFileName(path) };
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or OutOfMemoryException
             or UnauthorizedAccessException or System.Runtime.InteropServices.ExternalException)
