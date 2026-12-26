@@ -21,6 +21,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         return StatusCode(StatusCodes.Status201Created, ApiResponse<RegisterResponse>.Ok("Đăng ký thành công.", result));
     }
 
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
     [HttpPost(ApiRoutes.Auth.Login)]
     public async Task<IActionResult> Login(LoginRequest request, CancellationToken ct)
     {
@@ -39,6 +40,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         return Ok(ApiResponse<UserDto>.Ok("Thông tin tài khoản.", await auth.GetCurrentUserAsync(id, ct)));
     }
 
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
     [HttpPost("forgot-password")]
     public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request, CancellationToken ct)
     {
@@ -46,6 +48,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         return Ok(ApiResponse<object>.Ok("Nếu email tồn tại, mã xác nhận sẽ được gửi.", null));
     }
 
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
     [HttpPost("reset-password")]
     public async Task<IActionResult> ResetPassword(ResetPasswordRequest request, CancellationToken ct)
     {

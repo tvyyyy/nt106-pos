@@ -123,6 +123,15 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddChatProvider(builder.Configuration);
 builder.Services.AddChatLimit();
+builder.Services.AddRateLimiter(options =>
+    options.AddPolicy("auth", context =>
+        System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+            (context.Connection.RemoteIpAddress, context.GetEndpoint()?.DisplayName),
+            _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1)
+            })));
 var app = builder.Build();
 
 if (!firebaseEnabled)

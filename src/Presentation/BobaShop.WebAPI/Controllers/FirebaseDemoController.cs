@@ -8,6 +8,7 @@ namespace BobaShop.WebAPI.Controllers;
 /// user thật nằm ở PostgreSQL qua AuthController.
 /// </summary>
 [ApiController]
+[Microsoft.AspNetCore.Authorization.Authorize(Policy = "AdminOnly")]
 [Route("api/firebase")]
 public class FirebaseDemoController : ControllerBase
 {
