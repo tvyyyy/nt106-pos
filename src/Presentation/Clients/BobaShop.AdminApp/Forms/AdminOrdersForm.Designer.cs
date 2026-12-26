@@ -484,7 +484,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             MinimumSize = new Size(1419, 829);
             Name = "AdminOrdersForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý đơn hàng";
+            Text = "Drink Management POS Admin — Quản lý đơn hàng";
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
             pnlRightColumn.ResumeLayout(false);

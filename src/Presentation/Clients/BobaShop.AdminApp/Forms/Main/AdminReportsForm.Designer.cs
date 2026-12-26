@@ -604,7 +604,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             MinimumSize = new Size(1419, 829);
             Name = "AdminReportsForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Báo cáo Doanh thu";
+            Text = "Drink Management POS Admin — Báo cáo Doanh thu";
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlBody.ResumeLayout(false);

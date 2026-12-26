@@ -30,6 +30,7 @@ public sealed class WebHostForm : Form
     public WebHostForm(string title)
     {
         Text = title;
+        Icon = Icon.ExtractAssociatedIcon(System.Windows.Forms.Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(680, 420);
         ClientSize = new Size(1240, 760);

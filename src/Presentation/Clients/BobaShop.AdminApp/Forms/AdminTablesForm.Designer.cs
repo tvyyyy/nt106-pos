@@ -485,7 +485,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             MinimumSize = new Size(1419, 829);
             Name = "AdminTablesForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý Bàn & Khu vực";
+            Text = "Drink Management POS Admin — Quản lý Bàn & Khu vực";
 
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);

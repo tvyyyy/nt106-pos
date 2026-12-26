@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace BobaShop.ClientNetworkLogic;
 
-/// <summary>Small JSON client for the Boba Shop Web API.</summary>
+/// <summary>Small JSON client for the Drink Management POS Web API.</summary>
 public sealed class ApiClient : IDisposable
 {
     private readonly HttpClient _http;

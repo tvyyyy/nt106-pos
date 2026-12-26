@@ -19,11 +19,11 @@ input{accent-color:var(--accent)}
 .primary{color:white;background:var(--accent);padding:14px 24px;border-radius:5px;font-weight:bold}
 .primary:hover:not(:disabled){background:#923819}
 .brand{display:flex;align-items:center;gap:10px;font:normal 31px/1 var(--serif);letter-spacing:-1px}
-.brand img{width:32px}
+.brand img{width:44px;height:58px;object-fit:contain}
 #auth{min-height:100dvh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
 #auth:before,#auth:after{content:"";position:absolute;inset:0;z-index:-1}
-#auth:before{left:22%;background:url(../cover.jpg) 55% center/cover no-repeat;filter:brightness(.66) saturate(.74);animation:focus 240ms var(--ease)}
-#auth:after{background:linear-gradient(90deg,#151412 0%,#151412 22%,rgba(21,20,18,.95) 33%,rgba(21,20,18,.42) 59%,transparent 87%),linear-gradient(0deg,#15141290,transparent 26%,transparent 70%,#15141277)}
+#auth:before{left:40%;background:#afd8d6 url(../cover.jpg) center 40%/auto 118% no-repeat;filter:brightness(.75) saturate(.75);animation:focus 240ms var(--ease)}
+#auth:after{background:linear-gradient(90deg,#151412 0%,#151412 40%,rgba(21,20,18,.78) 48%,rgba(21,20,18,.12) 69%,transparent 87%),linear-gradient(0deg,#15141290,transparent 26%,transparent 70%,#15141277)}
 #auth header{display:flex;align-items:center;justify-content:space-between;padding:24px var(--pad);font-size:var(--small)}
 #switch{padding:11px 20px;border:1px solid #ffffff60;border-radius:4px;background:#15141244}
 #switch:hover{background:#151412aa}
@@ -49,7 +49,8 @@ h1{font:normal var(--title)/1.15 var(--serif);letter-spacing:-.04em;margin-botto
 @keyframes reveal{from{opacity:0;transform:translateY(6px)}}
 .reveal{animation:reveal var(--time) var(--ease)}
 @media(max-height:680px){
-  #auth header{padding-block:14px}
+  #auth header{padding-block:10px}
+  #auth .brand img{height:44px}
   #auth main{padding-bottom:24px}
   #fields{gap:10px}
   #fields input{padding-block:10px}
@@ -61,6 +62,8 @@ h1{font:normal var(--title)/1.15 var(--serif);letter-spacing:-.04em;margin-botto
 }
 @media(max-width:650px){
   form{width:100%}
+  #auth .brand{font-size:18px;gap:4px}
+  #switch{padding:8px}
   #auth:after{background:#151412bd}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -24,7 +24,7 @@ public sealed class PageFooter : Control
         Line("Drink Management POS", 16, CustomerFonts.Wordmark, ShopPalette.TextPrimary);
         Line("Khu phố 6, phường Linh Trung, TP. Thủ Đức, TP. Hồ Chí Minh", 56,
             CustomerFonts.Body, ShopPalette.TextSecondary);
-        Line("07:00 – 22:00 mỗi ngày     ·     1900 0000     ·     hotro@bobashop.example", 80,
+        Line("07:00 – 22:00 mỗi ngày     ·     1900 0000", 80,
             CustomerFonts.Body, ShopPalette.TextSecondary);
         Line("© 2026  ·  Đồ án NT106  ·  Thông tin minh họa", 112,
             CustomerFonts.Caption, ShopPalette.TextSecondary);

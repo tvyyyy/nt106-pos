@@ -30,8 +30,8 @@ function photo(item) {
   const image = element('img');
   image.alt = '';
   image.loading = 'lazy';
-  image.src = item?.image ? 'products/' + encodeURIComponent(item.image) : 'shared/cup.svg';
-  image.onerror = () => { image.onerror = null; image.src = 'shared/cup.svg'; };
+  image.src = item?.image ? 'products/' + encodeURIComponent(item.image) : 'shared/logo.png';
+  image.onerror = () => { image.onerror = null; image.src = 'shared/logo.png'; };
   return image;
 }
 function renderBill(bill) {

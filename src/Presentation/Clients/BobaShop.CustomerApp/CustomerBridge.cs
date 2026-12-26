@@ -92,7 +92,7 @@ internal sealed class CustomerBridge(WebHostForm host, ApiClient api)
             cart.NotifyChanged();
             return Task.FromResult<object?>(Bill());
         });
-        foreach (var type in new[] { "cart", "checkout", "profile", "history", "discover", "chat", "logout" })
+        foreach (var type in new[] { "cart", "checkout", "profile", "history", "discover", "logout" })
             host.Handle<EmptyInput>(type, _ => Task.FromResult<object?>(Open(type)));
         host.Resize += (_, _) => chat?.ArrangeIn(host.ClientSize);
     }
@@ -138,6 +138,15 @@ internal sealed class CustomerBridge(WebHostForm host, ApiClient api)
             p.ProductId, p.ProductName, p.CategoryId, p.Description, p.Price,
             image = ProductImages.Find(p)?.Tag as string
         }).ToArray(), host.Token);
+        host.Token.ThrowIfCancellationRequested();
+        if (chat == null)
+        {
+            chat = new MenuChat(menu, () => products);
+            host.Controls.Add(chat);
+            chat.ArrangeIn(host.ClientSize);
+            chat.BringToFront();
+        }
+        chat.SetCategories(categories.ToDictionary(c => c.CategoryId, c => c.CategoryName));
         return new { categories, items, bill = Bill() };
     }
 
@@ -216,16 +225,6 @@ internal sealed class CustomerBridge(WebHostForm host, ApiClient api)
                     };
                     form.ShowDialog(host);
                 }
-                break;
-            case "chat":
-                if (chat == null)
-                {
-                    chat = new MenuChat(menu, () => products);
-                    host.Controls.Add(chat);
-                    chat.BringToFront();
-                }
-                chat.SetCategories(categories.ToDictionary(c => c.CategoryId, c => c.CategoryName));
-                chat.Toggle();
                 break;
             case "logout":
                 chat?.Dispose();

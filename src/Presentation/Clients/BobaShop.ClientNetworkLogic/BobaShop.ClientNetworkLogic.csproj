@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
-    <Content Include="Web/wwwroot/**/*" Link="wwwroot/shared/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Web/wwwroot/**/*" Exclude="Web/wwwroot/cup.svg" Link="wwwroot/shared/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Theme/Fonts/BeVietnamPro-*" Link="wwwroot/shared/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

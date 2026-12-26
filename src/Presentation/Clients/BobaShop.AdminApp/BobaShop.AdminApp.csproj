@@ -24,7 +24,9 @@
 	</ItemGroup>
 
 	<PropertyGroup>
-		<OutputType>WinExe</OutputType>
+		<ApplicationIcon>../BobaShop.CustomerApp/Resources/pos.ico</ApplicationIcon>
+        <Product>Drink Management POS</Product>
+        <OutputType>WinExe</OutputType>
 		<TargetFramework>net10.0-windows</TargetFramework>
 		<Nullable>enable</Nullable>
 		<UseWindowsForms>true</UseWindowsForms>
@@ -32,7 +34,8 @@
 	</PropertyGroup>
 
   <ItemGroup>
+    <Content Include="../BobaShop.CustomerApp/Resources/pos-logo.png" Link="wwwroot/shared/logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../BobaShop.CustomerApp/Resources/brand-cups.jpg" Link="wwwroot/cover.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../BobaShop.CustomerApp/Resources/Login-UI.jpg" Link="wwwroot/cover.jpg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

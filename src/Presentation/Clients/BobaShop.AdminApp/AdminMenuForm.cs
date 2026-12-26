@@ -533,7 +533,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             MinimumSize = new Size(1419, 829);
             Name = "AdminMenuForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý Menu & Topping";
+            Text = "Drink Management POS Admin — Quản lý Menu & Topping";
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
             pnlRightColumn.ResumeLayout(false);

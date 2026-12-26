@@ -13,13 +13,13 @@ internal static class Program
         try
         {
             using var api = new ApiClient(ApiSettings.Configure(args));
-            using var host = new WebHostForm("BobaShop · Quản trị");
+            using var host = new WebHostForm("Drink Management POS · Quản trị");
             new AdminBridge(host, api).Bind();
             System.Windows.Forms.Application.Run(host);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Không thể mở BobaShop", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(ex.Message, "Không thể mở Drink Management POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

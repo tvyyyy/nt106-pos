@@ -74,23 +74,23 @@ internal sealed class MenuChat : Panel
     {
         int d = Px(40), gap = Px(16);
         int right = area.Width - gap;
-        int bottom = area.Height - Px(72);
+        int bottom = area.Height - gap;
         int w = _open ? Math.Min(Px(360), right - gap) : d;
         int h = _open ? Math.Min(Px(496), bottom - gap) : d;
-        SetBounds(right - w, Px(72), w, h);
-        _toggle.SetBounds(w - d, 0, d, d);
+        SetBounds(right - w, bottom - h, w, h);
+        _toggle.SetBounds(w - d, h - d, d, d);
         using var circle = new GraphicsPath();
         circle.AddEllipse(_toggle.Bounds);
         var shape = new Region(circle);
         if (_open)
         {
-            _panel.SetBounds(0, d + Px(8), w, h - d - Px(8));
+            _panel.SetBounds(0, 0, w, h - d - Px(8));
             shape.Union(_panel.Bounds);
         }
         Region = shape;
     }
 
-    internal void Toggle()
+    private void Toggle()
     {
         _open = !_open;
         _toggle.Text = _open ? "\uE70D" : "\uE8BD";

@@ -241,7 +241,7 @@ namespace BobaShop.AdminApp.Forms.Auth
 
         private void lblForgot_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Vui lòng liên hệ quản trị viên hệ thống BobaShop để đặt lại mật khẩu.",
+            MessageBox.Show("Vui lòng liên hệ quản trị viên hệ thống Drink Management POS để đặt lại mật khẩu.",
                 "Quên mật khẩu", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 

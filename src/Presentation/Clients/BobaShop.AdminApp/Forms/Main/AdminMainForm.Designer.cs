@@ -129,7 +129,7 @@ namespace BobaShop.AdminApp.Forms.Main
             MinimumSize = new Size(1362, 796);
             Name = "AdminMainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Quản trị";
+            Text = "Drink Management POS Quản trị";
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlContent.ResumeLayout(false);
