@@ -4,6 +4,7 @@ namespace BobaShop.Domain.Entities;
 
 public class Order
 {
+    public string? CancelReason { get; set; }
     public int OrderID { get; set; }
 
     public int UserID { get; set; }

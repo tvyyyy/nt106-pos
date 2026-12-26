@@ -2,6 +2,7 @@ namespace BobaShop.Domain.Entities;
 
 public class PasswordResetToken
 {
+    public int FailedAttempts { get; set; }
     public int TokenID { get; set; }
 
     public int UserID { get; set; }
