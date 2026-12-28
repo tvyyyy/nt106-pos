@@ -214,7 +214,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             switch (order.Status)
             {
                 case OrderStatus.Pending:
-                    btnAdvanceStatus.Enabled = true; btnAdvanceStatus.Text = "✔   Xác nhận & Pha chế"; btnAdvanceStatus.BackColor = Color.FromArgb(46, 125, 50);
+                    btnAdvanceStatus.Enabled = true; btnAdvanceStatus.Text = "✔   Xác nhận & Pha chế"; btnAdvanceStatus.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
                     btnCancelOrder.Enabled = true; btnCancelOrder.BackColor = Color.FromArgb(235, 87, 78);
                     break;
                 case OrderStatus.Preparing:

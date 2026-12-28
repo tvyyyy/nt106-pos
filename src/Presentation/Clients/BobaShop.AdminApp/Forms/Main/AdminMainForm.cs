@@ -6,6 +6,7 @@ using BobaShop.AdminApp.Forms.Orders;
 using BobaShop.AdminApp.Forms.Reports;
 using BobaShop.AdminApp.Forms.Tables;
 using BobaShop.AdminApp.Services;
+using BobaShop.ClientNetworkLogic.Theme;
 
 namespace BobaShop.AdminApp.Forms.Main
 {
@@ -117,25 +118,41 @@ namespace BobaShop.AdminApp.Forms.Main
         private void OpenOrdersView()
         {
             if (_activeChildForm is AdminOrdersForm) return;
+            SetActiveNav(lnkOrders);
             OpenChildForm(new AdminOrdersForm(ResolveToken()));
         }
 
         private void OpenMenuView()
         {
             if (_activeChildForm is AdminMenuForm) return;
+            SetActiveNav(lnkMenu);
             OpenChildForm(new AdminMenuForm(ResolveToken()));
         }
 
         private void OpenTablesView()
         {
             if (_activeChildForm is AdminTablesForm) return;
+            SetActiveNav(lnkTables);
             OpenChildForm(new AdminTablesForm(ResolveToken()));
         }
 
         private void OpenReportsView()
         {
             if (_activeChildForm is AdminReportsForm) return;
+            SetActiveNav(lnkReports);
             OpenChildForm(new AdminReportsForm(ResolveToken()));
+        }
+
+        private void SetActiveNav(LinkLabel active)
+        {
+            foreach (var link in new[] { lnkOrders, lnkMenu, lnkTables, lnkReports })
+            {
+                bool isCurrent = ReferenceEquals(link, active);
+                var color = isCurrent ? AppColors.Primary : AppColors.TextPrimary;
+                link.LinkColor = color;
+                link.VisitedLinkColor = color;
+                link.ActiveLinkColor = AppColors.PrimaryDark;
+            }
         }
 
         private void OpenChildForm(Form childForm)

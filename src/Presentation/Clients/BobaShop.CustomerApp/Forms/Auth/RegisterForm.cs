@@ -23,7 +23,14 @@ namespace BobaShop.CustomerApp.Forms.Auth
         {
             _authService = authService;
 
+            Icon = BrandAssets.AppIcon;
+            logo.Image = BrandAssets.Logo;
+            photo.Image = BrandAssets.LoginPhoto;
             AcceptButton = btnRegister;
+
+            chkShowPassword.CheckedChanged += (_, _) =>
+                txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+
             lnkLogin.LinkClicked += (_, _) =>
             {
                 DialogResult = DialogResult.Cancel;
@@ -31,23 +38,21 @@ namespace BobaShop.CustomerApp.Forms.Auth
             };
         }
 
-        private void RegisterForm_Load(object sender, EventArgs e) { }
+        private void RegisterForm_Load(object? sender, EventArgs e) { }
 
-        private void lightGlassPanel1_Paint(object sender, PaintEventArgs e) { }
-
-        private async void btnRegister_Click(object sender, EventArgs e)
+        private async void btnRegister_Click(object? sender, EventArgs e)
         {
             if (_authService is null) return;
 
             var username = txtUsername.Text.Trim();
             var email = txtEmail.Text.Trim();
-            var phone = btnSĐT.Text.Trim();
+            var phone = txtPhone.Text.Trim();
             var password = txtPassword.Text;
 
-            var usernameError = Validator.Required(username, "tên đăng nhập");
+            var usernameError = Validator.Required(username, "họ và tên");
             if (usernameError is not null)
             {
-                MessageBox.Show(usernameError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                lblError.Text = usernameError;
                 txtUsername.Focus();
                 return;
             }
@@ -55,7 +60,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var emailError = Validator.Email(email);
             if (emailError is not null)
             {
-                MessageBox.Show(emailError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                lblError.Text = emailError;
                 txtEmail.Focus();
                 return;
             }
@@ -63,19 +68,20 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var phoneError = Validator.Required(phone, "số điện thoại");
             if (phoneError is not null)
             {
-                MessageBox.Show(phoneError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                btnSĐT.Focus();
+                lblError.Text = phoneError;
+                txtPhone.Focus();
                 return;
             }
 
             var passwordError = Validator.Required(password, "mật khẩu");
             if (passwordError is not null)
             {
-                MessageBox.Show(passwordError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                lblError.Text = passwordError;
                 txtPassword.Focus();
                 return;
             }
 
+            lblError.Text = string.Empty;
             SetBusy(true);
 
             try
@@ -86,12 +92,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
                 if (!result.Success)
                 {
-                    MessageBox.Show(result.ErrorMessage ?? "Đăng ký thất bại. Vui lòng thử lại.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    lblError.Text = result.ErrorMessage ?? "Đăng ký thất bại. Vui lòng thử lại.";
                     return;
                 }
 
                 RegisteredEmail = email;
-                MessageBox.Show("Đăng ký tài khoản thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "Đăng ký tài khoản thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -99,7 +105,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             {
                 if (!IsDisposed)
                 {
-                    MessageBox.Show("Không kết nối được máy chủ. Vui lòng thử lại.", "Lỗi mạng", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    lblError.Text = "Không kết nối được máy chủ. Vui lòng thử lại.";
                 }
             }
             finally
@@ -114,11 +120,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
         private void SetBusy(bool busy)
         {
             btnRegister.Enabled = !busy;
-            btnRegister.Text = busy ? "Đang đăng ký..." : "ĐĂNG KÝ";
+            btnRegister.Text = busy ? "Đang đăng ký..." : "Đăng ký";
             txtEmail.Enabled = !busy;
             txtUsername.Enabled = !busy;
-            btnSĐT.Enabled = !busy;
+            txtPhone.Enabled = !busy;
             txtPassword.Enabled = !busy;
+            chkShowPassword.Enabled = !busy;
             lnkLogin.Enabled = !busy;
             UseWaitCursor = busy;
         }

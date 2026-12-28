@@ -154,7 +154,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             // btnApply
             // 
-            btnApply.BackColor = Color.FromArgb(46, 125, 50);
+            btnApply.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnApply.Cursor = Cursors.Hand;
             btnApply.FlatAppearance.BorderSize = 0;
             btnApply.FlatStyle = FlatStyle.Flat;
@@ -212,7 +212,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             // lblTitle
             // 
-            lblTitle.BackColor = Color.FromArgb(224, 240, 212);
+            lblTitle.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Surface;
             lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(28, 32, 36);
             lblTitle.Location = new Point(23, 13);
@@ -434,7 +434,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             // 
             lblRevValue.AutoSize = true;
             lblRevValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold);
-            lblRevValue.ForeColor = Color.FromArgb(46, 125, 50);
+            lblRevValue.ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             lblRevValue.Location = new Point(20, 48);
             lblRevValue.Name = "lblRevValue";
             lblRevValue.Size = new Size(82, 54);
@@ -604,7 +604,7 @@ namespace BobaShop.AdminApp.Forms.Reports
             MinimumSize = new Size(1419, 829);
             Name = "AdminReportsForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Báo cáo Doanh thu";
+            Text = "Drink Management POS — Báo cáo Doanh thu";
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlBody.ResumeLayout(false);

@@ -39,7 +39,7 @@ namespace BobaShop.AdminApp.Forms.Main
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(224, 240, 212);
+            pnlHeader.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Surface;
             pnlHeader.Controls.Add(lnkLogout);
             pnlHeader.Controls.Add(lblAccount);
             pnlHeader.Controls.Add(lnkOrders);
@@ -56,7 +56,7 @@ namespace BobaShop.AdminApp.Forms.Main
             lnkLogout.AutoSize = true;
             lnkLogout.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
             lnkLogout.LinkBehavior = LinkBehavior.HoverUnderline;
-            lnkLogout.LinkColor = Color.FromArgb(46, 125, 50);
+            lnkLogout.LinkColor = BobaShop.ClientNetworkLogic.Theme.AppColors.TextSecondary;
             lnkLogout.Location = new Point(1579, 42);
             lnkLogout.Margin = new Padding(4, 0, 4, 0);
             lnkLogout.Name = "lnkLogout";
@@ -84,7 +84,7 @@ namespace BobaShop.AdminApp.Forms.Main
             lnkOrders.AutoSize = true;
             lnkOrders.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10.5F, FontStyle.Bold);
             lnkOrders.LinkBehavior = LinkBehavior.HoverUnderline;
-            lnkOrders.LinkColor = Color.FromArgb(46, 125, 50);
+            lnkOrders.LinkColor = BobaShop.ClientNetworkLogic.Theme.AppColors.TextPrimary;
             lnkOrders.Location = new Point(91, 42);
             lnkOrders.Margin = new Padding(4, 0, 4, 0);
             lnkOrders.Name = "lnkOrders";
@@ -129,7 +129,7 @@ namespace BobaShop.AdminApp.Forms.Main
             MinimumSize = new Size(1362, 796);
             Name = "AdminMainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Quản trị";
+            Text = "Drink Management POS — Quản trị";
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlContent.ResumeLayout(false);

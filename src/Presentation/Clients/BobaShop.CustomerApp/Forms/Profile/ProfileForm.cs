@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
-using BobaShop.ClientNetworkLogic.Controls;
 using BobaShop.ClientNetworkLogic.Helpers;
 using BobaShop.ClientNetworkLogic.Theme;
+using BobaShop.CustomerApp.Controls;
 using BobaShop.CustomerApp.Services;
 
 namespace BobaShop.CustomerApp.Forms.Profile;
@@ -33,7 +33,7 @@ public class ProfileForm : Form
     private readonly Label _lblPhone;
     private readonly Label _lblAge;
     private readonly Label _lblRegisteredAt;
-    private readonly PrimaryButton _btnClose;
+    private readonly Button _btnClose;
 
 
     public ProfileForm(IProfileService profileService, string? displayName)
@@ -42,7 +42,8 @@ public class ProfileForm : Form
 
         SuspendLayout();
 
-        Text = "Drink Management POS - Hồ sơ của tôi";
+        Text = "Hồ sơ của tôi · Drink Management POS";
+        Icon = BrandAssets.AppIcon;
         AutoScaleMode = AutoScaleMode.None;
         ClientSize = new Size(UiScale.Px(WindowWidth), UiScale.Px(WindowHeight));
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -50,8 +51,8 @@ public class ProfileForm : Form
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        BackColor = AppColors.Background;
-        ForeColor = AppColors.TextPrimary;
+        BackColor = ShopPalette.Background;
+        ForeColor = ShopPalette.TextPrimary;
         Font = CustomerFonts.Body;
 
         var contentWidth = ClientSize.Width - (UiScale.Px(SidePadding) * 2);
@@ -63,7 +64,7 @@ public class ProfileForm : Form
         {
             Size = new Size(UiScale.Px(AvatarSize), UiScale.Px(AvatarSize)),
             Location = new Point((ClientSize.Width - UiScale.Px(AvatarSize)) / 2, y),
-            BackColor = AppColors.Background,
+            BackColor = ShopPalette.Background,
         };
         _pnlAvatar.Paint += PnlAvatar_Paint;
         y += UiScale.Px(AvatarSize) + UiScale.Px(12);
@@ -74,7 +75,7 @@ public class ProfileForm : Form
             Size = new Size(contentWidth, CustomerFonts.Title.Height + UiScale.Px(4)),
             Location = new Point(left, y),
             Font = CustomerFonts.Title,
-            ForeColor = AppColors.TextPrimary,
+            ForeColor = ShopPalette.TextPrimary,
             TextAlign = ContentAlignment.MiddleCenter,
             AutoEllipsis = true,
             UseMnemonic = false,
@@ -85,8 +86,8 @@ public class ProfileForm : Form
         {
             AutoSize = true,
             Font = CustomerFonts.BodyBold,
-            BackColor = AppColors.Primary,
-            ForeColor = AppColors.OnPrimary,
+            BackColor = ShopPalette.Primary,
+            ForeColor = ShopPalette.OnPrimary,
             Padding = new Padding(UiScale.Px(12), UiScale.Px(4), UiScale.Px(12), UiScale.Px(4)),
             Location = new Point(left, y),
             UseMnemonic = false,
@@ -99,7 +100,7 @@ public class ProfileForm : Form
             AutoSize = false,
             Size = new Size(contentWidth, UiScale.Px(24)),
             Location = new Point(left, y),
-            ForeColor = AppColors.TextSecondary,
+            ForeColor = ShopPalette.TextSecondary,
             TextAlign = ContentAlignment.MiddleCenter,
             UseMnemonic = false,
         };
@@ -109,7 +110,7 @@ public class ProfileForm : Form
         {
             Size = new Size(contentWidth, UiScale.Px(RowHeight) * 4),
             Location = new Point(left, y),
-            BackColor = AppColors.Background,
+            BackColor = ShopPalette.Background,
             Visible = false,
         };
         _pnlRows.Paint += PnlRows_Paint;
@@ -118,13 +119,10 @@ public class ProfileForm : Form
         _lblAge = AddRow(2, "Tuổi");
         _lblRegisteredAt = AddRow(3, "Ngày đăng ký");
 
-        _btnClose = new PrimaryButton
-        {
-            Size = new Size(contentWidth, UiScale.Px(AppSpacing.ButtonHeight)),
-            Location = new Point(left, ClientSize.Height - UiScale.Px(32) - UiScale.Px(AppSpacing.ButtonHeight)),
-            Text = "Đóng",
-            DialogResult = DialogResult.OK,
-        };
+        _btnClose = PosUi.ActionButton("Đóng", true);
+        _btnClose.Size = new Size(contentWidth, UiScale.Px(AppSpacing.ButtonHeight));
+        _btnClose.Location = new Point(left, ClientSize.Height - UiScale.Px(32) - UiScale.Px(AppSpacing.ButtonHeight));
+        _btnClose.DialogResult = DialogResult.OK;
 
         Controls.Add(_pnlAvatar);
         Controls.Add(_lblName);
@@ -166,7 +164,7 @@ public class ProfileForm : Form
             AutoSize = false,
             Size = new Size(captionWidth, rowHeight - 1),
             Location = new Point(0, top),
-            ForeColor = AppColors.TextSecondary,
+            ForeColor = ShopPalette.TextSecondary,
             Text = caption,
             TextAlign = ContentAlignment.MiddleLeft,
             UseMnemonic = false,
@@ -178,7 +176,7 @@ public class ProfileForm : Form
             Size = new Size(_pnlRows.Width - captionWidth, rowHeight - 1),
             Location = new Point(captionWidth, top),
             Font = CustomerFonts.BodyBold,
-            ForeColor = AppColors.TextPrimary,
+            ForeColor = ShopPalette.TextPrimary,
             TextAlign = ContentAlignment.MiddleRight,
             AutoEllipsis = true,
             UseMnemonic = false,
@@ -250,7 +248,7 @@ public class ProfileForm : Form
 
     private void PnlRows_Paint(object? sender, PaintEventArgs e)
     {
-        using var pen = new Pen(AppColors.Divider);
+        using var pen = new Pen(ShopPalette.Divider);
         var rowHeight = UiScale.Px(RowHeight);
         for (var y = rowHeight - 1; y < _pnlRows.Height; y += rowHeight)
         {

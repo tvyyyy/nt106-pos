@@ -127,7 +127,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // lblSummaryStats
             lblSummaryStats.AutoSize = false;
             lblSummaryStats.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
-            lblSummaryStats.ForeColor = Color.FromArgb(46, 125, 50);
+            lblSummaryStats.ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             lblSummaryStats.Location = new Point(475, 13);
             lblSummaryStats.Name = "lblSummaryStats";
             lblSummaryStats.Size = new Size(650, 57);
@@ -151,7 +151,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             btnRefresh.UseVisualStyleBackColor = false;
 
             // btnAddNew
-            btnAddNew.BackColor = Color.FromArgb(46, 125, 50);
+            btnAddNew.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnAddNew.Cursor = Cursors.Hand;
             btnAddNew.Dock = DockStyle.Right;
             btnAddNew.FlatAppearance.BorderSize = 0;
@@ -404,7 +404,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             // lblCurrentOrderTitle
             lblCurrentOrderTitle.AutoSize = true;
             lblCurrentOrderTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F, FontStyle.Bold);
-            lblCurrentOrderTitle.ForeColor = Color.FromArgb(46, 125, 50);
+            lblCurrentOrderTitle.ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             lblCurrentOrderTitle.Location = new Point(18, 14);
             lblCurrentOrderTitle.Name = "lblCurrentOrderTitle";
             lblCurrentOrderTitle.Size = new Size(216, 25);
@@ -433,7 +433,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             pnlBottomActions.TabIndex = 1;
 
             // btnSave
-            btnSave.BackColor = Color.FromArgb(46, 125, 50);
+            btnSave.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnSave.Cursor = Cursors.Hand;
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
@@ -485,7 +485,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             MinimumSize = new Size(1419, 829);
             Name = "AdminTablesForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý Bàn & Khu vực";
+            Text = "Drink Management POS — Quản lý Bàn & Khu vực";
 
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);

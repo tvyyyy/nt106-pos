@@ -221,7 +221,7 @@ namespace BobaShop.AdminApp.Forms.Tables
                 var rect = new Rectangle(0, 0, tile.Width - 1, tile.Height - 1);
                 using var path = CreateRoundRect(rect, 12);
                 using var pen = new Pen(
-                    isSelected ? Color.FromArgb(46, 125, 50) : Color.FromArgb(222, 226, 232),
+                    isSelected ? BobaShop.ClientNetworkLogic.Theme.AppColors.Primary : Color.FromArgb(222, 226, 232),
                     isSelected ? 2f : 1.2f);
                 e.Graphics.DrawPath(pen, path);
             };
@@ -261,7 +261,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             {
                 AutoSize = true,
                 Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.5F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(46, 125, 50),
+                ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary,
                 Text = table.ActiveOrderId is not null ? $"Đơn #{table.ActiveOrderId}" : string.Empty,
                 Location = new Point(16, 106)
             };
@@ -316,7 +316,7 @@ namespace BobaShop.AdminApp.Forms.Tables
             {
                 lblCurrentOrderInfo.Text = "Bàn hiện đang trống, sẵn sàng đón khách.";
                 btnQuickToggle.Text = "🪑   Mở bàn đón khách";
-                btnQuickToggle.BackColor = Color.FromArgb(46, 125, 50);
+                btnQuickToggle.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             }
 
             btnSave.Text = "✔   Lưu thay đổi";

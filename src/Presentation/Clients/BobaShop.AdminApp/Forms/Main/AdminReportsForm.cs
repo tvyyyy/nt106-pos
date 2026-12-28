@@ -115,7 +115,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 Name = "ColRev",
                 HeaderText = "Doanh thu",
                 Width = 148,
-                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.5F, FontStyle.Bold), ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary }
             });
 
             StyleGrid(dgvDailyBreakdown);
@@ -158,7 +158,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 Name = "ColNet",
                 HeaderText = "Doanh thu thuần",
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
-                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold), ForeColor = Color.FromArgb(46, 125, 50) }
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold), ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary }
             });
         }
 
@@ -176,7 +176,7 @@ namespace BobaShop.AdminApp.Forms.Reports
                 BackColor = Color.White,
                 ForeColor = Color.FromArgb(28, 32, 36),
                 Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.6F),
-                SelectionBackColor = Color.FromArgb(236, 247, 232),
+                SelectionBackColor = Color.FromArgb(241, 235, 228),
                 SelectionForeColor = Color.FromArgb(28, 32, 36),
                 Padding = new Padding(12, 0, 12, 0)
             };
@@ -385,9 +385,9 @@ namespace BobaShop.AdminApp.Forms.Reports
             float slotW = plotW / (float)count;
             float barW = Math.Clamp(slotW * 0.52f, 18f, 54f);
 
-            using var barBrush = new SolidBrush(Color.FromArgb(46, 125, 50));
+            using var barBrush = new SolidBrush(BobaShop.ClientNetworkLogic.Theme.AppColors.Primary);
             using var valFont = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(8.2F, FontStyle.Bold);
-            using var valBrush = new SolidBrush(Color.FromArgb(46, 125, 50));
+            using var valBrush = new SolidBrush(BobaShop.ClientNetworkLogic.Theme.AppColors.Primary);
 
             for (int i = 0; i < count; i++)
             {

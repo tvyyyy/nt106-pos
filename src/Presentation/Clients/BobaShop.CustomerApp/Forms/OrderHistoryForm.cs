@@ -119,7 +119,7 @@ namespace BobaShop.CustomerApp.Forms
             lblTotalValue.Text = "0 ₫";
             lblStatusBadge.Text = "Chưa có đơn";
             lblStatusBadge.BackColor = ShopPalette.Divider;
-            lblStatusBadge.ForeColor = Color.FromArgb(202, 191, 180);
+            lblStatusBadge.ForeColor = ShopPalette.TextSecondary;
             flpOrderItems.Controls.Clear();
             btnCancelOrder.Enabled = false;
             btnCancelOrder.BackColor = ShopPalette.Divider;
@@ -141,7 +141,7 @@ namespace BobaShop.CustomerApp.Forms
                     AutoSize = false,
                     Size = new Size(Math.Max(220, flpOrders.ClientSize.Width - 20), 90),
                     Font = CustomerFonts.Create(9.8F, FontStyle.Italic),
-                    ForeColor = Color.FromArgb(202, 191, 180),
+                    ForeColor = ShopPalette.TextSecondary,
                     Text = "Tài khoản này chưa có đơn hàng nào.",
                     TextAlign = ContentAlignment.MiddleCenter,
                     Margin = new Padding(10, 20, 10, 0)
@@ -164,7 +164,7 @@ namespace BobaShop.CustomerApp.Forms
 
             var localTime = order.CreatedAt.Kind == DateTimeKind.Utc ? order.CreatedAt.ToLocalTime() : order.CreatedAt;
             var lblId = new Label { AutoSize = true, Font = CustomerFonts.Create(10.5F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = $"#{order.OrderID}", Location = new Point(14, 14) };
-            var lblDate = new Label { AutoSize = true, Font = CustomerFonts.Create(9F), ForeColor = Color.FromArgb(202, 191, 180), Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 44) };
+            var lblDate = new Label { AutoSize = true, Font = CustomerFonts.Create(9F), ForeColor = ShopPalette.TextSecondary, Text = $"{localTime:dd/MM/yyyy HH:mm}", Location = new Point(14, 44) };
             var (stText, stBg, stFg) = GetStatusStyle(order.Status);
             var lblBadge = new Label { AutoSize = false, Size = new Size(134, 24), BackColor = stBg, ForeColor = stFg, Font = CustomerFonts.Create(8.5F, FontStyle.Bold), Text = stText, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(row.Width - 146, 12), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             ApplyRoundRegion(lblBadge, 12);
@@ -218,7 +218,7 @@ namespace BobaShop.CustomerApp.Forms
             string toppingsText = item.Toppings.Count > 0 ? string.Join(", ", item.Toppings.Select(t => t.ToppingName)) : "Không có";
             string noteText = string.IsNullOrWhiteSpace(item.Note) ? "Không có" : item.Note;
             var lblName = new Label { AutoSize = true, Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = item.ProductName, Location = new Point(124, 15) };
-            var lblOptions = new Label { AutoSize = true, Font = CustomerFonts.Create(9.5F), ForeColor = Color.FromArgb(202, 191, 180), Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}\nTopping: {toppingsText}\nGhi chú: {noteText}", Location = new Point(124, 42) };
+            var lblOptions = new Label { AutoSize = true, Font = CustomerFonts.Create(9.5F), ForeColor = ShopPalette.TextSecondary, Text = $"Size: {item.Size}  |  Đường: {FormatSugar(item.SugarLevel)}  |  Đá: {FormatIce(item.IceLevel)}\nTopping: {toppingsText}\nGhi chú: {noteText}", Location = new Point(124, 42) };
             decimal lineTotal = (item.UnitPrice + item.Toppings.Sum(t => t.Price)) * item.Quantity;
             var lblPrice = new Label { AutoSize = false, Size = new Size(110, 26), Font = CustomerFonts.Create(11F, FontStyle.Bold), ForeColor = ShopPalette.TextPrimary, Text = Formatter.Currency(lineTotal), TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 130, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
             var lblQty = new Label { AutoSize = false, Size = new Size(45, 26), Font = CustomerFonts.Create(10.5F), ForeColor = ShopPalette.TextPrimary, Text = $"x{item.Quantity}", TextAlign = ContentAlignment.MiddleRight, Location = new Point(width - 180, 15), Anchor = AnchorStyles.Top | AnchorStyles.Right };
@@ -245,9 +245,9 @@ namespace BobaShop.CustomerApp.Forms
         private static (string Text, Color Bg, Color Fg) GetStatusStyle(OrderStatus status) => status switch
         {
             OrderStatus.Pending => ("Chờ xác nhận", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
-            OrderStatus.Preparing => ("Đang pha chế", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
-            OrderStatus.Completed => ("Đã giao", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
-            OrderStatus.Cancelled => ("Đã hủy", ShopPalette.PrimaryDark, ShopPalette.TextPrimary),
+            OrderStatus.Preparing => ("Đang pha chế", Color.FromArgb(115, 80, 32), ShopPalette.TextPrimary),
+            OrderStatus.Completed => ("Đã giao", Color.FromArgb(46, 86, 56), ShopPalette.TextPrimary),
+            OrderStatus.Cancelled => ("Đã hủy", Color.FromArgb(105, 42, 36), ShopPalette.TextPrimary),
             _ => (status.ToString(), ShopPalette.Divider, ShopPalette.TextPrimary)
         };
 

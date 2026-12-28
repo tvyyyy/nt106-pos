@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Drawing;
 using System.Windows.Forms;
 using BobaShop.ClientNetworkLogic.Helpers;
 using BobaShop.CustomerApp.Services;
@@ -8,6 +9,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
 {
     public partial class ForgotPasswordForm : Form
     {
+        private static readonly Color ErrorColor = Color.FromArgb(255, 162, 144);
         private readonly IAuthService _authService;
         private readonly System.Windows.Forms.Timer _otpCooldownTimer;
         private int _cooldownSeconds;
@@ -26,6 +28,10 @@ namespace BobaShop.CustomerApp.Forms.Auth
         {
             _authService = authService;
 
+            Icon = BrandAssets.AppIcon;
+            logo.Image = BrandAssets.Logo;
+            photo.Image = BrandAssets.LoginPhoto;
+
             if (!string.IsNullOrWhiteSpace(prefillEmail))
             {
                 txtEmail.Text = prefillEmail.Trim();
@@ -33,7 +39,9 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
             AcceptButton = btnResetPassword;
 
-            // Nút gửi OTP trên Designer của bạn đang tên là btnSubmit
+            chkShowPassword.CheckedChanged += (_, _) =>
+                txtNewPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+
             btnSubmit.Click += BtnSendOtp_Click;
             btnResetPassword.Click += BtnResetPassword_Click;
 
@@ -59,6 +67,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
             };
         }
 
+        private void ShowStatus(string message, bool isError)
+        {
+            lblMessage.ForeColor = isError ? ErrorColor : ShopPalette.Highlight;
+            lblMessage.Text = message;
+        }
+
         private async void BtnSendOtp_Click(object? sender, EventArgs e)
         {
             if (_authService is null) return;
@@ -67,11 +81,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var emailError = Validator.Email(email);
             if (emailError is not null)
             {
-                MessageBox.Show(emailError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowStatus(emailError, true);
                 txtEmail.Focus();
                 return;
             }
 
+            lblMessage.Text = string.Empty;
             btnSubmit.Enabled = false;
             btnSubmit.Text = "Đang gửi...";
 
@@ -82,13 +97,13 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
                 if (!result.Success)
                 {
-                    MessageBox.Show(result.ErrorMessage ?? "Gửi mã OTP thất bại. Vui lòng thử lại.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ShowStatus(result.ErrorMessage ?? "Gửi mã OTP thất bại. Vui lòng thử lại.", true);
                     btnSubmit.Enabled = true;
                     btnSubmit.Text = "Gửi OTP";
                     return;
                 }
 
-                MessageBox.Show("Đã gửi mã OTP tới email của bạn. Vui lòng kiểm tra hộp thư (kể cả mục Spam)!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ShowStatus("Đã gửi mã OTP tới email của bạn (kiểm tra cả mục Spam).", false);
                 txtReset.Focus();
 
                 _cooldownSeconds = 60;
@@ -98,7 +113,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             {
                 if (!IsDisposed)
                 {
-                    MessageBox.Show("Không kết nối được máy chủ. Vui lòng thử lại.", "Lỗi mạng", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ShowStatus("Không kết nối được máy chủ. Vui lòng thử lại.", true);
                     btnSubmit.Enabled = true;
                     btnSubmit.Text = "Gửi OTP";
                 }
@@ -116,7 +131,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var emailError = Validator.Email(email);
             if (emailError is not null)
             {
-                MessageBox.Show(emailError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowStatus(emailError, true);
                 txtEmail.Focus();
                 return;
             }
@@ -124,7 +139,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var otpError = Validator.Required(otp, "mã OTP");
             if (otpError is not null)
             {
-                MessageBox.Show(otpError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowStatus(otpError, true);
                 txtReset.Focus();
                 return;
             }
@@ -132,11 +147,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
             var passError = Validator.Required(newPassword, "mật khẩu mới");
             if (passError is not null)
             {
-                MessageBox.Show(passError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowStatus(passError, true);
                 txtNewPassword.Focus();
                 return;
             }
 
+            lblMessage.Text = string.Empty;
             SetBusy(true);
 
             try
@@ -146,12 +162,12 @@ namespace BobaShop.CustomerApp.Forms.Auth
 
                 if (!result.Success)
                 {
-                    MessageBox.Show(result.ErrorMessage ?? "Mã OTP không hợp lệ hoặc đã hết hạn.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ShowStatus(result.ErrorMessage ?? "Mã OTP không hợp lệ hoặc đã hết hạn.", true);
                     return;
                 }
 
                 ResetEmail = email;
-                MessageBox.Show("Đặt lại mật khẩu thành công! Vui lòng đăng nhập bằng mật khẩu mới.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "Đặt lại mật khẩu thành công! Vui lòng đăng nhập bằng mật khẩu mới.", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -159,7 +175,7 @@ namespace BobaShop.CustomerApp.Forms.Auth
             {
                 if (!IsDisposed)
                 {
-                    MessageBox.Show("Không kết nối được máy chủ. Vui lòng thử lại.", "Lỗi mạng", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    ShowStatus("Không kết nối được máy chủ. Vui lòng thử lại.", true);
                 }
             }
             finally
@@ -174,10 +190,11 @@ namespace BobaShop.CustomerApp.Forms.Auth
         private void SetBusy(bool busy)
         {
             btnResetPassword.Enabled = !busy;
-            btnResetPassword.Text = busy ? "Đang xử lý..." : "ĐẶT LẠI MẬT KHẨU";
+            btnResetPassword.Text = busy ? "Đang xử lý..." : "Đặt lại mật khẩu";
             txtEmail.Enabled = !busy;
             txtReset.Enabled = !busy;
             txtNewPassword.Enabled = !busy;
+            chkShowPassword.Enabled = !busy;
             lnkBackToLogin.Enabled = !busy;
             UseWaitCursor = busy;
         }
@@ -187,16 +204,6 @@ namespace BobaShop.CustomerApp.Forms.Auth
             _otpCooldownTimer.Stop();
             _otpCooldownTimer.Dispose();
             base.OnFormClosed(e);
-        }
-
-        private void lightGlassPanel1_Paint(object sender, PaintEventArgs e) { }
-
-        // Giữ lại hàm trống này để khớp với dòng 168 trong ForgotPasswordForm.Designer.cs
-        private void btnSubmit_Click(object sender, EventArgs e) { }
-
-        private void txtOtp_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

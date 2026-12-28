@@ -193,7 +193,16 @@ namespace BobaShop.CustomerApp.Forms
             var match = _apiToppings.FirstOrDefault(t =>
                 string.Equals(t.ToppingName, name, StringComparison.OrdinalIgnoreCase));
             chk.Enabled = match is not null;
-            if (match is null) chk.BackColor = ShopPalette.TextSecondary;
+            if (match is null)
+            {
+                chk.BackColor = ShopPalette.Divider;
+                chk.ForeColor = ShopPalette.TextSecondary;
+            }
+            else
+            {
+                chk.BackColor = ShopPalette.Surface;
+                chk.ForeColor = ShopPalette.TextPrimary;
+            }
             chk.Tag = match;
             chk.Text = match is null ? $"{name} (hết)" : $"{match.ToppingName} (+{Formatter.Currency(match.Price)})";
         }

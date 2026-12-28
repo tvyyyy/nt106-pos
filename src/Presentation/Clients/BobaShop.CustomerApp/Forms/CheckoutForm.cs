@@ -45,7 +45,7 @@ public partial class CheckoutForm : Form
         _discountAmount = discountAmount;
         _initialNote = initialNote;
 
-        Text = "Xác nhận đơn hàng • Drink Management POS";
+        Text = "Xác nhận đơn hàng · Drink Management POS";
         Icon = BrandAssets.AppIcon;
         StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog;

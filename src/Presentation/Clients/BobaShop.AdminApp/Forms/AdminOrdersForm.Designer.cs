@@ -126,7 +126,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             // 
             // lblTitle
             // 
-            lblTitle.BackColor = Color.FromArgb(224, 240, 212);
+            lblTitle.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Surface;
             lblTitle.Dock = DockStyle.Fill;
             lblTitle.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(20F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(28, 32, 36);
@@ -268,7 +268,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             // 
             lblTotalValue.AutoSize = true;
             lblTotalValue.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblTotalValue.ForeColor = Color.FromArgb(30, 110, 42);
+            lblTotalValue.ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             lblTotalValue.Location = new Point(160, 80);
             lblTotalValue.Margin = new Padding(4, 0, 4, 0);
             lblTotalValue.Name = "lblTotalValue";
@@ -391,7 +391,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             // 
             // btnAdvanceStatus
             // 
-            btnAdvanceStatus.BackColor = Color.FromArgb(46, 125, 50);
+            btnAdvanceStatus.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnAdvanceStatus.Cursor = Cursors.Hand;
             btnAdvanceStatus.FlatAppearance.BorderSize = 0;
             btnAdvanceStatus.FlatStyle = FlatStyle.Flat;
@@ -484,7 +484,7 @@ namespace BobaShop.AdminApp.Forms.Orders
             MinimumSize = new Size(1419, 829);
             Name = "AdminOrdersForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý đơn hàng";
+            Text = "Drink Management POS — Quản lý đơn hàng";
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
             pnlRightColumn.ResumeLayout(false);

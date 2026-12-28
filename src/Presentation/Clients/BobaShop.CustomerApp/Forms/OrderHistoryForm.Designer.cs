@@ -96,7 +96,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             // lblTitle
             // 
-            lblTitle.BackColor = ShopPalette.Divider;
+            lblTitle.BackColor = ShopPalette.Surface;
             lblTitle.Dock = DockStyle.Fill;
             lblTitle.Font = CustomerFonts.Title;
             lblTitle.ForeColor = ShopPalette.TextPrimary;
@@ -229,7 +229,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             lblStatusCaption.AutoSize = true;
             lblStatusCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
-            lblStatusCaption.ForeColor = Color.FromArgb(202, 191, 180);
+            lblStatusCaption.ForeColor = ShopPalette.TextSecondary;
             lblStatusCaption.Location = new Point(557, 93);
             lblStatusCaption.Margin = new Padding(4, 0, 4, 0);
             lblStatusCaption.Name = "lblStatusCaption";
@@ -253,7 +253,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             lblTotalCaption.AutoSize = true;
             lblTotalCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Total;
-            lblTotalCaption.ForeColor = Color.FromArgb(202, 191, 180);
+            lblTotalCaption.ForeColor = ShopPalette.TextSecondary;
             lblTotalCaption.Location = new Point(31, 93);
             lblTotalCaption.Margin = new Padding(4, 0, 4, 0);
             lblTotalCaption.Name = "lblTotalCaption";
@@ -277,7 +277,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             lblOrderDateCaption.AutoSize = true;
             lblOrderDateCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
-            lblOrderDateCaption.ForeColor = Color.FromArgb(202, 191, 180);
+            lblOrderDateCaption.ForeColor = ShopPalette.TextSecondary;
             lblOrderDateCaption.Location = new Point(557, 27);
             lblOrderDateCaption.Margin = new Padding(4, 0, 4, 0);
             lblOrderDateCaption.Name = "lblOrderDateCaption";
@@ -301,7 +301,7 @@ namespace BobaShop.CustomerApp.Forms
             // 
             lblOrderIdCaption.AutoSize = true;
             lblOrderIdCaption.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(9.8F);
-            lblOrderIdCaption.ForeColor = Color.FromArgb(202, 191, 180);
+            lblOrderIdCaption.ForeColor = ShopPalette.TextSecondary;
             lblOrderIdCaption.Location = new Point(31, 27);
             lblOrderIdCaption.Margin = new Padding(4, 0, 4, 0);
             lblOrderIdCaption.Name = "lblOrderIdCaption";
@@ -329,7 +329,7 @@ namespace BobaShop.CustomerApp.Forms
             btnCancelOrder.FlatAppearance.BorderSize = 0;
             btnCancelOrder.FlatStyle = FlatStyle.Flat;
             btnCancelOrder.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            btnCancelOrder.ForeColor = Color.White;
+            btnCancelOrder.ForeColor = ShopPalette.OnPrimary;
             btnCancelOrder.Location = new Point(954, 17);
             btnCancelOrder.Margin = new Padding(4, 5, 4, 5);
             btnCancelOrder.Name = "btnCancelOrder";
@@ -418,7 +418,7 @@ namespace BobaShop.CustomerApp.Forms
             MinimumSize = new Size(1362, 729);
             Name = "OrderHistoryForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Đơn hàng của tôi";
+            Text = "Đơn hàng của tôi · Drink Management POS";
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
             pnlRightColumn.ResumeLayout(false);

@@ -104,7 +104,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(224, 240, 212);
+            pnlHeader.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Surface;
             pnlHeader.Controls.Add(btnAddNew);
             pnlHeader.Controls.Add(btnRefresh);
             pnlHeader.Controls.Add(btnTabToppings);
@@ -119,7 +119,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             // 
             // btnAddNew
             // 
-            btnAddNew.BackColor = Color.FromArgb(46, 125, 50);
+            btnAddNew.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnAddNew.Cursor = Cursors.Hand;
             btnAddNew.Dock = DockStyle.Right;
             btnAddNew.FlatAppearance.BorderSize = 0;
@@ -166,7 +166,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             // 
             // btnTabProducts
             // 
-            btnTabProducts.BackColor = Color.FromArgb(46, 125, 50);
+            btnTabProducts.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnTabProducts.Cursor = Cursors.Hand;
             btnTabProducts.FlatAppearance.BorderSize = 0;
             btnTabProducts.FlatStyle = FlatStyle.Flat;
@@ -216,7 +216,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             // 
             // pnlRightCard
             // 
-            pnlRightCard.BackColor = Color.FromArgb(224, 240, 212);
+            pnlRightCard.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Surface;
             pnlRightCard.Controls.Add(chkIsAvailable);
             pnlRightCard.Controls.Add(txtDescription);
             pnlRightCard.Controls.Add(lblDescription);
@@ -243,7 +243,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             chkIsAvailable.CheckState = CheckState.Checked;
             chkIsAvailable.Cursor = Cursors.Hand;
             chkIsAvailable.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(10F, FontStyle.Bold);
-            chkIsAvailable.ForeColor = Color.FromArgb(46, 125, 50);
+            chkIsAvailable.ForeColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             chkIsAvailable.Location = new Point(225, 452);
             chkIsAvailable.Name = "chkIsAvailable";
             chkIsAvailable.Size = new Size(304, 32);
@@ -436,7 +436,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             // 
             // btnSave
             // 
-            btnSave.BackColor = Color.FromArgb(46, 125, 50);
+            btnSave.BackColor = BobaShop.ClientNetworkLogic.Theme.AppColors.Primary;
             btnSave.Cursor = Cursors.Hand;
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
@@ -533,7 +533,7 @@ namespace BobaShop.AdminApp.Forms.Menu
             MinimumSize = new Size(1419, 829);
             Name = "AdminMenuForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "BobaShop Admin — Quản lý Menu & Topping";
+            Text = "Drink Management POS — Quản lý Menu & Topping";
             pnlHeader.ResumeLayout(false);
             pnlBody.ResumeLayout(false);
             pnlRightColumn.ResumeLayout(false);

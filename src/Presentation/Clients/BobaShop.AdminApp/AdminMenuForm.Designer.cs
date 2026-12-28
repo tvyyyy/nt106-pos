@@ -143,10 +143,10 @@ namespace BobaShop.AdminApp.Forms.Menu
             _isCreatingNew = false;
 
             // Đổi màu tab active
-            btnTabProducts.BackColor = !_isToppingMode ? Color.FromArgb(46, 125, 50) : Color.FromArgb(236, 239, 244);
+            btnTabProducts.BackColor = !_isToppingMode ? BobaShop.ClientNetworkLogic.Theme.AppColors.Primary : Color.FromArgb(236, 239, 244);
             btnTabProducts.ForeColor = !_isToppingMode ? Color.White : Color.FromArgb(55, 62, 70);
 
-            btnTabToppings.BackColor = _isToppingMode ? Color.FromArgb(46, 125, 50) : Color.FromArgb(236, 239, 244);
+            btnTabToppings.BackColor = _isToppingMode ? BobaShop.ClientNetworkLogic.Theme.AppColors.Primary : Color.FromArgb(236, 239, 244);
             btnTabToppings.ForeColor = _isToppingMode ? Color.White : Color.FromArgb(55, 62, 70);
 
             // Ẩn/hiện phần danh mục tùy theo Đồ uống hay Topping

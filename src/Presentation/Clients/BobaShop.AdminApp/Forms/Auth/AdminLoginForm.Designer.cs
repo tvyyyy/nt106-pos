@@ -1,8 +1,10 @@
-﻿namespace BobaShop.AdminApp.Forms.Auth
+﻿using BobaShop.ClientNetworkLogic.Theme;
+
+namespace BobaShop.AdminApp.Forms.Auth
 {
     partial class AdminLoginForm
     {
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
         protected override void Dispose(bool disposing)
         {
@@ -13,135 +15,192 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.chkRemember = new System.Windows.Forms.CheckBox();
-            this.lblForgot = new System.Windows.Forms.Label();
-            this.btnLogin = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            pnlCard = new Panel();
+            lblBrand = new Label();
+            lblTitle = new Label();
+            lblSubtitle = new Label();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            chkRemember = new CheckBox();
+            lblForgot = new Label();
+            lblError = new Label();
+            btnLogin = new Button();
+            pnlCard.SuspendLayout();
+            SuspendLayout();
 
-            // 
-            // btnClose (Nút tắt góc phải trên cùng)
-            // 
-            this.btnClose.BackColor = System.Drawing.Color.Transparent;
-            this.btnClose.FlatAppearance.BorderSize = 0;
-            this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(60, 255, 255, 255);
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(768, 12);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(40, 40);
-            this.btnClose.Text = "✕";
-            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.Click += (s, e) => this.Close();
+            // pnlCard
+            pnlCard.BackColor = AppColors.Surface;
+            pnlCard.Controls.Add(lblBrand);
+            pnlCard.Controls.Add(lblTitle);
+            pnlCard.Controls.Add(lblSubtitle);
+            pnlCard.Controls.Add(lblEmail);
+            pnlCard.Controls.Add(txtEmail);
+            pnlCard.Controls.Add(lblPassword);
+            pnlCard.Controls.Add(txtPassword);
+            pnlCard.Controls.Add(chkRemember);
+            pnlCard.Controls.Add(lblForgot);
+            pnlCard.Controls.Add(lblError);
+            pnlCard.Controls.Add(btnLogin);
+            pnlCard.Location = new Point(40, 36);
+            pnlCard.Name = "pnlCard";
+            pnlCard.Size = new Size(420, 496);
+            pnlCard.TabIndex = 0;
 
-            // 
-            // txtEmail (Ô nhập Email ID - Dùng GraphicsUnit.Pixel để không bị DPI làm tràn)
-            // 
-            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
-            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtEmail.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
-            this.txtEmail.Location = new System.Drawing.Point(278, 294);
-            this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(320, 26);
-            this.txtEmail.Text = "Email ID";
-            this.txtEmail.Enter += new System.EventHandler(this.txtEmail_Enter);
-            this.txtEmail.Leave += new System.EventHandler(this.txtEmail_Leave);
+            // lblBrand
+            lblBrand.AutoSize = false;
+            lblBrand.Font = AppFonts.Wordmark;
+            lblBrand.ForeColor = AppColors.Primary;
+            lblBrand.Location = new Point(36, 32);
+            lblBrand.Name = "lblBrand";
+            lblBrand.Size = new Size(348, 32);
+            lblBrand.Text = "Drink Management POS";
+            lblBrand.TextAlign = ContentAlignment.MiddleLeft;
 
-            // 
-            // txtPassword (Ô nhập Password)
-            // 
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(196, 198, 193);
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPassword.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(80, 84, 78);
-            this.txtPassword.Location = new System.Drawing.Point(278, 376);
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(320, 26);
-            this.txtPassword.Text = "Password";
-            this.txtPassword.Enter += new System.EventHandler(this.txtPassword_Enter);
-            this.txtPassword.Leave += new System.EventHandler(this.txtPassword_Leave);
+            // lblTitle
+            lblTitle.AutoSize = false;
+            lblTitle.Font = AppFonts.Title;
+            lblTitle.ForeColor = AppColors.TextPrimary;
+            lblTitle.Location = new Point(36, 68);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(348, 44);
+            lblTitle.Text = "Đăng nhập quản trị";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
 
-            // 
-            // chkRemember (Checkbox Remember me)
-            // 
-            this.chkRemember.AutoSize = true;
-            this.chkRemember.BackColor = System.Drawing.Color.Transparent;
-            this.chkRemember.Checked = true;
-            this.chkRemember.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkRemember.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.chkRemember.ForeColor = System.Drawing.Color.FromArgb(225, 230, 222);
-            this.chkRemember.Location = new System.Drawing.Point(205, 452);
-            this.chkRemember.Name = "chkRemember";
-            this.chkRemember.Size = new System.Drawing.Size(130, 24);
-            this.chkRemember.Text = "Remember me";
-            this.chkRemember.Cursor = System.Windows.Forms.Cursors.Hand;
+            // lblSubtitle
+            lblSubtitle.AutoSize = false;
+            lblSubtitle.Font = AppFonts.Body;
+            lblSubtitle.ForeColor = AppColors.TextSecondary;
+            lblSubtitle.Location = new Point(36, 112);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(348, 28);
+            lblSubtitle.Text = "Sử dụng tài khoản quản lý để truy cập hệ thống.";
+            lblSubtitle.TextAlign = ContentAlignment.MiddleLeft;
 
-            // 
-            // lblForgot (Link Forgot Password?)
-            // 
-            this.lblForgot.AutoSize = true;
-            this.lblForgot.BackColor = System.Drawing.Color.Transparent;
-            this.lblForgot.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Create(15F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Pixel);
-            this.lblForgot.ForeColor = System.Drawing.Color.FromArgb(225, 230, 222);
-            this.lblForgot.Location = new System.Drawing.Point(480, 453);
-            this.lblForgot.Name = "lblForgot";
-            this.lblForgot.Size = new System.Drawing.Size(135, 20);
-            this.lblForgot.Text = "Forgot Password?";
-            this.lblForgot.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblForgot.Click += new System.EventHandler(this.lblForgot_Click);
+            // lblEmail
+            lblEmail.AutoSize = false;
+            lblEmail.Font = AppFonts.BodyBold;
+            lblEmail.ForeColor = AppColors.TextPrimary;
+            lblEmail.Location = new Point(36, 158);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(348, 24);
+            lblEmail.Text = "Email";
 
-            // 
-            // btnLogin (Nút LOGIN lớn)
-            // 
-            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(30, 44, 20);
-            this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(42, 60, 28);
-            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogin.Font = BobaShop.ClientNetworkLogic.Theme.AppFonts.Button;
-            this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Location = new System.Drawing.Point(205, 505);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(410, 58);
-            this.btnLogin.Text = "L O G I N";
-            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+            // txtEmail
+            txtEmail.BackColor = AppColors.Surface;
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtEmail.Font = AppFonts.Body;
+            txtEmail.ForeColor = AppColors.TextPrimary;
+            txtEmail.Location = new Point(36, 184);
+            txtEmail.Name = "txtEmail";
+            txtEmail.PlaceholderText = "admin@example.com";
+            txtEmail.Size = new Size(348, 32);
+            txtEmail.TabIndex = 0;
 
-            // 
+            // lblPassword
+            lblPassword.AutoSize = false;
+            lblPassword.Font = AppFonts.BodyBold;
+            lblPassword.ForeColor = AppColors.TextPrimary;
+            lblPassword.Location = new Point(36, 232);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(348, 24);
+            lblPassword.Text = "Mật khẩu";
+
+            // txtPassword
+            txtPassword.BackColor = AppColors.Surface;
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.Font = AppFonts.Body;
+            txtPassword.ForeColor = AppColors.TextPrimary;
+            txtPassword.Location = new Point(36, 258);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PlaceholderText = "Nhập mật khẩu";
+            txtPassword.Size = new Size(348, 32);
+            txtPassword.TabIndex = 1;
+            txtPassword.UseSystemPasswordChar = true;
+
+            // chkRemember
+            chkRemember.AutoSize = true;
+            chkRemember.Checked = true;
+            chkRemember.CheckState = CheckState.Checked;
+            chkRemember.Cursor = Cursors.Hand;
+            chkRemember.Font = AppFonts.Body;
+            chkRemember.ForeColor = AppColors.TextPrimary;
+            chkRemember.Location = new Point(36, 308);
+            chkRemember.Name = "chkRemember";
+            chkRemember.Size = new Size(160, 26);
+            chkRemember.TabIndex = 2;
+            chkRemember.Text = "Ghi nhớ đăng nhập";
+
+            // lblForgot
+            lblForgot.AutoSize = false;
+            lblForgot.Cursor = Cursors.Hand;
+            lblForgot.Font = AppFonts.Body;
+            lblForgot.ForeColor = AppColors.Primary;
+            lblForgot.Location = new Point(236, 308);
+            lblForgot.Name = "lblForgot";
+            lblForgot.Size = new Size(148, 26);
+            lblForgot.TabIndex = 3;
+            lblForgot.Text = "Quên mật khẩu?";
+            lblForgot.TextAlign = ContentAlignment.MiddleRight;
+            lblForgot.Click += lblForgot_Click;
+
+            // lblError
+            lblError.AutoSize = false;
+            lblError.Font = AppFonts.Caption;
+            lblError.ForeColor = AppColors.Error;
+            lblError.Location = new Point(36, 344);
+            lblError.Name = "lblError";
+            lblError.Size = new Size(348, 44);
+            lblError.TextAlign = ContentAlignment.MiddleLeft;
+
+            // btnLogin
+            btnLogin.BackColor = AppColors.Primary;
+            btnLogin.Cursor = Cursors.Hand;
+            btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatAppearance.MouseDownBackColor = AppColors.PrimaryDark;
+            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(149, 101, 74);
+            btnLogin.FlatStyle = FlatStyle.Flat;
+            btnLogin.Font = AppFonts.Button;
+            btnLogin.ForeColor = AppColors.OnPrimary;
+            btnLogin.Location = new Point(36, 404);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(348, 48);
+            btnLogin.TabIndex = 4;
+            btnLogin.Text = "Đăng nhập";
+            btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
+
             // AdminLoginForm
-            // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(820, 720);
-            this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.txtEmail);
-            this.Controls.Add(this.txtPassword);
-            this.Controls.Add(this.chkRemember);
-            this.Controls.Add(this.lblForgot);
-            this.Controls.Add(this.btnLogin);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Name = "AdminLoginForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Load += new System.EventHandler(this.AdminLoginForm_Load);
-            this.Paint += new System.Windows.Forms.PaintEventHandler(this.AdminLoginForm_Paint);
-            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.AdminLoginForm_MouseDown);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = AppColors.Background;
+            ClientSize = new Size(500, 568);
+            Controls.Add(pnlCard);
+            ForeColor = AppColors.TextPrimary;
+            Font = AppFonts.Body;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            Name = "AdminLoginForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Đăng nhập quản trị · Drink Management POS";
+            pnlCard.ResumeLayout(false);
+            pnlCard.PerformLayout();
+            ResumeLayout(false);
         }
 
-        #endregion
-
-        private System.Windows.Forms.TextBox txtEmail;
-        private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.CheckBox chkRemember;
-        private System.Windows.Forms.Label lblForgot;
-        private System.Windows.Forms.Button btnLogin;
-        private System.Windows.Forms.Button btnClose;
+        private Panel pnlCard = null!;
+        private Label lblBrand = null!;
+        private Label lblTitle = null!;
+        private Label lblSubtitle = null!;
+        private Label lblEmail = null!;
+        private TextBox txtEmail = null!;
+        private Label lblPassword = null!;
+        private TextBox txtPassword = null!;
+        private CheckBox chkRemember = null!;
+        private Label lblForgot = null!;
+        private Label lblError = null!;
+        private Button btnLogin = null!;
     }
 }
